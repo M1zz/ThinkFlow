@@ -18,12 +18,6 @@ struct BridgeEditorView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-
-                    Text("기세가 있을 때 끊어둔 미완성 문장. 다음에 열면 뇌가 자동으로 이어받습니다.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineSpacing(3)
-
                     VStack(alignment: .leading, spacing: 8) {
                         TextEditor(text: $nextStartingPoint)
                             .focused($isFocused)

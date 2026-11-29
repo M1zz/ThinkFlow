@@ -169,15 +169,7 @@ struct ContinueThinkingSheet: View {
                     PostAvatar(kind: .thought(thread.emoji))
                 } content: {
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(alignment: .firstTextBaseline) {
-                            PostAuthor()
-                            Spacer()
-                            if !newThoughts.isEmpty {
-                                Text("\(newThoughts.count)개 추가됨")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
+                        PostAuthor()
                         // 끊어둔 문장이 칸에 채워져 있다 — 그 문장에서 바로 이어 쓴다
                         if !prefill.isEmpty && newThoughts.isEmpty {
                             Text("여기서 끊어뒀어요")
@@ -222,10 +214,6 @@ struct ContinueThinkingSheet: View {
                     .accessibilityHint("입력한 생각을 한 덩어리로 추가하고 다음 생각을 적습니다")
                 }
             }
-
-            Text("생각이 바뀔 때마다 따로 추가하면 나중에 정리하기 쉬워요.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
 
             referenceSection
 

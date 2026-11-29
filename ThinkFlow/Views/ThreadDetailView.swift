@@ -140,10 +140,13 @@ struct ThreadDetailView: View {
             }
             ToolbarItem(placement: .barTrailing) {
                 Menu {
-                    Button {
-                        showBridgeEditor = true
-                    } label: {
-                        Label("브릿지 수정", systemImage: "bookmark")
+                    // 비어 있을 때는 본문의 끊어둔 문장 줄이 같은 창을 연다.
+                    if !currentThread.bridge.nextQuestion.isEmpty {
+                        Button {
+                            showBridgeEditor = true
+                        } label: {
+                            Label("끊어둔 문장 수정", systemImage: "bookmark")
+                        }
                     }
 
                     if !sorted.isEmpty {
@@ -262,9 +265,6 @@ struct ThreadDetailView: View {
                 .accessibilityHidden(true)
             Text("아직 기록이 없어요")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Text("'이어서 생각하기'를 눌러 첫 기록을 남겨보세요")
-                .font(.caption)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
