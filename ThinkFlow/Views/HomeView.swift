@@ -5,6 +5,8 @@ struct HomeView: View {
     
     @Environment(ThoughtStore.self) private var store
     @State private var showBrainDump = false
+    /// 다른 앱(밑줄 · 질문노트)이 넘겨 준 출발 문장. 새 생각 화면에 채워서 열 뿐, 저장은 사용자가 한다.
+    @State private var handoffSeed: HandoffSeed?
     @State private var selectedThread: ThoughtThread?
     @State private var continueThread: ThoughtThread?
     @State private var exportFile: ExportFile?
@@ -23,6 +25,11 @@ struct HomeView: View {
     #if DEBUG
     @State private var screenshotThreadID: UUID?
     #endif
+
+    struct HandoffSeed: Identifiable {
+        let id = UUID()
+        let text: String
+    }
 
     struct ExportFile: Identifiable {
         let id = UUID()
@@ -144,6 +151,9 @@ struct HomeView: View {
             .sheet(isPresented: $showBrainDump) {
                 BrainDumpSheet()
             }
+            .sheet(item: $handoffSeed) { seed in
+                BrainDumpSheet(seed: seed.text)
+            }
             .sheet(item: $continueThread) { thread in
                 ContinueThinkingSheet(thread: thread)
             }
@@ -195,7 +205,7 @@ struct HomeView: View {
     }
 
     private var isPresentingSheet: Bool {
-        showBrainDump || continueThread != nil || exportFile != nil || showSupport || paywallReason != nil
+        showBrainDump || handoffSeed != nil || continueThread != nil || exportFile != nil || showSupport || paywallReason != nil
     }
 
     #if DEBUG
@@ -219,6 +229,18 @@ struct HomeView: View {
             showBrainDump = false
             continueThread = nil
             paywallReason = pro.hasPro ? nil : .widget
+            return
+        }
+        // thinkflow://handoff/thought?text=… — 다른 앱에서 넘어온 문장으로 새 생각 화면을 연다.
+        if url.scheme == "thinkflow", url.host == "handoff", url.path == "/thought" {
+            let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "text" })?.value ?? ""
+            // 줄바꿈은 생각을 여러 개로 가르므로 한 줄로 잇고, 길이를 자른다.
+            let text = String(raw.split(whereSeparator: \.isWhitespace).joined(separator: " ").prefix(500))
+            // 쓰던 글이 있으면 덮지 않는다.
+            guard !text.isEmpty, !showBrainDump, handoffSeed == nil else { return }
+            continueThread = nil
+            handoffSeed = HandoffSeed(text: text)
             return
         }
         guard url.scheme == "thinkflow", url.host == "continue" else { return }

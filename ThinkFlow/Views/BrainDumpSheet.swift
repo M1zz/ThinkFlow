@@ -20,6 +20,11 @@ struct BrainDumpSheet: View {
 
     enum Phase { case dump, sort }
 
+    /// `seed` — 다른 앱에서 넘어온 출발 문장. 입력란에 채워 둘 뿐이고 저장은 사용자가 누른다.
+    init(seed: String = "") {
+        _rawText = State(initialValue: seed)
+    }
+
     struct HeldStart {
         let index: Int
         let items: [String]
