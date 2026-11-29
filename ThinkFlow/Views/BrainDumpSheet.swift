@@ -118,15 +118,10 @@ struct BrainDumpSheet: View {
     private var sortPhase: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("지금 당장 하나만 고른다면?")
-                        .font(.title3)
-                        .fontWeight(.bold)
-                    Text("선택한 것은 바로 생각 스레드가 됩니다. 나머지는 보관됩니다.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.horizontal, 4)
+                Text("선택한 것은 바로 생각 스레드가 됩니다. 나머지는 보관됩니다.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
 
                 VStack(spacing: 8) {
                     ForEach(parsedItems.indices, id: \.self) { index in

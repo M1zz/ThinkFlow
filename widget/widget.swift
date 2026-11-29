@@ -115,7 +115,7 @@ struct SmallWidgetView: View {
                         Text(thread.bridge.nextQuestion)
                             .font(.system(size: 11))
                             .fontWeight(.medium)
-                            .lineLimit(2)
+                            .lineLimit(4)
                             .foregroundStyle(.primary)
                     }
                 }
@@ -123,20 +123,6 @@ struct SmallWidgetView: View {
                 // 지금까지의 핵심 (있을 때만)
                 if let core = thread.latestCore {
                     WidgetCoreLine(entry: core)
-                }
-
-                Spacer(minLength: 0)
-
-                // 하단 CTA
-                HStack {
-                    Spacer()
-                    Label("이어서 생각하기", systemImage: "pencil.line")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(.orange.gradient)
-                        .clipShape(Capsule())
                 }
             }
         } else {

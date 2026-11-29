@@ -494,8 +494,6 @@ struct ProSettingsSection: View {
                 Button("구매 복원") { Task { await pro.restore() } }
                     .disabled(pro.isWorking)
             }
-        } header: {
-            Text("이어생각 Pro")
         } footer: {
             if let message = pro.failureMessage, !pro.hasPro {
                 Text(message)

@@ -417,23 +417,13 @@ struct ContinueThinkingSheet: View {
         VStack(alignment: .leading, spacing: 20) {
 
             // 안내
-            VStack(alignment: .leading, spacing: 8) {
-                Text("기세가 있을 때 끊어두세요")
-                    .font(.title3)
-                    .fontWeight(.bold)
-                Text("막혀서 멈추는 게 아니라, 아직 쓸 게 있을 때 여기서 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineSpacing(4)
-            }
+            Text("막혀서 멈추는 게 아니라, 아직 쓸 게 있을 때 여기서 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .lineSpacing(4)
 
             // 미완성 문장 입력
             VStack(alignment: .leading, spacing: 8) {
-                Label("이어질 문장 끊기", systemImage: "arrow.turn.down.right")
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .foregroundStyle(.orange)
-
                 TextEditor(text: $nextStartingPoint)
                     .focused($isNextFocused)
                     .frame(minHeight: 120)

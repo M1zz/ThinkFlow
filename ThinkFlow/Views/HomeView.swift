@@ -327,18 +327,6 @@ struct HomeView: View {
                     .multilineTextAlignment(.center)
                     .lineSpacing(3)
             }
-
-            Button {
-                showBrainDump = true
-            } label: {
-                HStack {
-                    Image(systemName: "plus")
-                    Text("첫 생각 꺼내기")
-                }
-                .postButtonStyle()
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, PostMetrics.side)
@@ -454,18 +442,8 @@ private struct FoldThreadPane: View {
                 ThreadDetailView(thread: thread)
                     .id(thread.id)
             } else {
-                VStack(spacing: 12) {
-                    Image(systemName: "brain.head.profile")
-                        .font(.system(size: 52))
-                        .foregroundStyle(.secondary)
-                        .symbolRenderingMode(.hierarchical)
-                        .accessibilityHidden(true)
-                    Text("생각을 이어 나가 보세요")
-                        .font(.title3)
-                        .fontWeight(.bold)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color.appBackground)
+                // 생각이 없을 때의 안내는 목록 쪽 빈 화면이 한다 — 여기는 비워 둔다.
+                Color.appBackground
             }
         }
     }

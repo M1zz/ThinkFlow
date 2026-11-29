@@ -58,7 +58,7 @@ struct EntryRowView: View {
                     PostAuthor(name: authorName)
                     // 기본 단계(메모)는 딱지를 붙이지 않는다 — 그냥 이어지는 생각이다
                     if !entry.isReference {
-                        if entry.layer > 0 { layerBadge }
+                        if entry.layer > 0 { LayerBadge(entry: entry) }
                     } else if entry.source != nil {
                         referenceBadge
                     }
@@ -168,27 +168,9 @@ struct EntryRowView: View {
         }
     }
 
-    // MARK: - 레이어 승급 배지
+    // MARK: - 정리 단계 메뉴
 
-    private var layerBadge: some View {
-        layerMenu {
-            HStack(spacing: 4) {
-                Circle()
-                    .fill(rowAccent)
-                    .frame(width: 7, height: 7)
-                    .accessibilityHidden(true)
-                Text(entry.layerLabel)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(rowAccent)
-            }
-            .padding(.horizontal, 9)
-            .padding(.vertical, 4)
-            .background(rowAccent.opacity(0.12))
-            .clipShape(Capsule())
-        }
-    }
-
-    /// 정리 단계를 고르는 메뉴. 딱지(올린 단계)와 글 아래 아이콘이 같은 메뉴를 연다.
+    /// 정리 단계를 고르는 메뉴. 글 아래 아이콘이 연다 — 이름 옆 딱지는 표시만 한다.
     private func layerMenu<L: View>(@ViewBuilder label: () -> L) -> some View {
         Menu {
             Text("정리 단계")
