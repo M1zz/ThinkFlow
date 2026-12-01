@@ -3,6 +3,176 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+다른 앱에서 보낸 문장으로 바로 생각을 꺼내요
+화면에서 겹치던 글을 걷어내 더 깔끔해졌어요
+작은 위젯에 끊어둔 문장이 네 줄까지 보여요
+보낸 의견이 몇 개 채택됐는지 볼 수 있어요
+
+### 앱스토어 (English)
+
+Start a thought from text sent by another app
+Screens are cleaner with repeated text removed
+The small widget shows up to four lines of your note
+See how many of your suggestions were adopted
+
+### 앱스토어 (en-GB)
+
+Start a thought from text sent by another app
+Screens are tidier with repeated text removed
+The small widget shows up to four lines of your note
+See how many of your suggestions were adopted
+
+### 앱스토어 (日本語)
+
+ほかのアプリから送った文で考えを始められます
+重複していた表示を整理し、画面がすっきりしました
+小さいウィジェットに途中の文を4行まで表示します
+送った意見がいくつ採用されたか確認できます
+
+### 앱스토어 (简体中文)
+
+可直接用其他应用发来的句子开始思考
+去除了重复信息，界面更清爽
+小号小组件最多显示四行暂停的句子
+可以查看你的建议被采纳了多少条
+
+### 앱스토어 (繁體中文)
+
+可直接用其他 App 傳來的句子開始思考
+移除重複資訊，畫面更清爽
+小型小工具最多顯示四行暫停的句子
+可以查看你的建議被採納了幾則
+
+### 앱스토어 (Español)
+
+Empieza una idea con texto de otra app
+Pantallas más limpias, sin textos repetidos
+El widget pequeño muestra hasta cuatro líneas
+Consulta cuántas de tus sugerencias se adoptaron
+
+### 앱스토어 (Deutsch)
+
+Starte einen Gedanken mit Text aus einer anderen App
+Aufgeräumtere Ansichten ohne doppelte Texte
+Das kleine Widget zeigt bis zu vier Zeilen
+Sieh, wie viele deiner Vorschläge übernommen wurden
+
+### 앱스토어 (Français)
+
+Lancez une réflexion avec un texte d'une autre app
+Des écrans plus clairs, sans texte en double
+Le petit widget affiche jusqu'à quatre lignes
+Voyez combien de vos suggestions ont été retenues
+
+### 앱스토어 (Italiano)
+
+Inizia un pensiero da un testo di un'altra app
+Schermate più pulite, senza testi ripetuti
+Il widget piccolo mostra fino a quattro righe
+Vedi quanti tuoi suggerimenti sono stati accolti
+
+### 앱스토어 (pt-BR)
+
+Comece um pensamento com texto de outro app
+Telas mais limpas, sem textos repetidos
+O widget pequeno mostra até quatro linhas
+Veja quantas sugestões suas foram adotadas
+
+### 앱스토어 (Русский)
+
+Начните мысль с текста из другого приложения
+Убрали повторы, и экраны стали чище
+Малый виджет показывает до четырёх строк заметки
+Видно, сколько ваших идей мы приняли
+
+### 앱스토어 (ไทย)
+
+เริ่มความคิดจากข้อความที่ส่งมาจากแอปอื่นได้
+หน้าจอดูสะอาดขึ้น ไม่มีข้อความซ้ำ
+วิดเจ็ตขนาดเล็กแสดงประโยคที่พักไว้ได้ถึงสี่บรรทัด
+ดูได้ว่าความคิดเห็นของคุณได้รับเลือกกี่ข้อ
+
+### 앱스토어 (Tiếng Việt)
+
+Bắt đầu suy nghĩ từ câu gửi từ ứng dụng khác
+Màn hình gọn gàng hơn, không còn chữ lặp lại
+Tiện ích nhỏ hiện tối đa bốn dòng câu đang dở
+Xem bao nhiêu góp ý của bạn đã được chọn
+
+### 앱스토어 (Čeština)
+
+Začněte myšlenku textem z jiné aplikace
+Přehlednější obrazovky bez opakovaného textu
+Malý widget ukáže až čtyři řádky
+Uvidíte, kolik vašich návrhů jsme přijali
+
+### 앱스토어 (Dansk)
+
+Start en tanke med tekst fra en anden app
+Renere skærme uden gentagen tekst
+Den lille widget viser op til fire linjer
+Se hvor mange af dine forslag vi har brugt
+
+### 앱스토어 (Ελληνικά)
+
+Ξεκινήστε μια σκέψη με κείμενο από άλλη εφαρμογή
+Πιο καθαρές οθόνες χωρίς επαναλήψεις
+Το μικρό widget δείχνει έως τέσσερις γραμμές
+Δείτε πόσες προτάσεις σας υιοθετήθηκαν
+
+### 앱스토어 (Suomi)
+
+Aloita ajatus toisesta apista tulleella tekstillä
+Selkeämmät näkymät ilman toistuvaa tekstiä
+Pieni widget näyttää jopa neljä riviä
+Näet, montako ehdotustasi on otettu käyttöön
+
+### 앱스토어 (Indonesia)
+
+Mulai pemikiran dari teks yang dikirim aplikasi lain
+Layar lebih rapi tanpa teks berulang
+Widget kecil menampilkan hingga empat baris
+Lihat berapa saran Anda yang sudah diterima
+
+### 앱스토어 (Norsk bokmål)
+
+Start en tanke med tekst fra en annen app
+Ryddigere skjermer uten gjentatt tekst
+Den lille widgeten viser opptil fire linjer
+Se hvor mange av forslagene dine vi har brukt
+
+### 앱스토어 (Nederlands)
+
+Begin een gedachte met tekst uit een andere app
+Rustigere schermen zonder dubbele tekst
+De kleine widget toont tot vier regels
+Zie hoeveel van je suggesties zijn overgenomen
+
+### 앱스토어 (Polski)
+
+Zacznij myśl od tekstu z innej aplikacji
+Czytelniejsze ekrany bez powtarzanych tekstów
+Mały widżet pokazuje do czterech wierszy
+Zobacz, ile Twoich sugestii przyjęliśmy
+
+### 앱스토어 (Svenska)
+
+Börja en tanke med text från en annan app
+Renare skärmar utan upprepad text
+Den lilla widgeten visar upp till fyra rader
+Se hur många av dina förslag vi har använt
+
+### 앱스토어 (Türkçe)
+
+Başka bir uygulamadan gelen metinle düşünmeye başla
+Tekrarlanan yazılar kaldırıldı, ekranlar daha sade
+Küçük widget dört satıra kadar gösteriyor
+Önerilerinden kaçının kabul edildiğini gör
+
 ## 1.0.6
 
 ### 앱스토어 (한국어)
