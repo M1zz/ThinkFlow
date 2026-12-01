@@ -16,7 +16,7 @@ https://m1zz.github.io/ThinkFlow/
 
 ### 이름
 
-이어생각
+이어생각 - 글쓰기와 아이디어 정리
 
 ### 부제
 
@@ -24,7 +24,7 @@ https://m1zz.github.io/ThinkFlow/
 
 ### 키워드
 
-허밍웨이,사고정리,제텔카스텐,생각기록,글감,브레인덤프,사색,깊은생각,글쓰기,사고력,사고훈련,사유,아이디어정리,생각정리,모닝페이지,이어쓰기
+허밍웨이,사고정리,제텔카스텐,생각기록,글감,브레인덤프,사색,깊은생각,사고력,사고훈련,사유,모닝페이지,메모,메모장,일기,저널링,몰입,집중,세컨드브레인,회고,성찰,에세이,브레인스토밍
 
 ### 프로모션 텍스트
 
@@ -231,7 +231,7 @@ ThinkFlow：考えの続きから
 
 ### 키워드
 
-第二の脳,ツェッテルカステン,思索,モヤモヤ,思考メモ,考え事,思考ノート,アイデアメモ,頭の中,ひらめき,ネタ帳,メモ書き,書き出し,頭の整理,ディープワーク,発想,振り返り,ブレインダンプ,創作
+第二の脳,ツェッテルカステン,思索,モヤモヤ,アイデアメモ,頭の中,ひらめき,ネタ帳,メモ書き,書き出し,頭の整理,ディープワーク,発想,振り返り,ブレインダンプ,創作,メモ,ノート,日記,集中
 
 ### 프로모션 텍스트
 
@@ -300,7 +300,7 @@ ThinkFlow：接着想
 
 ### 키워드
 
-思维整理,卡片盒笔记,碎片想法,构思,灵感记录,记录想法,灵感笔记,碎碎念,思考工具,脑洞,第二大脑,复盘,深度工作,自省,随想,头脑风暴,点子,写作,随笔,创意,读书笔记,灵感,文案,专注,心得
+思维整理,卡片盒笔记,碎片想法,构思,灵感记录,记录想法,灵感笔记,碎碎念,笔记,脑洞,第二大脑,复盘,深度工作,自省,随想,头脑风暴,点子,写作,随笔,创意,读书笔记,灵感,文案,专注,心得
 
 ### 프로모션 텍스트
 
@@ -507,7 +507,7 @@ Weiter, wo du aufgehört hast
 
 ### 키워드
 
-Brain Dump,Tagebuch,Notizen,Ideen,Zweites Gehirn,Zettelkasten,Deep Work,Reflexion,Fokus,Memo
+Brain Dump,Tagebuch,Notizen,Ideen,Zweites Gehirn,Zettelkasten,Deep Work,Reflexion,Fokus,Memo,Journal
 
 ### 프로모션 텍스트
 
@@ -645,7 +645,7 @@ Riparti da dove ti eri fermato
 
 ### 키워드
 
-svuota la mente,diario,appunti,idee,secondo cervello,zettelkasten,deep work,riflessione
+svuota la mente,diario,appunti,idee,secondo cervello,zettelkasten,deep work,riflessione,focus,memo
 
 ### 프로모션 텍스트
 
@@ -921,7 +921,7 @@ Tiếp tục từ chỗ bạn đã dừng
 
 ### 키워드
 
-ghi chú,nhật ký,ý tưởng,bộ não thứ hai,zettelkasten,làm việc sâu,suy ngẫm,tập trung,ghi nhớ
+ghi chú,nhật ký,ý tưởng,bộ não thứ hai,zettelkasten,làm việc sâu,suy ngẫm,tập trung,ghi nhớ,viết
 
 ### 프로모션 텍스트
 
@@ -1197,7 +1197,7 @@ Jatka siitä, mihin jäit
 
 ### 키워드
 
-muistiinpanot,päiväkirja,ideat,toinen aivo,zettelkasten,syvätyö,pohdinta,keskittyminen,muistio
+muistiinpanot,päiväkirja,ideat,toinen aivo,zettelkasten,syvätyö,pohdinta,keskittyminen,muistio,fokus
 
 ### 프로모션 텍스트
 
@@ -1404,7 +1404,7 @@ Ga verder waar je bleef
 
 ### 키워드
 
-notities,dagboek,ideeën,tweede brein,zettelkasten,deep work,reflectie,focus,memo,schrijven
+notities,dagboek,ideeën,tweede brein,zettelkasten,deep work,reflectie,focus,memo,schrijven,gedachten
 
 ### 프로모션 텍스트
 
@@ -1611,7 +1611,7 @@ Kaldığın yerden sürdür
 
 ### 키워드
 
-notlar,günlük,fikirler,ikinci beyin,zettelkasten,derin çalışma,yansıtma,odak,not defteri,yazma
+notlar,günlük,fikirler,ikinci beyin,zettelkasten,derin çalışma,yansıtma,odak,not defteri,yazma,memo
 
 ### 프로모션 텍스트
 
