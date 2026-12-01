@@ -85,7 +85,7 @@ https://m1zz.github.io/ThinkFlow/en/
 
 ### 이름
 
-ThinkFlow: Continue Thinking
+ThinkFlow: Idea Journal
 
 ### 부제
 
@@ -93,7 +93,7 @@ Pick up where you left off
 
 ### 키워드
 
-thoughts,morning pages,overthinking,prompts,clarity,thought journal,zettelkasten,second brain,ideas
+thoughts,morning pages,overthinking,prompts,clarity,zettelkasten,second brain,notes,brainstorm,diary
 
 ### 프로모션 텍스트
 
@@ -154,7 +154,7 @@ https://m1zz.github.io/ThinkFlow/en/
 
 ### 이름
 
-ThinkFlow: Continue Thinking
+ThinkFlow: Idea Journal
 
 ### 부제
 
@@ -162,7 +162,7 @@ Pick up where you left off
 
 ### 키워드
 
-brain dump,journal,diary,notes,ideas,second brain,zettelkasten,deep work,reflection,focus,jotter
+brain dump,diary,notes,second brain,zettelkasten,deep work,reflection,focus,jotter,thinking,notebook
 
 ### 프로모션 텍스트
 
@@ -223,15 +223,15 @@ https://m1zz.github.io/ThinkFlow/ja/
 
 ### 이름
 
-ThinkFlow：考えの続きから
+ThinkFlow：思考整理ノート
 
 ### 부제
 
-途中で止めた思考をまた始める
+昨日の続きの一文から書き出す
 
 ### 키워드
 
-第二の脳,ツェッテルカステン,思索,モヤモヤ,アイデアメモ,頭の中,ひらめき,ネタ帳,メモ書き,書き出し,頭の整理,ディープワーク,発想,振り返り,ブレインダンプ,創作,メモ,ノート,日記,集中
+第二の脳,ツェッテルカステン,思索,モヤモヤ,アイデアメモ,頭の中,ひらめき,ネタ帳,メモ書き,書き出し,頭の整理,ディープワーク,発想,振り返り,ブレインダンプ,創作,メモ,日記,集中,考えごと
 
 ### 프로모션 텍스트
 
@@ -292,15 +292,15 @@ https://m1zz.github.io/ThinkFlow/zh-Hans/
 
 ### 이름
 
-ThinkFlow：接着想
+ThinkFlow：灵感与思考笔记
 
 ### 부제
 
-从停下的那句话，继续思考
+从昨天停下的那句话接着写
 
 ### 키워드
 
-思维整理,卡片盒笔记,碎片想法,构思,灵感记录,记录想法,灵感笔记,碎碎念,笔记,脑洞,第二大脑,复盘,深度工作,自省,随想,头脑风暴,点子,写作,随笔,创意,读书笔记,灵感,文案,专注,心得
+思维整理,卡片盒笔记,碎片想法,构思,灵感记录,记录想法,碎碎念,脑洞,第二大脑,复盘,深度工作,自省,随想,头脑风暴,点子,写作,随笔,创意,读书笔记,文案,专注,心得,想法,思考,笔记本,反思
 
 ### 프로모션 텍스트
 
@@ -361,15 +361,15 @@ https://m1zz.github.io/ThinkFlow/zh-Hant/
 
 ### 이름
 
-ThinkFlow：接著想
+ThinkFlow：靈感與思考筆記
 
 ### 부제
 
-從停下的那句話，繼續思考
+從昨天停下的那句話接著寫
 
 ### 키워드
 
-思緒整理,腦力激盪,靈感,筆記,備忘錄,日記,回顧,深度工作,專注,第二大腦,卡片盒筆記,寫作,隨想,創意,記錄,點子,隨筆,構思,心得,自省,反思,日誌,摘要,想法,碎碎念,重點整理,記事本
+思緒整理,腦力激盪,備忘錄,日記,回顧,深度工作,專注,第二大腦,卡片盒筆記,寫作,隨想,創意,記錄,點子,隨筆,構思,心得,自省,反思,日誌,摘要,想法,碎碎念,重點整理,記事本,思考,筆記本,腦袋
 
 ### 프로모션 텍스트
 
@@ -430,7 +430,7 @@ https://m1zz.github.io/ThinkFlow/es/
 
 ### 이름
 
-ThinkFlow: Sigue pensando
+ThinkFlow: diario de ideas
 
 ### 부제
 
@@ -438,7 +438,7 @@ Retoma donde lo dejaste
 
 ### 키워드
 
-volcado mental,diario,notas,ideas,segundo cerebro,zettelkasten,trabajo profundo,reflexión,enfoque
+volcado mental,notas,segundo cerebro,zettelkasten,trabajo profundo,reflexión,enfoque,pensamientos
 
 ### 프로모션 텍스트
 
@@ -499,7 +499,7 @@ https://m1zz.github.io/ThinkFlow/de/
 
 ### 이름
 
-ThinkFlow: Weiterdenken
+ThinkFlow: Ideen-Tagebuch
 
 ### 부제
 
@@ -507,7 +507,7 @@ Weiter, wo du aufgehört hast
 
 ### 키워드
 
-Brain Dump,Tagebuch,Notizen,Ideen,Zweites Gehirn,Zettelkasten,Deep Work,Reflexion,Fokus,Memo,Journal
+Brain Dump,Notizen,Zweites Gehirn,Zettelkasten,Deep Work,Reflexion,Fokus,Memo,Journal,Gedanken,Essay
 
 ### 프로모션 텍스트
 
@@ -568,7 +568,7 @@ https://m1zz.github.io/ThinkFlow/fr/
 
 ### 이름
 
-ThinkFlow : Penser en continu
+ThinkFlow : journal d'idées
 
 ### 부제
 
@@ -576,7 +576,7 @@ Reprenez où vous en étiez
 
 ### 키워드
 
-vider sa tête,journal,notes,idées,second cerveau,zettelkasten,deep work,réflexion,concentration,mémo
+vider sa tête,notes,second cerveau,zettelkasten,deep work,réflexion,concentration,mémo,pensées,écrit
 
 ### 프로모션 텍스트
 
@@ -637,7 +637,7 @@ https://m1zz.github.io/ThinkFlow/it/
 
 ### 이름
 
-ThinkFlow: Continua a pensare
+ThinkFlow: diario delle idee
 
 ### 부제
 
@@ -645,7 +645,7 @@ Riparti da dove ti eri fermato
 
 ### 키워드
 
-svuota la mente,diario,appunti,idee,secondo cervello,zettelkasten,deep work,riflessione,focus,memo
+svuota la mente,appunti,secondo cervello,zettelkasten,deep work,riflessione,focus,memo,pensieri,note
 
 ### 프로모션 텍스트
 
@@ -706,7 +706,7 @@ https://m1zz.github.io/ThinkFlow/pt-BR/
 
 ### 이름
 
-ThinkFlow: Siga pensando
+ThinkFlow: diário de ideias
 
 ### 부제
 
@@ -714,7 +714,7 @@ Retome de onde parou
 
 ### 키워드
 
-despejo mental,diário,notas,ideias,segundo cérebro,zettelkasten,deep work,reflexão,foco,memo,escrita
+despejo mental,notas,segundo cérebro,zettelkasten,deep work,reflexão,foco,memo,escrita,pensamentos
 
 ### 프로모션 텍스트
 
@@ -775,7 +775,7 @@ https://m1zz.github.io/ThinkFlow/ru/
 
 ### 이름
 
-ThinkFlow: Думай дальше
+ThinkFlow: дневник идей
 
 ### 부제
 
@@ -783,7 +783,7 @@ ThinkFlow: Думай дальше
 
 ### 키워드
 
-заметки,дневник,идеи,мысли,второй мозг,цеттелькастен,глубокая работа,рефлексия,фокус,блокнот,письмо
+заметки,мысли,второй мозг,цеттелькастен,глубокая работа,рефлексия,фокус,блокнот,письмо,записи,эссе
 
 ### 프로모션 텍스트
 
@@ -844,7 +844,7 @@ https://m1zz.github.io/ThinkFlow/th/
 
 ### 이름
 
-ThinkFlow: คิดต่อจากเดิม
+ThinkFlow: บันทึกไอเดีย
 
 ### 부제
 
@@ -852,7 +852,7 @@ ThinkFlow: คิดต่อจากเดิม
 
 ### 키워드
 
-บันทึก,ไดอารี่,ไอเดีย,โน้ต,สมองที่สอง,เซตเทลคาสเทน,ทำงานเชิงลึก,ทบทวนตัวเอง,โฟกัส,การเขียน,ระดมสมอง
+ไดอารี่,โน้ต,สมองที่สอง,เซตเทลคาสเทน,ทำงานเชิงลึก,ทบทวนตัวเอง,โฟกัส,การเขียน,ระดมสมอง,ความคิด,สมุด
 
 ### 프로모션 텍스트
 
@@ -913,7 +913,7 @@ https://m1zz.github.io/ThinkFlow/vi/
 
 ### 이름
 
-ThinkFlow: Nghĩ tiếp
+ThinkFlow: Nhật ký ý tưởng
 
 ### 부제
 
@@ -921,7 +921,7 @@ Tiếp tục từ chỗ bạn đã dừng
 
 ### 키워드
 
-ghi chú,nhật ký,ý tưởng,bộ não thứ hai,zettelkasten,làm việc sâu,suy ngẫm,tập trung,ghi nhớ,viết
+ghi chú,bộ não thứ hai,zettelkasten,làm việc sâu,suy ngẫm,tập trung,ghi nhớ,viết,suy nghĩ,sổ tay
 
 ### 프로모션 텍스트
 
@@ -982,7 +982,7 @@ https://m1zz.github.io/ThinkFlow/cs/
 
 ### 이름
 
-ThinkFlow: Mysli dál
+ThinkFlow: Deník nápadů
 
 ### 부제
 
@@ -990,7 +990,7 @@ Navažte, kde jste skončili
 
 ### 키워드
 
-poznámky,deník,nápady,druhý mozek,zettelkasten,hluboká práce,reflexe,soustředění,memo,psaní,zápisník
+poznámky,druhý mozek,zettelkasten,hluboká práce,reflexe,soustředění,memo,psaní,zápisník,myšlenky
 
 ### 프로모션 텍스트
 
@@ -1051,7 +1051,7 @@ https://m1zz.github.io/ThinkFlow/el/
 
 ### 이름
 
-ThinkFlow: Συνέχεια σκέψης
+ThinkFlow: Ημερολόγιο ιδεών
 
 ### 부제
 
@@ -1059,7 +1059,7 @@ ThinkFlow: Συνέχεια σκέψης
 
 ### 키워드
 
-σημειώσεις,ημερολόγιο,ιδέες,δεύτερος εγκέφαλος,zettelkasten,βαθιά εργασία,στοχασμός,συγκέντρωση
+σημειώσεις,δεύτερος εγκέφαλος,zettelkasten,βαθιά εργασία,στοχασμός,συγκέντρωση,σκέψεις,γραφή,δοκίμιο
 
 ### 프로모션 텍스트
 
@@ -1120,7 +1120,7 @@ https://m1zz.github.io/ThinkFlow/da/
 
 ### 이름
 
-ThinkFlow: Tænk videre
+ThinkFlow: Dagbog for idéer
 
 ### 부제
 
@@ -1128,7 +1128,7 @@ Fortsæt, hvor du slap
 
 ### 키워드
 
-noter,dagbog,idéer,second brain,zettelkasten,dybt arbejde,refleksion,fokus,memo,skrivning,notesbog
+noter,second brain,zettelkasten,dybt arbejde,refleksion,fokus,memo,skrivning,notesbog,tanker,journal
 
 ### 프로모션 텍스트
 
@@ -1189,7 +1189,7 @@ https://m1zz.github.io/ThinkFlow/fi/
 
 ### 이름
 
-ThinkFlow: Ajattele eteenpäin
+ThinkFlow: Ideapäiväkirja
 
 ### 부제
 
@@ -1258,7 +1258,7 @@ https://m1zz.github.io/ThinkFlow/id/
 
 ### 이름
 
-ThinkFlow: Lanjut Berpikir
+ThinkFlow: Jurnal Ide
 
 ### 부제
 
@@ -1266,7 +1266,7 @@ Sambung dari tempat berhenti
 
 ### 키워드
 
-catatan,jurnal,ide,otak kedua,zettelkasten,kerja mendalam,refleksi,fokus,memo,menulis,buku harian
+catatan,otak kedua,zettelkasten,kerja mendalam,refleksi,fokus,memo,menulis,buku harian,pikiran,esai
 
 ### 프로모션 텍스트
 
@@ -1327,7 +1327,7 @@ https://m1zz.github.io/ThinkFlow/nb/
 
 ### 이름
 
-ThinkFlow: Tenk videre
+ThinkFlow: Dagbok for idéer
 
 ### 부제
 
@@ -1335,7 +1335,7 @@ Fortsett der du slapp
 
 ### 키워드
 
-notater,dagbok,idéer,second brain,zettelkasten,dypt arbeid,refleksjon,fokus,memo,skriving,notatbok
+notater,second brain,zettelkasten,dypt arbeid,refleksjon,fokus,memo,skriving,notatbok,tanker,journal
 
 ### 프로모션 텍스트
 
@@ -1396,7 +1396,7 @@ https://m1zz.github.io/ThinkFlow/nl/
 
 ### 이름
 
-ThinkFlow: Denk door
+ThinkFlow: Dagboek voor ideeën
 
 ### 부제
 
@@ -1404,7 +1404,7 @@ Ga verder waar je bleef
 
 ### 키워드
 
-notities,dagboek,ideeën,tweede brein,zettelkasten,deep work,reflectie,focus,memo,schrijven,gedachten
+notities,tweede brein,zettelkasten,deep work,reflectie,focus,memo,schrijven,gedachten,journal,denken
 
 ### 프로모션 텍스트
 
@@ -1465,7 +1465,7 @@ https://m1zz.github.io/ThinkFlow/pl/
 
 ### 이름
 
-ThinkFlow: Myśl dalej
+ThinkFlow: Dziennik pomysłów
 
 ### 부제
 
@@ -1473,7 +1473,7 @@ Kontynuuj od tego miejsca
 
 ### 키워드
 
-notatki,dziennik,pomysły,drugi mózg,zettelkasten,głęboka praca,refleksja,skupienie,memo,pisanie
+notatki,drugi mózg,zettelkasten,głęboka praca,refleksja,skupienie,memo,pisanie,myśli,notes,zeszyt
 
 ### 프로모션 텍스트
 
@@ -1534,7 +1534,7 @@ https://m1zz.github.io/ThinkFlow/sv/
 
 ### 이름
 
-ThinkFlow: Tänk vidare
+ThinkFlow: Dagbok för idéer
 
 ### 부제
 
@@ -1542,7 +1542,7 @@ Fortsätt där du slutade
 
 ### 키워드
 
-anteckningar,dagbok,idéer,second brain,zettelkasten,djupt arbete,reflektion,fokus,memo,skrivande
+anteckningar,second brain,zettelkasten,djupt arbete,reflektion,fokus,memo,skrivande,tankar,journal
 
 ### 프로모션 텍스트
 
@@ -1603,7 +1603,7 @@ https://m1zz.github.io/ThinkFlow/tr/
 
 ### 이름
 
-ThinkFlow: Düşünmeye Devam
+ThinkFlow: Fikir Günlüğü
 
 ### 부제
 
@@ -1611,7 +1611,7 @@ Kaldığın yerden sürdür
 
 ### 키워드
 
-notlar,günlük,fikirler,ikinci beyin,zettelkasten,derin çalışma,yansıtma,odak,not defteri,yazma,memo
+notlar,ikinci beyin,zettelkasten,derin çalışma,yansıtma,odak,not defteri,yazma,memo,düşünce,deneme
 
 ### 프로모션 텍스트
 
