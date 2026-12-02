@@ -3,6 +3,128 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.49.2
+
+### 앱스토어 (한국어, ko)
+
+의견을 남기는 창이 새로워졌어요
+더 안정적으로 움직이도록 다듬었어요
+
+### App Store (English, en)
+
+A fresh new window for sharing feedback
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+A fresh new window for sharing feedback
+Smoother and more reliable overall
+
+### App Store (Japanese, ja)
+
+ご意見を送る画面が新しくなりました
+全体的に動作がより安定しました
+
+### App Store (zh-Hans)
+
+全新的意见反馈窗口
+整体运行更加稳定流畅
+
+### App Store (zh-Hant)
+
+全新的意見回饋視窗
+整體運作更加穩定流暢
+
+### App Store (Spanish, es)
+
+Nueva ventana para enviar tus comentarios
+Funciona de forma más estable y fluida
+
+### App Store (German, de)
+
+Neues Fenster für dein Feedback
+Läuft jetzt stabiler und flüssiger
+
+### App Store (French, fr)
+
+Nouvelle fenêtre pour partager votre avis
+Plus stable et plus fluide
+
+### App Store (Italian, it)
+
+Nuova finestra per inviare il tuo parere
+Più stabile e fluida
+
+### App Store (pt-BR)
+
+Nova janela para enviar sua opinião
+Mais estável e fluido
+
+### App Store (Russian, ru)
+
+Новое окно для ваших отзывов
+Приложение работает стабильнее
+
+### App Store (Thai, th)
+
+หน้าต่างส่งความคิดเห็นแบบใหม่
+ทำงานได้ลื่นไหลและเสถียรขึ้น
+
+### App Store (Vietnamese, vi)
+
+Cửa sổ gửi góp ý hoàn toàn mới
+Hoạt động ổn định và mượt mà hơn
+
+### App Store (Czech, cs)
+
+Nové okno pro zpětnou vazbu
+Stabilnější a plynulejší chod
+
+### App Store (Danish, da)
+
+Nyt vindue til din feedback
+Kører mere stabilt og glat
+
+### App Store (Greek, el)
+
+Νέο παράθυρο για τα σχόλιά σας
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (Finnish, fi)
+
+Uusi ikkuna palautteen antamiseen
+Toimii vakaammin ja sujuvammin
+
+### App Store (Indonesian, id)
+
+Jendela baru untuk mengirim masukan
+Berjalan lebih stabil dan lancar
+
+### App Store (Norwegian, nb)
+
+Nytt vindu for tilbakemeldinger
+Kjører mer stabilt og jevnt
+
+### App Store (Dutch, nl)
+
+Nieuw venster om je feedback te delen
+Werkt stabieler en soepeler
+
+### App Store (Polish, pl)
+
+Nowe okno do przesyłania opinii
+Działa stabilniej i płynniej
+
+### App Store (Swedish, sv)
+
+Nytt fönster för din feedback
+Går stabilare och smidigare
+
+### App Store (Turkish, tr)
+
+Görüş bildirmek için yeni pencere
+Daha kararlı ve akıcı çalışıyor
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
