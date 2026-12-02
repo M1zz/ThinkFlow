@@ -21,6 +21,7 @@
 		A10002 /* ThoughtThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* ThoughtThread.swift */; };
 		A10003 /* ThoughtStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003 /* ThoughtStore.swift */; };
 		A10004 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20004 /* HomeView.swift */; };
+		A10099 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* OnboardingView.swift */; };
 		A10005 /* ThreadDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20005 /* ThreadDetailView.swift */; };
 		A10007 /* ContinueThinkingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20007 /* ContinueThinkingSheet.swift */; };
 		A10008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20008 /* Assets.xcassets */; };
@@ -92,6 +93,7 @@
 		A20002 /* ThoughtThread.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThoughtThread.swift; sourceTree = "<group>"; };
 		A20003 /* ThoughtStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThoughtStore.swift; sourceTree = "<group>"; };
 		A20004 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A20099 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		A20005 /* ThreadDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadDetailView.swift; sourceTree = "<group>"; };
 		A20007 /* ContinueThinkingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContinueThinkingSheet.swift; sourceTree = "<group>"; };
 		A20008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -246,6 +248,7 @@
 				D1594C732D489A8B8BC15F66 /* MacCommands.swift */,
 				D16506560B3F86C6CFF2E3B4 /* Platform.swift */,
 				A20004 /* HomeView.swift */,
+				A20099 /* OnboardingView.swift */,
 				A20005 /* ThreadDetailView.swift */,
 				A20007 /* ContinueThinkingSheet.swift */,
 				A20009 /* ThreadCardView.swift */,
@@ -456,6 +459,7 @@
 				A10017 /* ThoughtExporter.swift in Sources */,
 				A10018 /* CrashDiagnostics.swift in Sources */,
 				A10004 /* HomeView.swift in Sources */,
+				A10099 /* OnboardingView.swift in Sources */,
 				A10005 /* ThreadDetailView.swift in Sources */,
 				A10007 /* ContinueThinkingSheet.swift in Sources */,
 				A10009 /* ThreadCardView.swift in Sources */,
