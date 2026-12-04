@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 // MARK: - 여기서 끊어두기 (줄기 화면의 단추 · 이어 쓰기의 마지막 단계가 같이 쓴다)
 
@@ -94,12 +95,22 @@ struct BridgeEditorView: View {
 
     @State private var nextStartingPoint = ""
     @FocusState private var isFocused: Bool
+    /// 새 디자인 미리 써 보기. 꺼져 있으면 지금 화면(LegacyScreens.swift)을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     private var hasContent: Bool {
         !nextStartingPoint.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     var body: some View {
+        if newDesign {
+            newBody
+        } else {
+            LegacyBridgeEditorView(thread: thread)
+        }
+    }
+
+    private var newBody: some View {
         NavigationStack {
             ScrollView {
                 BridgeComposer(lastThought: thread.lastEntry?.content, text: $nextStartingPoint, focus: $isFocused)

@@ -11,6 +11,8 @@ struct HomeView: View {
     @State private var continueThread: ThoughtThread?
     @State private var exportFile: ExportFile?
     @State private var showSupport = false
+    /// 설정 ▸ 앞으로 만들 기능 ▸ 새 디자인 미리 써 보기. 꺼져 있으면 지금 홈(피드)을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     /// 아직 줄기가 되지 않은 메모 목록.
     @State private var showDumpList = false
     @State private var sharePayload: ThreadSharePayload?
@@ -96,37 +98,19 @@ struct HomeView: View {
     private var home: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    // 가장 최근에 글을 쓴 줄기가 먼저 (열어 보기만 해서는 올라오지 않는다)
-                    let feed = store.threads.sorted { $0.lastWrittenAt > $1.lastWrittenAt }
-
-                    // 맨 위에는 하나만: 끊어둔 문장이 있는 가장 최근 줄기. 없으면 가장 최근 줄기의 직전 생각.
-                    if let resume = feed.first(where: { !$0.bridge.nextQuestion.isEmpty }) ?? feed.first {
-                        resumeCard(resume)
-
-                        // 응원 부탁 (생각을 꽤 쌓아 온 Pro 에게만, 드물게)
-                        if pro.hasPro {
-                            LeeoTipAskSlot<ThinkFlowSpec>(tipJar: ThinkFlowTip.tipJar,
-                                                          reached: ThinkFlowTipMoments.reachedNow(in: store.threads))
-                        }
-
-                        let others = feed.filter { $0.id != resume.id }
-                        if !others.isEmpty {
-                            otherThreads(others)
-                        }
-                    } else {
-                        emptyState
-                    }
+                if newDesign {
+                    newFeed
+                } else {
+                    legacyFeed
                 }
-                .padding(.horizontal, PostMetrics.side)
-                .padding(.top, 8)
-                .padding(.bottom, 24)
             }
             .background(Color.appBackground)
             .safeAreaInset(edge: .bottom) {
-                composerBar
+                if newDesign {
+                    composerBar
+                }
             }
-            .navigationTitle(Text(verbatim: ThinkFlowSpec.displayName))
+            .modifier(HomeTitle(newDesign: newDesign))
             .toolbar {
                 ToolbarItem(placement: .barTrailing) {
                     exportMenu
@@ -306,6 +290,36 @@ struct HomeView: View {
         exportFile = ExportFile(url: url)
     }
     
+    // MARK: - 새 홈 (새 디자인을 켰을 때)
+
+    private var newFeed: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            // 가장 최근에 글을 쓴 줄기가 먼저 (열어 보기만 해서는 올라오지 않는다)
+            let feed = store.threads.sorted { $0.lastWrittenAt > $1.lastWrittenAt }
+
+            // 맨 위에는 하나만: 끊어둔 문장이 있는 가장 최근 줄기. 없으면 가장 최근 줄기의 직전 생각.
+            if let resume = feed.first(where: { !$0.bridge.nextQuestion.isEmpty }) ?? feed.first {
+                resumeCard(resume)
+
+                // 응원 부탁 (생각을 꽤 쌓아 온 Pro 에게만, 드물게)
+                if pro.hasPro {
+                    LeeoTipAskSlot<ThinkFlowSpec>(tipJar: ThinkFlowTip.tipJar,
+                                                  reached: ThinkFlowTipMoments.reachedNow(in: store.threads))
+                }
+
+                let others = feed.filter { $0.id != resume.id }
+                if !others.isEmpty {
+                    otherThreads(others)
+                }
+            } else {
+                emptyState
+            }
+        }
+        .padding(.horizontal, PostMetrics.side)
+        .padding(.top, 8)
+        .padding(.bottom, 24)
+    }
+
     // MARK: - 여기서 이어서 (맨 위 카드 하나)
 
     private func resumeCard(_ thread: ThoughtThread) -> some View {
@@ -505,6 +519,167 @@ struct HomeView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 60)
     }
+
+    // MARK: - 지금 홈 (새 디자인을 켜지 않았을 때)
+    //
+    // 새 디자인을 모두에게 내는 배포에서 여기부터 struct 끝까지와 HomeTitle 을 지운다.
+
+    private var legacyFeed: some View {
+        VStack(spacing: 0) {
+            // 글쓰기 줄 (맨 위에서 바로 생각을 꺼낸다)
+            legacyComposerRow
+            Divider()
+
+            if store.threads.isEmpty && store.dumpItems.isEmpty {
+                emptyState
+                    .padding(.horizontal, PostMetrics.side)
+            }
+
+            // 덤프 대기 중인 생각들
+            if !store.dumpItems.isEmpty {
+                legacyDumpQueueSection
+            }
+
+            // 피드: 한 줄 타임라인. 가장 최근에 글을 쓴 스레드가 맨 위 (열어 보기만 해서는 올라오지 않는다)
+            let feed = store.threads.sorted { $0.lastWrittenAt > $1.lastWrittenAt }
+            ForEach(feed) { thread in
+                legacyPost(thread)
+
+                // 응원 부탁 (생각을 꽤 쌓아 온 Pro 에게만, 드물게) — 첫 글 아래
+                if thread.id == feed.first?.id, pro.hasPro {
+                    LeeoTipAskSlot<ThinkFlowSpec>(tipJar: ThinkFlowTip.tipJar,
+                                                  reached: ThinkFlowTipMoments.reachedNow(in: store.threads))
+                        .padding(.horizontal, PostMetrics.side)
+                }
+            }
+
+            Spacer(minLength: 40)
+        }
+    }
+
+    // MARK: - 글쓰기 줄 (피드 맨 위)
+
+    private var legacyComposerRow: some View {
+        Button {
+            showBrainDump = true
+        } label: {
+            PostRow {
+                PostAvatar(kind: .thought("💭"))
+            } content: {
+                VStack(alignment: .leading, spacing: 2) {
+                    PostAuthor()
+                    Text("무슨 생각이에요?")
+                        .font(.body)
+                        .foregroundStyle(Color.subInk)
+                }
+            }
+            .padding(.horizontal, PostMetrics.side)
+            .padding(.vertical, 14)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("생각 꺼내기")
+        .accessibilityAddTraits(.isButton)
+        .keyboardShortcut("n")
+        .accessibilityHint("머릿속 생각을 적어 새 스레드를 만듭니다")
+    }
+
+    // MARK: - 덤프 대기 목록 (아직 올리지 않은 글)
+
+    private var legacyDumpQueueSection: some View {
+        VStack(spacing: 0) {
+            legacySectionHeader(title: "아직 정리 안 된 생각들", subtitle: "탭하면 생각 스레드가 됩니다")
+            ForEach(store.dumpItems) { item in
+                legacyDumpItemRow(item)
+                Divider()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func legacyDumpItemRow(_ item: DumpItem) -> some View {
+        Button {
+            // 칸이 다 찼으면 생각은 목록에 그대로 두고 페이월을 띄운다.
+            if pro.canStartThread(existing: store.threads.count) {
+                store.promoteDumpItemToThread(id: item.id)
+            } else {
+                paywallReason = .threadLimit
+            }
+        } label: {
+            PostRow(avatarSize: PostMetrics.smallAvatar) {
+                PostAvatar(kind: .thought("💭"), size: PostMetrics.smallAvatar)
+                    .opacity(0.55)
+            } content: {
+                HStack(alignment: .top, spacing: 10) {
+                    Text(item.content)
+                        .font(.body)
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                    if !item.photos.isEmpty {
+                        Image(systemName: "photo")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.subInk)
+                            .accessibilityLabel("사진")
+                    }
+                    Image(systemName: "arrow.up.right")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.subInk)
+                        .accessibilityHidden(true)
+                }
+            }
+            .padding(.horizontal, PostMetrics.side)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("두 번 탭하면 생각 스레드로 만듭니다")
+        .accessibilityAction(named: "삭제") {
+            store.deleteDumpItem(id: item.id)
+        }
+        .contextMenu {
+            Button(role: .destructive) {
+                store.deleteDumpItem(id: item.id)
+            } label: {
+                Label("삭제", systemImage: "trash")
+            }
+        }
+    }
+
+    // MARK: - 피드의 글 하나
+
+    @ViewBuilder
+    private func legacyPost(_ thread: ThoughtThread) -> some View {
+        Button { open(thread) } label: {
+            LegacyThreadCardView(thread: thread, onContinue: { continueThread = thread })
+        }
+        .buttonStyle(.plain)
+        .foldShown(split && thread.id == shownThread?.id)
+        // 글 안의 답글 단추 · 끊어둔 문장이 글 링크에 묻혀도 동작으로 닿게
+        .accessibilityAction(named: Text("이어서 생각하기")) { continueThread = thread }
+        Divider()
+    }
+
+    // MARK: - 피드 구획 제목
+
+    private func legacySectionHeader(title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.ink)
+            Text(subtitle)
+                .font(.footnote)
+                .foregroundStyle(Color.subInk)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, PostMetrics.side)
+        .padding(.top, 20)
+        .padding(.bottom, 8)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
 }
 
 // MARK: - 흩어진 메모 (아직 줄기가 되지 않은 생각들)
@@ -597,6 +772,19 @@ private struct DumpListSheet: View {
             } label: {
                 Label("삭제", systemImage: "trash")
             }
+        }
+    }
+}
+
+/// 새 홈은 앱 이름을 큰 제목으로 세우고, 지금 홈은 제목 없이 작은 제목 줄만 둔다.
+private struct HomeTitle: ViewModifier {
+    let newDesign: Bool
+
+    func body(content: Content) -> some View {
+        if newDesign {
+            content.navigationTitle(Text(verbatim: ThinkFlowSpec.displayName))
+        } else {
+            content.inlineNavigationTitle()
         }
     }
 }

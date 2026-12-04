@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 struct ThreadDetailView: View {
     
@@ -15,6 +16,8 @@ struct ThreadDetailView: View {
     /// 답글을 달 글. 큰 줄기에 이어 쓸 때는 쓰지 않는다(showContinueSheet).
     @State private var replyTarget: ThoughtEntry?
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// 새 디자인 미리 써 보기. 꺼져 있으면 지금 화면(LegacyScreens.swift)을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     
     private var currentThread: ThoughtThread {
         store.threads.first { $0.id == thread.id } ?? thread
@@ -78,6 +81,14 @@ struct ThreadDetailView: View {
     }
 
     var body: some View {
+        if newDesign {
+            newBody
+        } else {
+            LegacyThreadDetailView(thread: thread)
+        }
+    }
+
+    private var newBody: some View {
         let sorted = sortedEntries
         let rows = nodes
 

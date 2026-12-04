@@ -17,6 +17,8 @@ import LeeoKit
 
 extension ThinkFlowSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 디자인 미리 써 보기 스위치 (기본 꺼짐). 문구는 LeeoKit 이 모든 언어로 갖고 있다.
+        .newDesign(),
         // MARK: 다음에 만들어요
         .init(id: "a11y.voiceover", status: .building,
               title: NSLocalizedString("VoiceOver로 더 편하게", comment: "Roadmap item: VoiceOver"),

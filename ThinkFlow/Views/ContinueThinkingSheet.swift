@@ -18,6 +18,8 @@ struct ContinueThinkingSheet: View {
     @State private var sessionStart = Date()
     @FocusState private var isThoughtFocused: Bool
     @FocusState private var isNextFocused: Bool
+    /// 새 디자인 미리 써 보기. 꺼져 있으면 끊어두는 단계를 지금 짜임(legacyBridgingPhase)으로 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     @State private var showPaywall = false
     private var pro: ProStore { .shared }
 
@@ -84,7 +86,12 @@ struct ContinueThinkingSheet: View {
                 VStack(spacing: 20) {
                     switch phase {
                     case .thinking: thinkingPhase
-                    case .bridging: bridgingPhase
+                    case .bridging:
+                        if newDesign {
+                            bridgingPhase
+                        } else {
+                            legacyBridgingPhase
+                        }
                     }
                 }
                 .padding(.horizontal, PostMetrics.side)
@@ -92,14 +99,15 @@ struct ContinueThinkingSheet: View {
             }
             .background(Color.appBackground)
             .safeAreaInset(edge: .bottom) {
-                if phase == .bridging {
+                if phase == .bridging, newDesign {
                     BridgeSaveBar {
                         saveBridge()
                         dismiss()
                     }
                 }
             }
-            .navigationTitle(phase == .thinking ? String(localized: "이어서 생각하기") : String(localized: "여기서 끊어두기"))
+            .navigationTitle(phase == .thinking ? String(localized: "이어서 생각하기")
+                             : newDesign ? String(localized: "여기서 끊어두기") : String(localized: "문장 끊어두기"))
             .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .barLeading) {
@@ -118,6 +126,13 @@ struct ContinueThinkingSheet: View {
                         }
                         .fontWeight(.semibold)
                         .disabled(!hasAnyInput)
+                    } else if !newDesign {
+                        // 지금 짜임: 끊어두는 단계는 제목 줄의 완료로 마친다
+                        Button("완료", systemImage: "checkmark") {
+                            saveBridge()
+                            dismiss()
+                        }
+                        .fontWeight(.semibold)
                     }
                 }
             }
@@ -405,6 +420,44 @@ struct ContinueThinkingSheet: View {
         let current = store.threads.first { $0.id == thread.id } ?? thread
         return BridgeComposer(lastThought: current.lastEntry?.content, text: $nextStartingPoint, focus: $isNextFocused)
             .onAppear { isNextFocused = true }
+    }
+
+    /// 지금 짜임의 끊어두는 단계. 새 디자인을 모두에게 내는 배포에서 지운다.
+    private var legacyBridgingPhase: some View {
+        VStack(alignment: .leading, spacing: 20) {
+
+            // 안내
+            Text("막혀서 멈추는 게 아니라, 아직 쓸 게 있을 때 여기서 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
+                .font(.subheadline)
+                .foregroundStyle(Color.subInk)
+                .lineSpacing(4)
+
+            // 미완성 문장 입력
+            VStack(alignment: .leading, spacing: 8) {
+                TextEditor(text: $nextStartingPoint)
+                    .focused($isNextFocused)
+                    .frame(minHeight: 120)
+                    .scrollContentBackground(.hidden)
+                    .font(.body)
+                    .lineSpacing(4)
+                    .accessibilityLabel("이어질 문장 끊기")
+                    .accessibilityHint("다음에 이어서 생각할 미완성 문장을 적습니다")
+
+                if nextStartingPoint.isEmpty {
+                    Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면—\"")
+                        .font(.footnote)
+                        .foregroundStyle(Color.subInk)
+                }
+            }
+            .padding(16)
+            .background(Color.bridgeSoft)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.bridge.opacity(hasNextPoint ? 1 : 0.35), lineWidth: 1.5)
+            )
+        }
+        .onAppear { isNextFocused = true }
     }
 
     // MARK: - 세션 타이머
