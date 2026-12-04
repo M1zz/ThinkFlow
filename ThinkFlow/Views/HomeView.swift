@@ -204,7 +204,7 @@ struct HomeView: View {
         .onAppear { decideOnboarding() }
         // 안내가 떠 있는 동안 생각이 들어오면(Siri · 복원) 이미 쓰는 사람이다 — 닫는다.
         .onChange(of: hasData) { _, has in
-            guard has, showOnboarding else { return }
+            guard has, showOnboarding, !Self.forcesOnboarding else { return }
             hasSeenOnboarding = true
             showOnboarding = false
         }
@@ -232,10 +232,23 @@ struct HomeView: View {
 
     /// 새 설치에만 안내를 띄운다. 이미 생각이 있으면 본 것으로 표시하고, 스크린샷 · 시험 실행에서는 띄우지 않는다.
     private func decideOnboarding() {
+        if Self.forcesOnboarding {
+            showOnboarding = true
+            return
+        }
         guard !hasSeenOnboarding else { return }
         if hasData { hasSeenOnboarding = true; return }
         guard !OnboardingView.isAutomatedLaunch else { return }
         showOnboarding = true
+    }
+
+    /// `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+    private static var forcesOnboarding: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-ForceOnboarding")
+        #else
+        false
+        #endif
     }
 
     private var isPresentingSheet: Bool {
