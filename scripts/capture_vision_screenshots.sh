@@ -29,7 +29,7 @@ region() {
 t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 launch() { # 언어 장면
   t 60 xcrun simctl launch "$DEV" $BID -AppleLanguages "($1)" -AppleLocale "$(region "$1")" \
-      -ScreenshotSeed "$TMP/seed-$1-$2.json" -ScreenshotScene "$2" >/dev/null
+      -ScreenshotSeed "$TMP/seed-$1-$2.json" -ScreenshotScene "$2" -LeeoSaleOff YES >/dev/null
 }
 shot() { # 언어 출력파일 장면
   lang="$1"; out="$2"; scene="$3"

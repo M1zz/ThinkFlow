@@ -98,7 +98,7 @@ for L in "$@"; do
     sleep 1
     xcrun simctl launch "$D" $BID -AppleLanguages "($L)" -AppleLocale "$RG" \
       -AppleKeyboards "(\"$KB\")" \
-      -ScreenshotSeed "$TMP/seed-$L-$2.json" -ScreenshotScene "$2" >/dev/null
+      -ScreenshotSeed "$TMP/seed-$L-$2.json" -ScreenshotScene "$2" -LeeoSaleOff YES >/dev/null
     sleep 8
     # 시뮬레이터가 Documents 아래에 바로 못 쓸 때가 있어 임시 파일로 찍고 옮긴다
     # 아이패드는 앱을 띄운 직후 상태 막대(시각·날짜)가 통째로 비어 찍힐 때가 있다 → 비었으면 조금 있다 다시 찍는다

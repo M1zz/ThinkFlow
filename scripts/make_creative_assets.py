@@ -87,7 +87,7 @@ HEADER = {
     "tr": ("ThinkFlow", "Dünkü düşünce,<br>bugün devam"),
 }
 
-# ⚠️ 바탕 · 글자색은 앱 아이콘(짙은 남색 바탕에 빛나는 주황 실)과 AccentColor(#FF9533) 에서 왔다.
+# ⚠️ 바탕 · 글자색은 앱 아이콘(짙은 남색 바탕에 빛나는 주황 실)과 AccentColor(어두운 바탕용 #FF8A45) 에서 왔다.
 BASE_CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
 html,body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; }
@@ -95,7 +95,7 @@ body { background:radial-gradient(ellipse at 50%% 40%%, #221a44 0%%, #15112c 55%
   font-family:-apple-system, "SF Pro Display", "Apple SD Gothic Neo", sans-serif; }
 .glow { position:absolute; border-radius:50%%; filter:blur(160px); pointer-events:none; }
 .text { position:absolute; display:flex; flex-direction:column; justify-content:center; }
-.eyebrow { font-weight:700; color:#FF9533; letter-spacing:-0.01em; line-height:1.15; }
+.eyebrow { font-weight:700; color:#FF8A45; letter-spacing:-0.01em; line-height:1.15; }
 .headline { font-weight:800; color:#f4f2fb; letter-spacing:-0.03em; line-height:1.12; text-wrap:balance; }
 .sub { font-weight:500; color:#a19cbf; letter-spacing:-0.01em; line-height:1.35; text-wrap:balance; }
 /* 한국어는 낱말 중간에서 끊지 않는다. */
@@ -151,7 +151,8 @@ def thread_svg(W, H, d, dots):
             f'<g opacity=".95">{circles}</g></svg>')
 
 
-# 크리에이티브 전용 캡처(raw/creative/<언어>/)가 없으면 스크린샷 원본(raw/<언어>/)을 쓴다
+# 크리에이티브 전용 캡처(raw/creative/<언어>/)가 없으면 스크린샷 원본(raw/<언어>/)을 쓴다.
+# (2026-12-05: 옛 화면으로 찍힌 ko 전용 캡처를 지웠다 — 지금은 모든 언어가 스크린샷 원본을 쓴다)
 FALLBACK = {"01-home.png": "01-home.png", "02-thread.png": "04-thread.png"}
 
 
