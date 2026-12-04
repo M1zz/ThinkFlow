@@ -8,44 +8,17 @@ import AppKit
 // 아이폰 · 아이패드 · Vision Pro(UIKit) 와 맥(AppKit)이 다른 곳은 여기 한 곳에 모은다.
 // 화면 코드는 이 이름들만 쓰고 `#if` 를 달지 않는다.
 
-// MARK: - 색
+// MARK: - 색 (값은 ThoughtSymbol.swift 의 팔레트)
 
 extension Color {
     /// 화면 바탕.
-    static var appBackground: Color {
-        #if canImport(UIKit)
-        Color(.systemBackground)
-        #else
-        Color(nsColor: .textBackgroundColor)
-        #endif
-    }
-
-    /// 바탕 위에 한 겹 올린 판(생각 카드, 입력칸).
-    static var raisedBackground: Color {
-        #if canImport(UIKit)
-        Color(.secondarySystemBackground)
-        #else
-        Color(nsColor: .controlBackgroundColor)
-        #endif
-    }
-
-    /// 묶음 목록의 바탕(결제 화면).
-    static var groupedBackground: Color {
-        #if canImport(UIKit)
-        Color(.systemGroupedBackground)
-        #else
-        Color(nsColor: .windowBackgroundColor)
-        #endif
-    }
-
+    static var appBackground: Color { .paper }
+    /// 바탕 위에 한 겹 올린 판(얼굴, 입력칸).
+    static var raisedBackground: Color { .chip }
+    /// 묶음 목록의 바탕(결제 화면 · 설정).
+    static var groupedBackground: Color { .paper }
     /// 묶음 목록 위의 칸.
-    static var groupedRaised: Color {
-        #if canImport(UIKit)
-        Color(.secondarySystemGroupedBackground)
-        #else
-        Color(nsColor: .controlBackgroundColor)
-        #endif
-    }
+    static var groupedRaised: Color { .card }
 }
 
 // MARK: - 제목 줄 · 전체 화면

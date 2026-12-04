@@ -9,6 +9,7 @@ struct ThinkFlowSupportView: View {
         NavigationStack {
             List {
                 ProSettingsSection(sheet: $proSheet)
+                    .listRowBackground(Color.card)
                 Section {
                     Picker("글자 크기", selection: $textSize) {
                         ForEach(PostTextSize.allCases) { size in
@@ -16,6 +17,7 @@ struct ThinkFlowSupportView: View {
                         }
                     }
                 }
+                .listRowBackground(Color.card)
                 Section {
                     // 앞으로 만들 기능 — 원본은 ThinkFlowRoadmap.swift
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
@@ -25,7 +27,10 @@ struct ThinkFlowSupportView: View {
                 } header: {
                     Text("지원")
                 }
+                .listRowBackground(Color.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.appBackground)
             .proSettingsSheets($proSheet)
             .navigationTitle("설정")
             .inlineNavigationTitle()

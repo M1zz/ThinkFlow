@@ -111,7 +111,7 @@ struct BrainDumpSheet: View {
                     }
                 }
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
             }
             .padding(.horizontal, PostMetrics.side)
             .padding(.vertical, 16)
@@ -125,7 +125,7 @@ struct BrainDumpSheet: View {
             VStack(alignment: .leading, spacing: 20) {
                 Text("선택한 것은 바로 생각 스레드가 됩니다. 나머지는 보관됩니다.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .padding(.horizontal, 4)
 
                 VStack(spacing: 8) {
@@ -140,10 +140,8 @@ struct BrainDumpSheet: View {
                             startWithSelected(idx)
                         } label: {
                             Text("이걸로 시작하기")
-                                .frame(maxWidth: .infinity)
-                                .postButtonStyle()
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PrimaryButtonStyle())
                     }
 
                     Button {
@@ -151,9 +149,8 @@ struct BrainDumpSheet: View {
                     } label: {
                         Text(selectedIndex == nil ? String(localized: "전부 보관하기") : String(localized: "선택 없이 전부 보관"))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
+                            .foregroundStyle(Color.subInk)
+                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
                 }
                 .padding(.top, 4)
@@ -176,11 +173,11 @@ struct BrainDumpSheet: View {
             HStack(alignment: .top) {
                 Text(parsedItems[index])
                     .font(.body)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.leading)
                 Spacer()
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isSelected ? Color.primary : Color.secondary.opacity(0.4))
+                    .foregroundStyle(isSelected ? Color.ink : Color.subInk)
                     .font(.body)
                     .accessibilityHidden(true)
             }
@@ -189,7 +186,7 @@ struct BrainDumpSheet: View {
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .strokeBorder(isSelected ? Color.primary : Color.clear, lineWidth: 1.5)
+                    .strokeBorder(isSelected ? Color.ink : Color.clear, lineWidth: 1.5)
             )
         }
         .accessibilityAddTraits(isSelected ? .isSelected : [])

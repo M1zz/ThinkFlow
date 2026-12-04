@@ -29,6 +29,8 @@
 		A10011 /* BridgeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20011 /* BridgeEditorView.swift */; };
 		A10012 /* BrainDumpSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20012 /* BrainDumpSheet.swift */; };
 		A10013 /* LayerBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20013 /* LayerBadge.swift */; };
+		7B5000000000000000000011 /* ThoughtSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5000000000000000000001 /* ThoughtSymbol.swift */; };
+		7B5000000000000000000021 /* ThoughtSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5000000000000000000001 /* ThoughtSymbol.swift */; };
 		A10014 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A20014 /* PrivacyInfo.xcprivacy */; };
 		A10015 /* ThinkingSessionAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20015 /* ThinkingSessionAttributes.swift */; };
 		A10016 /* SessionActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20016 /* SessionActivityController.swift */; };
@@ -100,6 +102,7 @@
 		A20011 /* BridgeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeEditorView.swift; sourceTree = "<group>"; };
 		A20012 /* BrainDumpSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrainDumpSheet.swift; sourceTree = "<group>"; };
 		A20013 /* LayerBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayerBadge.swift; sourceTree = "<group>"; };
+		7B5000000000000000000001 /* ThoughtSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThoughtSymbol.swift; sourceTree = "<group>"; };
 		A20014 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A20015 /* ThinkingSessionAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThinkingSessionAttributes.swift; sourceTree = "<group>"; };
 		A20016 /* SessionActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionActivityController.swift; sourceTree = "<group>"; };
@@ -253,6 +256,7 @@
 				A20011 /* BridgeEditorView.swift */,
 				A20012 /* BrainDumpSheet.swift */,
 				A20013 /* LayerBadge.swift */,
+				7B5000000000000000000001 /* ThoughtSymbol.swift */,
 				14F3F757FEF7C15E83194F0C /* ThinkFlowSupportView.swift */,
 				7A1F00000000000000000003 /* ProPaywallView.swift */,
 			);
@@ -439,6 +443,7 @@
 			files = (
 				B10001 /* ThoughtThread.swift in Sources */,
 				B10002 /* LayerBadge.swift in Sources */,
+				7B5000000000000000000021 /* ThoughtSymbol.swift in Sources */,
 				B10003 /* ThinkingSessionAttributes.swift in Sources */,
 				7A1F00000000000000000021 /* ProAccess.swift in Sources */,
 			);
@@ -463,6 +468,7 @@
 				A10011 /* BridgeEditorView.swift in Sources */,
 				A10012 /* BrainDumpSheet.swift in Sources */,
 				A10013 /* LayerBadge.swift in Sources */,
+				7B5000000000000000000011 /* ThoughtSymbol.swift in Sources */,
 				D2594C732D489A8B8BC15F66 /* MacCommands.swift in Sources */,
 				D26506560B3F86C6CFF2E3B4 /* Platform.swift in Sources */,
 				8476A81D165EA4ED052F090A /* ThinkFlowSpec.swift in Sources */,
@@ -851,7 +857,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.60.0;
+				minimumVersion = 3.63.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

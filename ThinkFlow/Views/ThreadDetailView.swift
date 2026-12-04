@@ -14,6 +14,7 @@ struct ThreadDetailView: View {
     @State private var editingEntry: ThoughtEntry?
     /// 답글을 달 글. 큰 줄기에 이어 쓸 때는 쓰지 않는다(showContinueSheet).
     @State private var replyTarget: ThoughtEntry?
+    @Environment(\.dynamicTypeSize) private var typeSize
     
     private var currentThread: ThoughtThread {
         store.threads.first { $0.id == thread.id } ?? thread
@@ -70,37 +71,40 @@ struct ThreadDetailView: View {
                 }
             }
         }
-        for (index, entry) in trunk.enumerated() {
-            // 오래된순이면 마지막 글 아래에 끊어둔 문장이 이어진다
-            visit(entry, depth: 0, guides: [], trunkContinues: index < trunk.count - 1 || !sortNewestFirst)
+        for entry in trunk {
+            visit(entry, depth: 0, guides: [], trunkContinues: false)
         }
         return result
     }
 
     var body: some View {
         let sorted = sortedEntries
+        let rows = nodes
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
 
+                // 아주 큰 글자에서는 고정하지 않고 글과 함께 흐르게 한다 (고정하면 글 읽을 자리가 없다)
+                if typeSize.isAccessibilitySize {
+                    bridgeCard(lineLimit: nil)
+                        .padding(.bottom, 12)
+                }
+
                 Text(currentThread.metaLine)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 16)
-
-                // 끊어둔 문장은 스레드의 가장 새 글 자리에 선다 — 최신순이면 맨 위, 오래된순이면 맨 아래.
-                if sortNewestFirst {
-                    bridgeRow(connectsDown: !sorted.isEmpty)
-                }
+                    .foregroundStyle(Color.subInk)
+                    .padding(.bottom, 12)
 
                 if sorted.isEmpty {
                     emptyEntries
                 } else {
-                    ForEach(nodes) { node in
+                    ForEach(rows) { node in
                         let entry = node.entry
+                        if node.depth == 0, node.id != rows.first?.id {
+                            Divider().overlay(Color.chip).padding(.bottom, 14)
+                        }
                         EntryRowView(
                             entry: entry,
-                            emoji: currentThread.emoji,
                             connectsDown: node.connectsDown,
                             depth: node.depth,
                             guides: node.guides,
@@ -122,10 +126,6 @@ struct ThreadDetailView: View {
                         )
                     }
                 }
-
-                if !sortNewestFirst {
-                    bridgeRow(connectsDown: false)
-                }
             }
             .padding(.horizontal, PostMetrics.side)
             .padding(.top, 8)
@@ -140,15 +140,6 @@ struct ThreadDetailView: View {
             }
             ToolbarItem(placement: .barTrailing) {
                 Menu {
-                    // 비어 있을 때는 본문의 끊어둔 문장 줄이 같은 창을 연다.
-                    if !currentThread.bridge.nextQuestion.isEmpty {
-                        Button {
-                            showBridgeEditor = true
-                        } label: {
-                            Label("끊어둔 문장 수정", systemImage: "bookmark")
-                        }
-                    }
-
                     if !sorted.isEmpty {
                         Button {
                             Clipboard.copy(sorted
@@ -182,8 +173,17 @@ struct ThreadDetailView: View {
                 .accessibilityLabel("더 보기")
             }
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            // 끊어둔 문장은 언제나 맨 위에서 기다린다
+            if !typeSize.isAccessibilitySize {
+                bridgeCard(lineLimit: 4)
+                    .padding(.horizontal, PostMetrics.side)
+                    .padding(.vertical, 8)
+                    .background(Color.appBackground)
+            }
+        }
         .safeAreaInset(edge: .bottom) {
-            replyBar
+            actionBar
         }
         .sheet(isPresented: $showContinueSheet) {
             ContinueThinkingSheet(thread: currentThread)
@@ -221,38 +221,20 @@ struct ThreadDetailView: View {
         }
     }
 
-    // MARK: - 끊어둔 문장 (누르면 그 문장에서 이어 쓴다. 비어 있으면 적어 둔다)
+    // MARK: - 끊어둔 문장 (누르면 그 문장에서 이어 쓴다. 없으면 보이지 않는다)
 
-    private func bridgeRow(connectsDown: Bool) -> some View {
+    @ViewBuilder
+    private func bridgeCard(lineLimit: Int?) -> some View {
         let question = currentThread.bridge.nextQuestion
-        return Button {
-            if question.isEmpty {
-                showBridgeEditor = true
-            } else {
+        if !question.isEmpty {
+            Button {
                 showContinueSheet = true
+            } label: {
+                BridgeCard(text: question, lineLimit: lineLimit)
             }
-        } label: {
-            if question.isEmpty {
-                PostRow(connectsDown: connectsDown, avatarSize: PostMetrics.smallAvatar) {
-                    PostAvatar(kind: .bridge, size: PostMetrics.smallAvatar)
-                } content: {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("끊어둔 문장")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.orange)
-                        Text("기세가 있을 때 문장을 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .lineSpacing(3)
-                            .multilineTextAlignment(.leading)
-                    }
-                }
-            } else {
-                BridgePost(text: question, connectsDown: connectsDown, prominent: true)
-            }
+            .buttonStyle(.plain)
+            .accessibilityHint(String(localized: "이어서 생각하기"))
         }
-        .buttonStyle(.plain)
-        .accessibilityHint(question.isEmpty ? String(localized: "끊어둔 문장 수정") : String(localized: "이어서 생각하기"))
     }
 
     // MARK: - 아직 적은 것이 없을 때
@@ -261,38 +243,33 @@ struct ThreadDetailView: View {
         VStack(spacing: 8) {
             Image(systemName: "text.bubble")
                 .font(.largeTitle)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .accessibilityHidden(true)
             Text("아직 기록이 없어요")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)
     }
 
-    // MARK: - 답글 막대 (이어서 생각하기)
+    // MARK: - 아래 단추 둘: 이어서 생각하기 · 여기서 끊어두기
 
-    private var replyBar: some View {
-        Button {
-            showContinueSheet = true
-        } label: {
-            HStack(spacing: 10) {
-                PostAvatar(kind: .thought(currentThread.emoji), size: 26)
-                Text("이어서 생각하기")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                Spacer(minLength: 0)
+    private var actionBar: some View {
+        VStack(spacing: 8) {
+            Button("이어서 생각하기") { showContinueSheet = true }
+                .buttonStyle(PrimaryButtonStyle())
+            Button {
+                showBridgeEditor = true
+            } label: {
+                Text("여기서 끊어두기", comment: "Button and screen title: leave a sentence to pick up from next time")
+                    .frame(maxWidth: .infinity)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
-            .background(Color.raisedBackground, in: Capsule())
-            .contentShape(Capsule())
+            .buttonStyle(QuietButtonStyle())
         }
-        .buttonStyle(.plain)
         .padding(.horizontal, PostMetrics.side)
         .padding(.vertical, 8)
-        .background(.bar)
+        .background(Color.appBackground)
     }
 }
 

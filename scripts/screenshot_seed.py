@@ -387,6 +387,7 @@ def build(lang, scene):
     at = lambda ago: now - ago - REF
     H, D = 3600, 86400
     after = scene == "thread"   # 이어서 생각하기를 한 번 마친 뒤
+    wrote = scene in ("thread", "bridge")   # 새 메모를 올린 뒤 (끊어두기 화면은 그 메모를 '방금 쓴 생각' 으로 보여 준다)
     a_entries = [
         dict(id=str(uuid.uuid4()), content=t["old"], layer=0, createdAt=at(5 * D), kind="thought"),
         dict(id=str(uuid.uuid4()), content=t["core"], layer=2, createdAt=at(4 * D + 2 * H), kind="thought"),
@@ -394,7 +395,7 @@ def build(lang, scene):
         dict(id=str(uuid.uuid4()), content=t["refined"], layer=1, createdAt=at(D), kind="thought"),
         dict(id=str(uuid.uuid4()), content=t["walk"], layer=0, createdAt=at(2 * H + 17 * 60), kind="thought"),
     ]
-    if after:
+    if wrote:
         a_entries.append(dict(id=str(uuid.uuid4()), content=t["draft"], layer=0, createdAt=at(5 * 60 + 39), kind="thought"))
     a = dict(id=str(uuid.uuid4()), title=t["a_title"], emoji="🧠",
              bridge=dict(nextQuestion=t["bridge2"] if after else t["a_bridge"], updatedAt=at(60 if after else H + 5 * 60)),

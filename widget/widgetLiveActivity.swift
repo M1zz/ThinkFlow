@@ -7,6 +7,9 @@ import SwiftUI
 // MARK: - Live Activity Widget
 
 struct ThinkingSessionLiveActivity: Widget {
+    /// 잠금 화면 배너와 다이내믹 아일랜드는 언제나 검은 바탕이다. 밝은 모드에서도 어두운 바탕용 주황(#FF8A45)을 쓴다.
+    private static let orange = Color(red: 1, green: 0x8A / 255, blue: 0x45 / 255)
+
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: ThinkingSessionAttributes.self) { context in
             // 잠금 화면 / 배너 UI
@@ -32,17 +35,17 @@ struct ThinkingSessionLiveActivity: Widget {
                             .fontWeight(.semibold)
                             .monospacedDigit()
                     } icon: {
-                        Image(systemName: "brain")
+                        Image(systemName: "arrow.turn.down.right")
                             .font(.caption2)
                     }
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Self.orange)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if !context.state.nextQuestion.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
-                            Label("지금 생각할 것", systemImage: "arrow.right.circle.fill")
+                            Label("지금 생각할 것", systemImage: "arrow.turn.down.right")
                                 .font(.system(size: 10, weight: .semibold))
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(Self.orange)
                             Text(context.state.nextQuestion)
                                 .font(.caption)
                                 .fontWeight(.medium)
@@ -55,23 +58,23 @@ struct ThinkingSessionLiveActivity: Widget {
                 HStack(spacing: 3) {
                     Text(context.attributes.threadEmoji)
                         .font(.caption2)
-                    Image(systemName: "brain")
+                    Image(systemName: "arrow.turn.down.right")
                         .font(.caption2)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Self.orange)
                 }
             } compactTrailing: {
                 Text(context.attributes.sessionStartDate, style: .timer)
                     .font(.caption2)
                     .fontWeight(.semibold)
                     .monospacedDigit()
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Self.orange)
             } minimal: {
-                Image(systemName: "brain")
+                Image(systemName: "arrow.turn.down.right")
                     .font(.caption2)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Self.orange)
             }
             .widgetURL(URL(string: "thinkflow://continue?threadId=\(context.attributes.threadID.uuidString)"))
-            .keylineTint(.orange)
+            .keylineTint(Self.orange)
         }
     }
 
@@ -94,23 +97,23 @@ struct ThinkingSessionLiveActivity: Widget {
 
                 // 타이머
                 HStack(spacing: 4) {
-                    Image(systemName: "brain")
+                    Image(systemName: "arrow.turn.down.right")
                         .font(.caption)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Self.orange)
                     Text(context.attributes.sessionStartDate, style: .timer)
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .monospacedDigit()
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Self.orange)
                 }
             }
 
             if !context.state.nextQuestion.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
-                    Label("지금 생각할 것", systemImage: "arrow.right.circle.fill")
+                    Label("지금 생각할 것", systemImage: "arrow.turn.down.right")
                         .font(.caption2)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Self.orange)
                     Text(context.state.nextQuestion)
                         .font(.caption)
                         .fontWeight(.medium)
@@ -119,7 +122,7 @@ struct ThinkingSessionLiveActivity: Widget {
                 }
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.orange.opacity(0.15))
+                .background(Self.orange.opacity(0.18))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             }
         }

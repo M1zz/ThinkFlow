@@ -75,7 +75,7 @@ struct ProPaywallView: View {
                 }
             }
         }
-        .tint(.orange)
+        .tint(Color.bridgeText)
         #if os(macOS)
         .frame(minWidth: 520, idealWidth: 600, minHeight: 640, idealHeight: 820)
         #endif
@@ -94,10 +94,7 @@ struct ProPaywallView: View {
 
     private var header: some View {
         VStack(spacing: 10) {
-            Image(systemName: "brain.head.profile")
-                .font(.system(size: 48))
-                .foregroundStyle(.orange.gradient)
-                .symbolRenderingMode(.hierarchical)
+            ThoughtSymbol(kind: .bridge, size: 56)
                 .accessibilityHidden(true)
             Text("이어생각 Pro")
                 .font(.title.bold())
@@ -118,7 +115,7 @@ struct ProPaywallView: View {
                 #endif
             }
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -142,7 +139,7 @@ struct ProPaywallView: View {
                 } else {
                     Text("지금은 상품을 불러오지 못했어요. 잠시 뒤에 다시 시도해 주세요.")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                         .multilineTextAlignment(.center)
                     Button("다시 시도") { Task { await pro.loadProducts() } }
                         .font(.body.weight(.semibold))
@@ -208,7 +205,7 @@ struct ProPaywallView: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
                     .font(.title3)
-                    .foregroundStyle(selected ? Color.orange : Color.secondary)
+                    .foregroundStyle(selected ? Color.bridgeText : Color.subInk)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     layout {
@@ -222,18 +219,18 @@ struct ProPaywallView: View {
                     if let note {
                         Text(note)
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subInk)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
-            .foregroundStyle(.primary)
+            .foregroundStyle(Color.ink)
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.groupedRaised, in: RoundedRectangle(cornerRadius: 14))
             .overlay(
                 RoundedRectangle(cornerRadius: 14)
-                    .strokeBorder(selected ? Color.orange : .clear, lineWidth: 2)
+                    .strokeBorder(selected ? Color.bridge : .clear, lineWidth: 2)
             )
             .contentShape(RoundedRectangle(cornerRadius: 14))
         }
@@ -258,16 +255,13 @@ struct ProPaywallView: View {
         } label: {
             ZStack {
                 if pro.isWorking {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(Color.onBridge)
                 } else {
                     Text(title).font(.headline)
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .foregroundStyle(.white)
-            .background(.orange.gradient, in: RoundedRectangle(cornerRadius: 14))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PrimaryButtonStyle())
         .disabled(product == nil || pro.isWorking)
         .accessibilityLabel(title)
     }
@@ -290,11 +284,11 @@ struct ProPaywallView: View {
         VStack(spacing: 8) {
             Label("이어생각 Pro를 쓰고 있어요", systemImage: "checkmark.seal.fill")
                 .font(.headline)
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color.bridgeText)
             if pro.isLegacy {
                 Text("유료 기능이 생기기 전부터 써 주셔서, Pro를 평생 그대로 드려요.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .multilineTextAlignment(.center)
             }
         }
@@ -325,7 +319,7 @@ struct ProPaywallView: View {
             }
             Text("구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신돼요. 결제는 Apple 계정으로 청구되고, 설정의 구독 관리에서 언제든 해지할 수 있어요.")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 20) {
@@ -397,7 +391,7 @@ struct ProComparisonTable: View {
                     .gridColumnAlignment(.center)
                 Text(verbatim: "Pro")
                     .font(.headline)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.bridgeText)
                     .gridColumnAlignment(.center)
             }
             .accessibilityHidden(true)
@@ -426,11 +420,11 @@ struct ProComparisonTable: View {
         case .included:
             Image(systemName: "checkmark")
                 .font(.body.weight(.semibold))
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color.bridgeText)
         case .excluded:
             Image(systemName: "minus")
                 .font(.body)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Color.subInk)
         case .text(let text):
             Text(text)
                 .font(.body.weight(.semibold))
@@ -463,10 +457,10 @@ struct ProSettingsSection: View {
         Section {
             if pro.hasPro {
                 Label("이어생각 Pro를 쓰고 있어요", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Color.bridgeText)
                 if pro.isLegacy {
                     Text("유료 기능이 생기기 전부터 써 주셔서, Pro를 평생 그대로 드려요.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                 }
                 if pro.subscription != nil {
                     Button(LeeoLadderText.manageSubscription) { sheet = .manage }
@@ -479,7 +473,7 @@ struct ProSettingsSection: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("이어생각 Pro")
                             .font(.headline)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color.ink)
                         Group {
                             #if os(macOS)
                             Text("생각 무제한", comment: "Settings: Pro benefit on Mac")
@@ -488,7 +482,7 @@ struct ProSettingsSection: View {
                             #endif
                         }
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subInk)
                     }
                 }
                 Button("구매 복원") { Task { await pro.restore() } }
@@ -556,6 +550,6 @@ struct ProGraduationSheet: View {
         LeeoGraduationOfferView(graduate: pro.product(ThinkFlowPro.graduateID)) {
             await pro.didPurchaseElsewhere()
         }
-        .tint(.orange)
+        .tint(Color.bridgeText)
     }
 }

@@ -1,10 +1,9 @@
 import SwiftUI
 import PhotosUI
 
-// MARK: - 나 혼자 쓰는 SNS 의 공통 부품
+// MARK: - 화면 공통 부품
 //
-// 화면 전체가 같은 문법으로 선다: 왼쪽에 얼굴, 그 아래로 다음 글까지 이어지는 선, 오른쪽에 글.
-// 카드 · 그림자 · 색 면은 쓰지 않는다. 주황은 '끊어둔 문장' 한 곳에만 남긴다.
+// 왼쪽에 얼굴이나 심볼, 오른쪽에 글. 주황은 끊어둔 문장과 주요 단추에만 쓴다 (→ ThoughtSymbol.swift).
 
 enum PostMetrics {
     static let avatar: CGFloat = 36
@@ -13,7 +12,7 @@ enum PostMetrics {
     static let side: CGFloat = 16
 }
 
-/// 글쓴이 얼굴. 내 생각은 그 스레드의 이모지, 붙여 둔 자료는 클립, 끊어둔 문장은 꺾인 화살표.
+/// 글쓴이 얼굴. 생각 줄기는 사용자가 고른 이모지, 붙여 둔 자료와 끊어둔 문장은 그 뜻의 심볼.
 struct PostAvatar: View {
     enum Kind {
         case thought(String)
@@ -25,36 +24,20 @@ struct PostAvatar: View {
     var size: CGFloat = PostMetrics.avatar
 
     var body: some View {
-        ZStack {
-            if case .bridge = kind {
-                // 아직 올리지 않은 글 — 채우지 않고 점선으로
-                Circle().strokeBorder(Color.orange.opacity(0.7), style: StrokeStyle(lineWidth: 1.2, dash: [3, 2.5]))
-            } else {
-                Circle().fill(fill)
-            }
+        Group {
             switch kind {
             case .thought(let emoji):
-                Text(emoji).font(.system(size: size * 0.5))
+                Text(emoji)
+                    .font(.system(size: size * 0.5))
+                    .frame(width: size, height: size)
+                    .background(Color.chip, in: Circle())
             case .reference:
-                Image(systemName: "paperclip")
-                    .font(.system(size: size * 0.42, weight: .semibold))
-                    .foregroundStyle(.teal)
+                ThoughtSymbol(kind: .reference, size: size)
             case .bridge:
-                Image(systemName: "arrow.turn.down.right")
-                    .font(.system(size: size * 0.46, weight: .bold))
-                    .foregroundStyle(.orange)
+                ThoughtSymbol(kind: .bridge, size: size)
             }
         }
-        .frame(width: size, height: size)
         .accessibilityHidden(true)
-    }
-
-    private var fill: Color {
-        switch kind {
-        case .thought: return Color.raisedBackground
-        case .reference: return Color.teal.opacity(0.14)
-        case .bridge: return Color.orange.opacity(0.16)
-        }
     }
 }
 
@@ -78,7 +61,7 @@ struct PostRow<Avatar: View, Content: View>: View {
         .background(alignment: .topLeading) {
             if connectsDown {
                 Capsule()
-                    .fill(Color.primary.opacity(0.14))
+                    .fill(Color.ink.opacity(0.14))
                     .frame(width: 2)
                     .padding(.top, avatarSize + 5)
                     .padding(.bottom, 5)
@@ -135,12 +118,12 @@ struct PostAuthor: View {
         HStack(spacing: 6) {
             Text(name)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundStyle(Color.ink)
                 .lineLimit(1)
             if let date {
                 Text(date.postAge)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .lineLimit(1)
             }
         }
@@ -155,31 +138,31 @@ extension Date {
     }
 }
 
-/// 끊어둔 문장 — 스레드 끝에 놓인 쓰다 만 글. 누르면 이 문장에서 이어 쓴다.
-struct BridgePost: View {
+/// 끊어둔 문장 카드. 이 앱에서 주황이 서는 자리다.
+struct BridgeCard: View {
     var title: LocalizedStringKey = "끊어둔 문장"
     let text: String
-    var connectsDown = false
-    /// 다시 들어올 때 가장 먼저 읽혀야 하는 자리에서는 크게.
-    var prominent = false
+    var lineLimit: Int?
 
     var body: some View {
-        PostRow(connectsDown: connectsDown, avatarSize: PostMetrics.smallAvatar) {
-            PostAvatar(kind: .bridge, size: PostMetrics.smallAvatar)
-        } content: {
+        HStack(alignment: .top, spacing: 10) {
+            ThoughtSymbol(kind: .bridge)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.orange)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.bridgeText)
                 Text(text)
-                    .font(prominent ? .title3 : .body)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(.primary)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.ink)
                     .lineSpacing(3)
+                    .lineLimit(lineLimit)
                     .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.leading)
             }
+            Spacer(minLength: 0)
         }
+        .padding(12)
+        .background(Color.bridgeSoft, in: RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("끊어둔 문장: \(text)")
     }
@@ -205,7 +188,7 @@ struct PostEditor: View {
                 if text.isEmpty {
                     Text(placeholder)
                         .font(.body)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color.subInk)
                         .padding(.top, 8)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
@@ -214,15 +197,37 @@ struct PostEditor: View {
     }
 }
 
-extension View {
-    /// 화면에서 가장 중요한 단추 하나 — 검은 알약 (어두운 화면에서는 흰 알약).
-    func postButtonStyle(enabled: Bool = true) -> some View {
-        self
-            .fontWeight(.semibold)
-            .foregroundStyle(Color.appBackground)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 13)
-            .background(Color.primary.opacity(enabled ? 1 : 0.25), in: Capsule())
+/// 화면에서 가장 중요한 단추 하나: 주황 바탕에 짙은 글자.
+struct PrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .foregroundStyle(isEnabled ? Color.onBridge : Color.subInk)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(isEnabled ? Color.bridge : Color.chip, in: RoundedRectangle(cornerRadius: 14))
+            .contentShape(RoundedRectangle(cornerRadius: 14))
+            .opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+
+/// 그다음 단추: 옅은 칸에 먹색 글자.
+struct QuietButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.medium))
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .frame(minHeight: 44)
+            .background(Color.chip, in: RoundedRectangle(cornerRadius: 12))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
+            .opacity(configuration.isPressed ? 0.75 : 1)
     }
 }
 
@@ -296,7 +301,7 @@ struct PostPhotos: View {
                             .scaledToFit()
                             .frame(height: height)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
-                            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.primary.opacity(0.08)))
+                            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink.opacity(0.08)))
                             .overlay(alignment: .topTrailing) {
                                 if let onRemove {
                                     Button {
@@ -376,7 +381,7 @@ struct PhotoPickerButton: View {
         PhotosPicker(selection: $picked, maxSelectionCount: 10, matching: .images) {
             Image(systemName: "photo.on.rectangle.angled")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .frame(minWidth: 44, minHeight: 36, alignment: .leading)
                 .contentShape(Rectangle())
         }
@@ -398,20 +403,24 @@ struct PhotoPickerButton: View {
 
 // MARK: - 스레드 공유
 
-/// 스레드 하나를 글과 사진 그대로 다른 앱으로 보낸다.
+/// 스레드 하나를 글과 사진 그대로 다른 앱으로 보낼 묶음.
+struct ThreadSharePayload: Identifiable {
+    let id = UUID()
+    let items: [Any]
+
+    init(_ thread: ThoughtThread) {
+        let photos = thread.chronologicalEntries.flatMap(\.photos).map(PhotoStore.url(for:))
+        items = [ThoughtExporter.shareText(for: thread)] + photos
+    }
+}
+
 struct ThreadShareButton: View {
     let thread: ThoughtThread
-    @State private var payload: Payload?
-
-    private struct Payload: Identifiable {
-        let id = UUID()
-        let items: [Any]
-    }
+    @State private var payload: ThreadSharePayload?
 
     var body: some View {
         Button {
-            let photos = thread.chronologicalEntries.flatMap(\.photos).map(PhotoStore.url(for:))
-            payload = Payload(items: [ThoughtExporter.shareText(for: thread)] + photos)
+            payload = ThreadSharePayload(thread)
         } label: {
             Image(systemName: "paperplane")
                 .frame(minWidth: 28, minHeight: 28, alignment: .leading)
@@ -422,148 +431,12 @@ struct ThreadShareButton: View {
     }
 }
 
-// MARK: - 피드의 글 하나 (스레드 하나)
-
-/// 첫 생각 → 핵심 · 직전 생각 → 끊어둔 문장이 한 줄로 이어진 작은 스레드.
-struct ThreadCardView: View {
-
-    let thread: ThoughtThread
-    var onContinue: (() -> Void)?
-
-    private var root: ThoughtEntry? { thread.firstEntry }
-    private var followUps: [ThoughtEntry] {
-        thread.recapEntries.filter { $0.id != root?.id }
-    }
-    private var hasBridge: Bool { !thread.bridge.nextQuestion.isEmpty }
-
-    var body: some View {
-        VStack(spacing: 0) {
-            PostRow(connectsDown: !followUps.isEmpty || hasBridge) {
-                PostAvatar(kind: .thought(thread.emoji))
-            } content: {
-                VStack(alignment: .leading, spacing: 4) {
-                    PostAuthor(date: thread.lastWrittenAt)
-                    Text(root?.content ?? thread.displayTitle)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-                        .lineSpacing(3)
-                        .lineLimit(6)
-                        .multilineTextAlignment(.leading)
-                    if let photos = root?.photos, !photos.isEmpty {
-                        PostPhotos(names: photos, height: 170)
-                            .padding(.top, 4)
-                    }
-                    actions
-                        .padding(.top, 6)
-                }
-            }
-
-            ForEach(followUps) { entry in
-                PostRow(connectsDown: hasBridge || entry.id != followUps.last?.id,
-                        avatarSize: PostMetrics.smallAvatar) {
-                    PostAvatar(kind: .thought(thread.emoji), size: PostMetrics.smallAvatar)
-                } content: {
-                    followUp(entry)
-                }
-            }
-
-            if hasBridge {
-                if let onContinue {
-                    Button(action: onContinue) {
-                        BridgePost(text: thread.bridge.nextQuestion)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("\(thread.displayTitle)에 생각을 이어 적습니다")
-                } else {
-                    BridgePost(text: thread.bridge.nextQuestion)
-                }
-            }
-        }
-        .padding(.horizontal, PostMetrics.side)
-        .padding(.vertical, 14)
-        .contentShape(Rectangle())
-    }
-
-    /// 핵심으로 추린 생각이나 직전 생각 — 다시 들어올 때 맥락을 되살린다.
-    private func followUp(_ entry: ThoughtEntry) -> some View {
-        let isLast = entry.id == thread.lastEntry?.id
-        return VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
-                if entry.layer > 0 { LayerBadge(entry: entry) }
-                if isLast {
-                    Text("직전 생각")
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(.secondary)
-                }
-            }
-            if !entry.content.isEmpty {
-                Text(entry.content)
-                    .font(.subheadline)
-                    .foregroundStyle(entry.layer >= 2 ? .primary : .secondary)
-                    .lineSpacing(3)
-                    .lineLimit(3)
-                    .multilineTextAlignment(.leading)
-            }
-            if !entry.photos.isEmpty {
-                PostPhotos(names: entry.photos, height: 80)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(isLast ? String(localized: "직전 생각") : entry.layerLabel): \(entry.content)")
-    }
-
-    /// 첫 생각에 이어 적은 생각의 수 — 첫 생각 자신은 세지 않는다.
-    private var replies: Int { max(thread.entryCount - 1, 0) }
-
-    /// 말풍선. 이어 적은 생각이 없으면 숫자 없이 단추만.
-    private var replyLabel: some View {
-        HStack(spacing: 5) {
-            Image(systemName: "bubble.left")
-            if replies > 0 {
-                Text("\(replies)")
-            }
-        }
-    }
-
-    /// 글 아래 한 줄 — 답글(이어 적은 생각) · 공유 · 붙인 자료 · 쌓인 생각 시간.
-    private var actions: some View {
-        HStack(spacing: 18) {
-            if let onContinue {
-                Button(action: onContinue) {
-                    replyLabel
-                        .frame(minWidth: 28, minHeight: 28, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("이어서 생각하기")
-                .accessibilityValue(replies > 0 ? String(localized: "\(replies)개 생각") : "")
-                .accessibilityHint("\(thread.displayTitle)에 생각을 이어 적습니다")
-            } else {
-                replyLabel
-                    .accessibilityLabel("\(replies)개 생각")
-            }
-            ThreadShareButton(thread: thread)
-                .buttonStyle(.plain)
-            if thread.referenceCount > 0 {
-                Label("\(thread.referenceCount)", systemImage: "paperclip")
-                    .accessibilityLabel(Text("자료") + Text(verbatim: " \(thread.referenceCount)"))
-            }
-            if thread.totalThinkingSeconds >= 60 {
-                Label(thread.formattedThinkingTime, systemImage: "clock")
-                    .accessibilityLabel("누적 \(thread.formattedThinkingTime)")
-            }
-        }
-        .font(.subheadline)
-        .foregroundStyle(.secondary)
-    }
-}
-
 #Preview {
-    ScrollView {
-        VStack(spacing: 0) {
-            ThreadCardView(thread: ThoughtThread.sampleThreads[0], onContinue: {})
-            Divider()
-            ThreadCardView(thread: ThoughtThread.sampleThreads[1], onContinue: {})
-        }
+    VStack(spacing: 12) {
+        BridgeCard(text: ThoughtThread.sampleThreads[0].bridge.nextQuestion)
+        Button("이어서 생각하기") {}.buttonStyle(PrimaryButtonStyle())
+        Button("여기서 끊어두기") {}.buttonStyle(QuietButtonStyle())
     }
+    .padding()
+    .background(Color.paper)
 }

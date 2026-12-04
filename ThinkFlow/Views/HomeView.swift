@@ -11,6 +11,10 @@ struct HomeView: View {
     @State private var continueThread: ThoughtThread?
     @State private var exportFile: ExportFile?
     @State private var showSupport = false
+    /// 아직 줄기가 되지 않은 메모 목록.
+    @State private var showDumpList = false
+    @State private var sharePayload: ThreadSharePayload?
+    @Environment(\.dynamicTypeSize) private var typeSize
     /// 무료 한도 · 잠긴 위젯에 부딪혔을 때 띄우는 페이월.
     @State private var paywallReason: PaywallReason?
     /// 구독 중인 사람에게 6개월째 · 갱신 7일 전에 한 번씩 서는 '구독 졸업' 평생가.
@@ -92,41 +96,37 @@ struct HomeView: View {
     private var home: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                VStack(spacing: 0) {
-
-                    // MARK: - 글쓰기 줄 (맨 위에서 바로 생각을 꺼낸다)
-                    composerRow
-                    Divider()
-
-                    // MARK: - 첫 실행 / 빈 상태
-                    if store.threads.isEmpty && store.dumpItems.isEmpty {
-                        emptyState
-                    }
-
-                    // MARK: - 덤프 대기 중인 생각들
-                    if !store.dumpItems.isEmpty {
-                        dumpQueueSection
-                    }
-
-                    // MARK: - 피드: 한 줄 타임라인. 가장 최근에 글을 쓴 스레드가 맨 위
-                    // (열어 보기만 해서는 올라오지 않는다)
+                VStack(alignment: .leading, spacing: 0) {
+                    // 가장 최근에 글을 쓴 줄기가 먼저 (열어 보기만 해서는 올라오지 않는다)
                     let feed = store.threads.sorted { $0.lastWrittenAt > $1.lastWrittenAt }
-                    ForEach(feed) { thread in
-                        post(thread)
 
-                        // 응원 부탁 (생각을 꽤 쌓아 온 Pro 에게만, 드물게) — 첫 글 아래
-                        if thread.id == feed.first?.id, pro.hasPro {
+                    // 맨 위에는 하나만: 끊어둔 문장이 있는 가장 최근 줄기. 없으면 가장 최근 줄기의 직전 생각.
+                    if let resume = feed.first(where: { !$0.bridge.nextQuestion.isEmpty }) ?? feed.first {
+                        resumeCard(resume)
+
+                        // 응원 부탁 (생각을 꽤 쌓아 온 Pro 에게만, 드물게)
+                        if pro.hasPro {
                             LeeoTipAskSlot<ThinkFlowSpec>(tipJar: ThinkFlowTip.tipJar,
                                                           reached: ThinkFlowTipMoments.reachedNow(in: store.threads))
-                                .padding(.horizontal, PostMetrics.side)
                         }
-                    }
 
-                    Spacer(minLength: 40)
+                        let others = feed.filter { $0.id != resume.id }
+                        if !others.isEmpty {
+                            otherThreads(others)
+                        }
+                    } else {
+                        emptyState
+                    }
                 }
+                .padding(.horizontal, PostMetrics.side)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
             .background(Color.appBackground)
-            .inlineNavigationTitle()
+            .safeAreaInset(edge: .bottom) {
+                composerBar
+            }
+            .navigationTitle(Text(verbatim: ThinkFlowSpec.displayName))
             .toolbar {
                 ToolbarItem(placement: .barTrailing) {
                     exportMenu
@@ -151,6 +151,10 @@ struct HomeView: View {
             .sheet(isPresented: $showBrainDump) {
                 BrainDumpSheet()
             }
+            .sheet(isPresented: $showDumpList) {
+                DumpListSheet()
+            }
+            .shareSheet(item: $sharePayload) { $0.items }
             .sheet(item: $handoffSeed) { seed in
                 BrainDumpSheet(seed: seed.text)
             }
@@ -205,7 +209,7 @@ struct HomeView: View {
     }
 
     private var isPresentingSheet: Bool {
-        showBrainDump || handoffSeed != nil || continueThread != nil || exportFile != nil || showSupport || paywallReason != nil
+        showBrainDump || showDumpList || handoffSeed != nil || continueThread != nil || exportFile != nil || showSupport || paywallReason != nil
     }
 
     #if DEBUG
@@ -216,6 +220,8 @@ struct HomeView: View {
         case "thread": screenshotThreadID = store.mostRecentThread?.id
         case "dump": showBrainDump = true
         case "paywall": paywallReason = .settings
+        case "settings": showSupport = true
+        case "dumps": showDumpList = true
         default: break
         }
     }
@@ -300,108 +306,284 @@ struct HomeView: View {
         exportFile = ExportFile(url: url)
     }
     
-    // MARK: - 글쓰기 줄 (피드 맨 위)
+    // MARK: - 여기서 이어서 (맨 위 카드 하나)
 
-    private var composerRow: some View {
-        Button {
-            showBrainDump = true
-        } label: {
-            PostRow {
-                PostAvatar(kind: .thought("💭"))
-            } content: {
-                VStack(alignment: .leading, spacing: 2) {
-                    PostAuthor()
-                    Text("무슨 생각이에요?")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
+    private func resumeCard(_ thread: ThoughtThread) -> some View {
+        let question = thread.bridge.nextQuestion
+        let hasBridge = !question.isEmpty
+        let last = thread.lastEntry
+        return VStack(alignment: .leading, spacing: 14) {
+            Button { open(thread) } label: {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 8) {
+                        ThoughtSymbol(kind: hasBridge ? .bridge : (last?.symbolKind ?? .memo), size: 24)
+                        Text("여기서 이어서 · \(thread.lastWrittenAt.postAge)",
+                             comment: "Home resume card header. %@ = relative time, e.g. '1 hr. ago'")
+                            .font(.footnote.weight(.bold))
+                            .foregroundStyle(hasBridge ? Color.bridgeText : Color.subInk)
+                    }
+                    Text(hasBridge ? question : (last?.content ?? thread.displayTitle))
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(Color.ink)
+                        .lineSpacing(3)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let core = thread.latestCore, !core.content.isEmpty {
+                        HStack(alignment: .top, spacing: 8) {
+                            ThoughtSymbol(kind: .core, size: 20)
+                            Text(core.content)
+                                .font(.subheadline)
+                                .foregroundStyle(Color.subInk)
+                                .lineLimit(3)
+                                .multilineTextAlignment(.leading)
+                        }
+                    }
+                    Text(verbatim: "\(thread.emoji) \(thread.displayTitle)")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Color.subInk)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+
+            Button("이어서 생각하기") { continueThread = thread }
+                .buttonStyle(PrimaryButtonStyle())
+                .accessibilityHint("\(thread.displayTitle)에 생각을 이어 적습니다")
+        }
+        .padding(16)
+        .background(Color.card, in: RoundedRectangle(cornerRadius: 18))
+        .overlay(alignment: .leading) {
+            // 오늘 잇는 자리라는 표시: 왼쪽 주황 선
+            if hasBridge {
+                Capsule().fill(Color.bridge).frame(width: 4).padding(.vertical, 16)
+                    .accessibilityHidden(true)
+            }
+        }
+        .foldShown(split && thread.id == shownThread?.id)
+        .contextMenu { threadMenu(thread) }
+    }
+
+    // MARK: - 다른 생각 (제목 + 끊어둔 문장 한 줄)
+
+    private func otherThreads(_ threads: [ThoughtThread]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("다른 생각 \(threads.count)", comment: "Home section header. %lld = number of other thought threads")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(Color.subInk)
+                .padding(.horizontal, 4)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) {
+                ForEach(threads) { thread in
+                    if thread.id != threads.first?.id {
+                        Divider().overlay(Color.chip)
+                    }
+                    threadRow(thread)
                 }
             }
-            .padding(.horizontal, PostMetrics.side)
-            .padding(.vertical, 14)
+            .padding(.horizontal, 14)
+            .background(Color.card, in: RoundedRectangle(cornerRadius: 18))
+        }
+        .padding(.top, 24)
+    }
+
+    private func threadRow(_ thread: ThoughtThread) -> some View {
+        let question = thread.bridge.nextQuestion
+        // 아주 큰 글자에서는 '며칠 전' 을 아래로 내린다. 옆에 두면 제목이 몇 글자 폭으로 꺾인다.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        return Button { open(thread) } label: {
+            layout {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: "\(thread.emoji) \(thread.displayTitle)")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Color.ink)
+                        .lineLimit(2)
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        DayPill()
+                        Text(question.isEmpty ? String(localized: "아직 끊어둔 문장 없음", comment: "Home row: this thread has no bridge sentence yet") : question)
+                            .font(.subheadline)
+                            .foregroundStyle(Color.subInk)
+                            .lineLimit(2)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(thread.lastWrittenAt.postAge)
+                    .font(.footnote)
+                    .foregroundStyle(Color.subInk)
+            }
+            .padding(.vertical, 12)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("생각 꺼내기")
-        .accessibilityAddTraits(.isButton)
-        .keyboardShortcut("n")
-        .accessibilityHint("머릿속 생각을 적어 새 스레드를 만듭니다")
+        .foldShown(split && thread.id == shownThread?.id)
+        .accessibilityElement(children: .combine)
+        .accessibilityAction(named: Text("이어서 생각하기")) { continueThread = thread }
+        .contextMenu { threadMenu(thread) }
+    }
+
+    /// 줄에서 뺀 단추들(이어 쓰기 · 보내기)은 길게 누르면 나온다.
+    @ViewBuilder
+    private func threadMenu(_ thread: ThoughtThread) -> some View {
+        Button {
+            continueThread = thread
+        } label: {
+            Label("이어서 생각하기", systemImage: "arrow.turn.down.right")
+        }
+        Button {
+            sharePayload = ThreadSharePayload(thread)
+        } label: {
+            Label("공유", systemImage: "paperplane")
+        }
+    }
+
+    // MARK: - 아래 한 줄: 새 생각 적기 + 흩어진 메모
+
+    private var composerBar: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 8))
+        return layout {
+            Button {
+                showBrainDump = true
+            } label: {
+                Text("새 생각 적기…", comment: "Home bottom bar: opens the new thought composer")
+                    .foregroundStyle(Color.subInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .buttonStyle(QuietButtonStyle())
+            .accessibilityLabel("생각 꺼내기")
+            .keyboardShortcut("n")
+            .accessibilityHint("머릿속 생각을 적어 새 스레드를 만듭니다")
+
+            if !store.dumpItems.isEmpty {
+                Button {
+                    showDumpList = true
+                } label: {
+                    Text("흩어진 메모 \(store.dumpItems.count)",
+                         comment: "Home bottom bar: opens the list of unsorted notes. %lld = count")
+                }
+                .buttonStyle(QuietButtonStyle())
+                .accessibilityHint(Text("아직 정리 안 된 생각들"))
+            }
+        }
+        .padding(.horizontal, PostMetrics.side)
+        .padding(.vertical, 8)
+        .background(Color.appBackground)
     }
 
     // MARK: - 빈 상태 (첫 실행)
 
     private var emptyState: some View {
         VStack(spacing: 16) {
-            Image(systemName: "brain.head.profile")
-                .font(.system(size: 52))
-                .foregroundStyle(.secondary)
-                .symbolRenderingMode(.hierarchical)
-                .accessibilityHidden(true)
+            // 아이콘의 두 조각: 어제 멈춘 생각 위에 오늘 잇는 생각
+            HStack(spacing: -10) {
+                DayPill().scaleEffect(2.4).offset(y: -10)
+                DayPill(isToday: true).scaleEffect(2.4).offset(y: 10)
+            }
+            .frame(height: 64)
 
             VStack(spacing: 6) {
                 Text("생각을 이어 나가 보세요")
                     .font(.title3)
                     .fontWeight(.bold)
+                    .foregroundStyle(Color.ink)
                     .accessibilityAddTraits(.isHeader)
                 Text("머릿속에 떠다니는 생각을 꺼내 두면\n다음에 이어서 더 깊이 생각할 수 있어요.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                     .multilineTextAlignment(.center)
                     .lineSpacing(3)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.horizontal, PostMetrics.side)
         .padding(.vertical, 60)
     }
+}
 
-    // MARK: - 덤프 대기 목록 (아직 올리지 않은 글)
+// MARK: - 흩어진 메모 (아직 줄기가 되지 않은 생각들)
 
-    private var dumpQueueSection: some View {
-        VStack(spacing: 0) {
-            sectionHeader(title: "아직 정리 안 된 생각들", subtitle: "탭하면 생각 스레드가 됩니다")
-            ForEach(store.dumpItems) { item in
-                dumpItemRow(item)
-                Divider()
+/// 꺼내 두기만 한 메모 목록. 누르면 생각 줄기가 된다.
+private struct DumpListSheet: View {
+    @Environment(ThoughtStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var showPaywall = false
+    private var pro: ProStore { .shared }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("탭하면 생각 스레드가 됩니다")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.subInk)
+                        .padding(.horizontal, 4)
+                    VStack(spacing: 0) {
+                        ForEach(store.dumpItems) { item in
+                            if item.id != store.dumpItems.first?.id {
+                                Divider().overlay(Color.chip)
+                            }
+                            row(item)
+                        }
+                    }
+                    .padding(.horizontal, 14)
+                    .background(Color.card, in: RoundedRectangle(cornerRadius: 18))
+                }
+                .padding(.horizontal, PostMetrics.side)
+                .padding(.vertical, 12)
+            }
+            .background(Color.appBackground)
+            .navigationTitle("아직 정리 안 된 생각들")
+            .inlineNavigationTitle()
+            .toolbar {
+                ToolbarItem(placement: .barLeading) {
+                    Button("닫기", systemImage: "xmark") { dismiss() }
+                }
             }
         }
+        .sheet(isPresented: $showPaywall) {
+            ProPaywallView(reason: .threadLimit)
+        }
+        .onChange(of: store.dumpItems.isEmpty) { _, isEmpty in
+            if isEmpty { dismiss() }
+        }
+        #if os(macOS)
+        .frame(minWidth: 420, minHeight: 360)
+        #endif
     }
 
-    @ViewBuilder
-    private func dumpItemRow(_ item: DumpItem) -> some View {
+    private func row(_ item: DumpItem) -> some View {
         Button {
-            // 칸이 다 찼으면 생각은 목록에 그대로 두고 페이월을 띄운다.
+            // 칸이 다 찼으면 메모는 목록에 그대로 두고 페이월을 띄운다.
             if pro.canStartThread(existing: store.threads.count) {
                 store.promoteDumpItemToThread(id: item.id)
             } else {
-                paywallReason = .threadLimit
+                showPaywall = true
             }
         } label: {
-            PostRow(avatarSize: PostMetrics.smallAvatar) {
-                PostAvatar(kind: .thought("💭"), size: PostMetrics.smallAvatar)
-                    .opacity(0.55)
-            } content: {
-                HStack(alignment: .top, spacing: 10) {
-                    Text(item.content)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
-                    if !item.photos.isEmpty {
-                        Image(systemName: "photo")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .accessibilityLabel("사진")
-                    }
-                    Image(systemName: "arrow.up.right")
+            HStack(alignment: .top, spacing: 10) {
+                ThoughtSymbol(kind: .memo, size: 24)
+                    .accessibilityHidden(true)
+                Text(item.content)
+                    .font(.body)
+                    .foregroundStyle(Color.ink)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if !item.photos.isEmpty {
+                    Image(systemName: "photo")
                         .font(.subheadline)
-                        .foregroundStyle(.tertiary)
-                        .accessibilityHidden(true)
+                        .foregroundStyle(Color.subInk)
+                        .accessibilityLabel("사진")
                 }
             }
-            .padding(.horizontal, PostMetrics.side)
             .padding(.vertical, 12)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -416,39 +598,6 @@ struct HomeView: View {
                 Label("삭제", systemImage: "trash")
             }
         }
-    }
-
-    // MARK: - 피드의 글 하나
-
-    @ViewBuilder
-    private func post(_ thread: ThoughtThread) -> some View {
-        Button { open(thread) } label: {
-            ThreadCardView(thread: thread, onContinue: { continueThread = thread })
-        }
-        .buttonStyle(.plain)
-        .foldShown(split && thread.id == shownThread?.id)
-        // 글 안의 답글 단추 · 끊어둔 문장이 글 링크에 묻혀도 동작으로 닿게
-        .accessibilityAction(named: Text("이어서 생각하기")) { continueThread = thread }
-        Divider()
-    }
-
-    // MARK: - 피드 구획 제목
-
-    private func sectionHeader(title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(title)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.primary)
-            Text(subtitle)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, PostMetrics.side)
-        .padding(.top, 20)
-        .padding(.bottom, 8)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -474,7 +623,7 @@ private struct FoldThreadPane: View {
 private extension View {
     /// 펼친 화면에서 결과 쪽에 열린 글의 바탕을 살짝 눌러 둔다.
     func foldShown(_ isShown: Bool) -> some View {
-        background(isShown ? Color.primary.opacity(0.06) : Color.clear)
+        background(isShown ? Color.ink.opacity(0.06) : Color.clear, in: RoundedRectangle(cornerRadius: 12))
             .accessibilityAddTraits(isShown ? .isSelected : [])
     }
 }

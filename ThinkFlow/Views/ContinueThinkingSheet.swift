@@ -91,7 +91,15 @@ struct ContinueThinkingSheet: View {
                 .padding(.vertical, 16)
             }
             .background(Color.appBackground)
-            .navigationTitle(phase == .thinking ? String(localized: "이어서 생각하기") : String(localized: "문장 끊어두기"))
+            .safeAreaInset(edge: .bottom) {
+                if phase == .bridging {
+                    BridgeSaveBar {
+                        saveBridge()
+                        dismiss()
+                    }
+                }
+            }
+            .navigationTitle(phase == .thinking ? String(localized: "이어서 생각하기") : String(localized: "여기서 끊어두기"))
             .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .barLeading) {
@@ -110,12 +118,6 @@ struct ContinueThinkingSheet: View {
                         }
                         .fontWeight(.semibold)
                         .disabled(!hasAnyInput)
-                    } else {
-                        Button("완료", systemImage: "checkmark") {
-                            saveBridge()
-                            dismiss()
-                        }
-                        .fontWeight(.semibold)
                     }
                 }
             }
@@ -174,7 +176,7 @@ struct ContinueThinkingSheet: View {
                         if !prefill.isEmpty && newThoughts.isEmpty {
                             Text("여기서 끊어뒀어요")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(Color.bridgeText)
                                 .padding(.top, 2)
                         }
                         PostEditor(text: $draft,
@@ -190,7 +192,7 @@ struct ContinueThinkingSheet: View {
                             Spacer()
                             Text("\(draft.count)자")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.subInk)
                         }
                     }
                 }
@@ -209,7 +211,7 @@ struct ContinueThinkingSheet: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(draftIsEmpty ? .tertiary : .primary)
+                    .foregroundStyle(draftIsEmpty ? Color.subInk : Color.ink)
                     .disabled(draftIsEmpty)
                     .accessibilityHint("입력한 생각을 한 덩어리로 추가하고 다음 생각을 적습니다")
                 }
@@ -225,18 +227,15 @@ struct ContinueThinkingSheet: View {
     private func contextRow(_ entry: ThoughtEntry) -> some View {
         let isLast = entry.id == thread.lastEntry?.id
         return PostRow(connectsDown: true) {
-            PostAvatar(kind: entry.isReference ? .reference : .thought(thread.emoji))
+            ThoughtSymbol(kind: entry.symbolKind, size: 32)
         } content: {
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    PostAuthor(name: entry.isReference ? (entry.source ?? String(localized: "자료")) : String(localized: "나"),
-                               date: entry.createdAt)
-                    if entry.layer > 0 { LayerBadge(entry: entry) }
-                }
+                PostAuthor(name: entry.isReference ? (entry.source ?? String(localized: "자료")) : String(localized: "나"),
+                           date: entry.createdAt)
                 if !entry.content.isEmpty {
                     Text(entry.content)
                         .font(.subheadline)
-                        .foregroundStyle(entry.layer >= 2 ? .primary : .secondary)
+                        .foregroundStyle(entry.layer >= 2 ? Color.ink : Color.subInk)
                         .lineSpacing(3)
                         .lineLimit(4)
                 }
@@ -284,7 +283,7 @@ struct ContinueThinkingSheet: View {
                                 }
                             }
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subInk)
 
                             Spacer()
 
@@ -295,7 +294,7 @@ struct ContinueThinkingSheet: View {
                                     .font(.subheadline)
                                     .fontWeight(.semibold)
                             }
-                            .tint(.teal)
+                            .tint(Color.ink)
                             .disabled(refDraftIsEmpty)
                             .accessibilityHint("입력한 자료를 이 생각 흐름에 붙입니다")
                         }
@@ -312,10 +311,10 @@ struct ContinueThinkingSheet: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("조사 결과·자료 붙이기")
                                 .font(.subheadline.weight(.medium))
-                                .foregroundStyle(.teal)
+                                .foregroundStyle(Color.ink)
                             Text("예: 클로드에게 물어본 결과 정리")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.subInk)
                         }
                     }
                     .contentShape(Rectangle())
@@ -338,7 +337,7 @@ struct ContinueThinkingSheet: View {
                     PostAuthor(name: source.isEmpty ? String(localized: "자료") : source)
                     Text(ref.content)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                         .lineSpacing(3)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -348,7 +347,7 @@ struct ContinueThinkingSheet: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                         .frame(minWidth: 28, minHeight: 28)
                         .contentShape(Rectangle())
                 }
@@ -372,7 +371,7 @@ struct ContinueThinkingSheet: View {
                     if !thought.text.isEmpty {
                         Text(thought.text)
                             .font(.body)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color.ink)
                             .lineSpacing(3)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
@@ -387,7 +386,7 @@ struct ContinueThinkingSheet: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subInk)
                         .frame(minWidth: 28, minHeight: 28)
                         .contentShape(Rectangle())
                 }
@@ -402,40 +401,10 @@ struct ContinueThinkingSheet: View {
     // MARK: - Phase 2: 문장 끊어두기
 
     private var bridgingPhase: some View {
-        VStack(alignment: .leading, spacing: 20) {
-
-            // 안내
-            Text("막혀서 멈추는 게 아니라, 아직 쓸 게 있을 때 여기서 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .lineSpacing(4)
-
-            // 미완성 문장 입력
-            VStack(alignment: .leading, spacing: 8) {
-                TextEditor(text: $nextStartingPoint)
-                    .focused($isNextFocused)
-                    .frame(minHeight: 120)
-                    .scrollContentBackground(.hidden)
-                    .font(.body)
-                    .lineSpacing(4)
-                    .accessibilityLabel("이어질 문장 끊기")
-                    .accessibilityHint("다음에 이어서 생각할 미완성 문장을 적습니다")
-
-                if nextStartingPoint.isEmpty {
-                    Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면—\"")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .padding(16)
-            .background(.orange.opacity(0.04))
-            .clipShape(RoundedRectangle(cornerRadius: 14))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.orange.opacity(hasNextPoint ? 0.3 : 0.1), lineWidth: 1.5)
-            )
-        }
-        .onAppear { isNextFocused = true }
+        // 방금 올린 생각까지 담긴 지금의 줄기에서 마지막 생각을 가져온다
+        let current = store.threads.first { $0.id == thread.id } ?? thread
+        return BridgeComposer(lastThought: current.lastEntry?.content, text: $nextStartingPoint, focus: $isNextFocused)
+            .onAppear { isNextFocused = true }
     }
 
     // MARK: - 세션 타이머
@@ -443,15 +412,15 @@ struct ContinueThinkingSheet: View {
     private var sessionTimer: some View {
         VStack(spacing: 4) {
             HStack {
-                Image(systemName: "brain.head.profile")
-                    .foregroundStyle(.purple.opacity(0.5))
+                Image(systemName: "clock")
+                    .foregroundStyle(Color.subInk)
                 Text(sessionStart, style: .timer)
                     .font(.caption)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
                 Text("생각 중...")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subInk)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("사고 세션 진행 중")
@@ -465,7 +434,7 @@ struct ContinueThinkingSheet: View {
                         .font(.body)
                         .frame(minHeight: 44)
                 }
-                .tint(.purple)
+                .tint(Color.ink)
                 .accessibilityHint("이어생각 Pro를 소개하는 화면을 엽니다")
             }
         }

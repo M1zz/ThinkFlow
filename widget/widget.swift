@@ -65,24 +65,46 @@ struct BridgeTimelineProvider: AppIntentTimelineProvider {
     }
 }
 
-// MARK: - 정제된 핵심 한 줄 (위젯 전용, 앱 카드와 동일한 레이어 색 규칙)
+// MARK: - 정제된 핵심 한 줄 (위젯 전용, 앱과 같은 심볼 규칙)
 
 struct WidgetCoreLine: View {
     let entry: ThoughtEntry
 
     var body: some View {
         HStack(spacing: 4) {
-            Circle()
-                .fill(entry.layerAccent)
-                .frame(width: 5, height: 5)
-            Text(entry.layerLabel)
-                .font(.system(size: 8, weight: .semibold))
-                .foregroundStyle(entry.layerAccent)
+            ThoughtSymbol(kind: entry.symbolKind, size: 12)
             Text(entry.content)
                 .font(.system(size: 9))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .lineLimit(1)
         }
+    }
+}
+
+/// 끊어둔 문장의 이름표: 주황 심볼과 주황 글자.
+struct WidgetBridgeLabel: View {
+    var body: some View {
+        HStack(spacing: 4) {
+            ThoughtSymbol(kind: .bridge, size: 13)
+                .accessibilityHidden(true)
+            Text("다음에 생각할 것")
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(Color.bridgeText)
+        }
+    }
+}
+
+/// 생각이 하나도 없을 때.
+struct WidgetEmptyView: View {
+    var body: some View {
+        VStack(spacing: 8) {
+            ThoughtSymbol(kind: .bridge, size: 36)
+                .accessibilityHidden(true)
+            Text("새 생각을 시작하세요")
+                .font(.caption)
+                .foregroundStyle(Color.subInk)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -109,14 +131,12 @@ struct SmallWidgetView: View {
                 // 다음 질문 (끊어둔 문장)
                 if !thread.bridge.nextQuestion.isEmpty {
                     VStack(alignment: .leading, spacing: 3) {
-                        Label("다음에 생각할 것", systemImage: "arrow.right.circle.fill")
-                            .font(.system(size: 9, weight: .semibold))
-                            .foregroundStyle(.orange)
+                        WidgetBridgeLabel()
                         Text(thread.bridge.nextQuestion)
                             .font(.system(size: 11))
                             .fontWeight(.medium)
                             .lineLimit(4)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color.ink)
                     }
                 }
 
@@ -130,16 +150,7 @@ struct SmallWidgetView: View {
         }
     }
 
-    private var emptyView: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "brain.head.profile")
-                .font(.largeTitle)
-                .foregroundStyle(.orange.opacity(0.6))
-            Text("새 생각을 시작하세요")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-    }
+    private var emptyView: some View { WidgetEmptyView() }
 }
 
 // MARK: - Medium Widget (브릿지 전체 + 되살릴 생각)
@@ -163,17 +174,15 @@ struct MediumWidgetView: View {
 
                     if !thread.bridge.nextQuestion.isEmpty {
                         VStack(alignment: .leading, spacing: 2) {
-                            Label("다음에 생각할 것", systemImage: "arrow.right.circle.fill")
-                                .font(.system(size: 9, weight: .semibold))
-                                .foregroundStyle(.orange)
+                            WidgetBridgeLabel()
                             Text(thread.bridge.nextQuestion)
                                 .font(.system(size: 10, weight: .medium))
                                 .lineLimit(2)
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(Color.ink)
                         }
                         .padding(6)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.orange.opacity(0.08))
+                        .background(Color.bridgeSoft)
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
 
@@ -198,7 +207,7 @@ struct MediumWidgetView: View {
                                 Text(thread.formattedThinkingTime)
                                     .font(.system(size: 9))
                             }
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subInk)
                         }
                     }
 
@@ -208,10 +217,10 @@ struct MediumWidgetView: View {
                             HStack(spacing: 3) {
                                 Image(systemName: "moon.zzz.fill")
                                     .font(.system(size: 8))
-                                    .foregroundStyle(.purple)
+                                    .foregroundStyle(Color.subInk)
                                 Text("되살릴 생각")
                                     .font(.system(size: 8, weight: .semibold))
-                                    .foregroundStyle(.purple)
+                                    .foregroundStyle(Color.subInk)
                             }
                             HStack(spacing: 3) {
                                 Text(dormant.emoji)
@@ -222,11 +231,11 @@ struct MediumWidgetView: View {
                             }
                             Text("\(dormant.daysSinceLastVisit)일째 잠자는 중")
                                 .font(.system(size: 8))
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(Color.subInk)
                         }
                         .padding(6)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.purple.opacity(0.06))
+                        .background(Color.chip)
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
 
@@ -242,32 +251,19 @@ struct MediumWidgetView: View {
     private func progressRing(ratio: Double, layer: Int) -> some View {
         ZStack {
             Circle()
-                .stroke(.gray.opacity(0.15), lineWidth: 2.5)
+                .stroke(Color.chip, lineWidth: 2.5)
             Circle()
                 .trim(from: 0, to: ratio)
-                .stroke(.orange.gradient, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                .stroke(Color.ink, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Text("L\(layer)")
                 .font(.system(size: 7, weight: .bold, design: .rounded))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
         }
         .frame(width: 26, height: 26)
     }
 
-    private var emptyView: some View {
-        HStack {
-            Spacer()
-            VStack(spacing: 8) {
-                Image(systemName: "brain.head.profile")
-                    .font(.largeTitle)
-                    .foregroundStyle(.orange.opacity(0.6))
-                Text("새 생각을 시작하세요")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-        }
-    }
+    private var emptyView: some View { WidgetEmptyView() }
 }
 
 // MARK: - Adaptive Widget View
@@ -304,7 +300,7 @@ struct ThinkFlowWidget: Widget {
                     LockedWidgetView()
                 }
             }
-            .containerBackground(.fill.tertiary, for: .widget)
+            .containerBackground(Color.card, for: .widget)
             // 잠긴 위젯은 앱의 페이월로 — 무엇이 잠겼는지 그 자리에서 보여 준다.
             .widgetURL(entry.isOpen ? Self.deepLinkURL(for: entry.thread) : ProAccess.paywallURL)
         }
@@ -327,12 +323,12 @@ struct LockedWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             Image(systemName: "lock.fill")
                 .font(.title3)
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color.subInk)
                 .accessibilityHidden(true)
             Spacer(minLength: 0)
             Text("눌러서 이어생각 Pro로 위젯을 여세요")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subInk)
                 .lineLimit(3)
                 .minimumScaleFactor(0.8)
         }
