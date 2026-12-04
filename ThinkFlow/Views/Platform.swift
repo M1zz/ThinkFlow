@@ -11,12 +11,18 @@ import AppKit
 // MARK: - 색 (값은 ThoughtSymbol.swift 의 팔레트)
 
 extension Color {
-    /// 화면 바탕.
-    static var appBackground: Color { .paper }
+    /// 화면 바탕. Vision Pro 는 창이 유리라 칠하지 않는다 — 칠하면 창이 불투명한 검은 판이 된다.
+    static var appBackground: Color {
+        #if os(visionOS)
+        .clear
+        #else
+        .paper
+        #endif
+    }
     /// 바탕 위에 한 겹 올린 판(얼굴, 입력칸).
     static var raisedBackground: Color { .chip }
     /// 묶음 목록의 바탕(결제 화면 · 설정).
-    static var groupedBackground: Color { .paper }
+    static var groupedBackground: Color { appBackground }
     /// 묶음 목록 위의 칸.
     static var groupedRaised: Color { .card }
 }
