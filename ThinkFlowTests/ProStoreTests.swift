@@ -54,6 +54,8 @@ final class ProStoreTests: XCTestCase {
         let url = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("ThinkFlow/ThinkFlow.storekit")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path),
+                          "실기기에서는 레포의 원본 파일을 읽을 수 없다 — 시뮬레이터 · 맥에서 본다")
         let session = try SKTestSession(contentsOf: url)
         session.resetToDefaultState()
         session.clearTransactions()
