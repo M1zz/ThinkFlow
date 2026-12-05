@@ -16,6 +16,7 @@
 # 그다음 `python3 scripts/make_marketing_screenshots.py <언어>` 가 글과 목업을 입힌다.
 set -e
 D="$1"; shift
+FAILED=""
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BID=com.leeo.thinkflow
 TMP="${TMPDIR:-/tmp}/thinkflow-shots"
@@ -102,14 +103,16 @@ for L in "$@"; do
     sleep 8
     # 시뮬레이터가 Documents 아래에 바로 못 쓸 때가 있어 임시 파일로 찍고 옮긴다
     # 아이패드는 앱을 띄운 직후 상태 막대(시각·날짜)가 통째로 비어 찍힐 때가 있다 → 비었으면 조금 있다 다시 찍는다
+    ok=""
     for try in 1 2 3 4; do
       xcrun simctl io "$D" screenshot --type=png "$TMP/shot.png" >/dev/null 2>&1 || continue
       if [ -n "$IPAD" ] && ! python3 -c "import sys;from PIL import Image;p=list(Image.open(sys.argv[1]).convert('L').crop((40,12,420,52)).getdata());sys.exit(max(p)-min(p)<40)" "$TMP/shot.png"; then
         sleep 4; continue
       fi
-      mv -f "$TMP/shot.png" "$OUT/$1"; break
+      mv -f "$TMP/shot.png" "$OUT/$1"; ok=1; break
     done
-    echo "  $L $1"
+    # 네 번 다 못 찍으면 옛 그림이 그대로 남는다 — 성공처럼 보이지 않게 따로 센다
+    if [ -n "$ok" ]; then echo "  $L $1"; else echo "  ✗ $L $1 — 못 찍음(옛 그림이 남아 있음)"; FAILED="$FAILED $L/$1"; fi
   }
   if [ -n "$IPAD" ]; then
     shot ipad-01-home.png     home
@@ -125,3 +128,4 @@ for L in "$@"; do
   fi
 done
 xcrun simctl terminate "$D" $BID 2>/dev/null || true
+if [ -n "$FAILED" ]; then echo "✗ 못 찍은 그림:$FAILED"; exit 1; fi
