@@ -285,6 +285,8 @@ struct PostPhotos: View {
     var onRemove: ((String) -> Void)?
 
     @State private var shown: Shown?
+    /// 풀어 둔 사진. 파일은 `.task` 에서 메인 밖에서 읽는다 (→ PhotoStore.image).
+    @State private var images: [String: CGImage] = [:]
 
     private struct Shown: Identifiable {
         let name: String
@@ -295,7 +297,7 @@ struct PostPhotos: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(names, id: \.self) { name in
-                    if let image = PhotoStore.image(named: name) {
+                    if let image = images[name] ?? PhotoStore.cachedImage(named: name) {
                         Image(decorative: image, scale: 1)
                             .resizable()
                             .scaledToFit()
@@ -325,6 +327,11 @@ struct PostPhotos: View {
                 }
             }
         }
+        .task(id: names) {
+            for name in names where images[name] == nil {
+                if let image = await PhotoStore.image(named: name) { images[name] = image }
+            }
+        }
         .coverOrSheet(item: $shown) { photo in
             PhotoViewer(name: photo.name)
         }
@@ -337,11 +344,12 @@ private struct PhotoViewer: View {
     @Environment(\.dismiss) private var dismiss
     @State private var zoom: CGFloat = 1
     @GestureState private var pinch: CGFloat = 1
+    @State private var loaded: CGImage?
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             Color.black.ignoresSafeArea()
-            if let image = PhotoStore.image(named: name) {
+            if let image = loaded ?? PhotoStore.cachedImage(named: name) {
                 Image(decorative: image, scale: 1)
                     .resizable()
                     .scaledToFit()
@@ -369,6 +377,7 @@ private struct PhotoViewer: View {
             .padding(12)
             .accessibilityLabel("닫기")
         }
+        .task(id: name) { loaded = await PhotoStore.image(named: name) }
     }
 }
 
@@ -392,8 +401,10 @@ struct PhotoPickerButton: View {
             picked = []
             Task {
                 for item in items {
-                    guard let data = try? await item.loadTransferable(type: Data.self),
-                          let name = PhotoStore.save(data) else { continue }
+                    guard let data = try? await item.loadTransferable(type: Data.self) else { continue }
+                    // 사진 줄이기 · JPEG 쓰기는 메인 스레드 밖에서 (여러 장이면 화면이 멈췄다).
+                    guard let name = await Task.detached(priority: .userInitiated, operation: { PhotoStore.save(data) }).value
+                    else { continue }
                     withAnimation(.easeInOut(duration: 0.2)) { photos.append(name) }
                 }
             }

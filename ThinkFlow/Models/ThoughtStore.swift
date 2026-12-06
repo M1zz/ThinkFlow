@@ -356,11 +356,22 @@ enum PhotoStore {
         return CGImageDestinationFinalize(destination) ? name : nil
     }
 
-    static func image(named name: String) -> CGImage? {
-        if let cached = cache.object(forKey: name as NSString) { return cached }
-        guard let source = CGImageSourceCreateWithURL(url(for: name) as CFURL, nil),
-              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return nil }
-        cache.setObject(image, forKey: name as NSString)
+    /// 이미 풀어 둔 사진만 바로 준다 — 화면 그리는 중에 파일을 읽지 않는다.
+    static func cachedImage(named name: String) -> CGImage? {
+        cache.object(forKey: name as NSString)
+    }
+
+    /// 파일 읽기와 풀기(최대 2000px)는 메인 스레드 밖에서 한다. 화면에서 풀면 스크롤 · 시트가 멈춘다.
+    static func image(named name: String) async -> CGImage? {
+        if let cached = cachedImage(named: name) { return cached }
+        let url = url(for: name)
+        let image = await Task.detached(priority: .userInitiated) { () -> CGImage? in
+            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+            return CGImageSourceCreateImageAtIndex(
+                source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
+            )
+        }.value
+        if let image { cache.setObject(image, forKey: name as NSString) }
         return image
     }
 
