@@ -104,7 +104,7 @@
     }
   ],
   "settings": {
-    "_applicationInternalID": "0",
+    "_applicationInternalID": "",
     "_developerTeamID": "QGAQ3AY3R3",
     "_failTransactionsEnabled": false,
     "_lastSynchronizedDate": 0,
