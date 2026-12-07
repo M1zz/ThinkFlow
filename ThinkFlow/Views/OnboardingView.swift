@@ -120,7 +120,7 @@ struct OnboardingView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("끊어둔 문장")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color.bridgeText)
                         PostEditor(text: $bridge,
                                    placeholder: String(localized: "다음에 이어 쓸 문장"),
                                    minHeight: 90,
@@ -158,7 +158,7 @@ struct OnboardingView: View {
                         PostAuthor()
                         Text("여기서 끊어뒀어요")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color.bridgeText)
                             .padding(.top, 2)
                         PostEditor(text: $continued,
                                    placeholder: String(localized: "지금 이어지는 생각"),
@@ -244,7 +244,7 @@ struct OnboardingView: View {
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
-        .tint(.orange)
+        .tint(Color.bridgeText)
         .disabled(disabled)
     }
 
