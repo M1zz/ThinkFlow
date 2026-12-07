@@ -26,6 +26,11 @@ struct HomeView: View {
     @State private var path: [ThoughtThread.ID] = []
     /// 아이폰 듀오를 폈을 때 결과 쪽 판에 펼쳐 둔 스레드. 없으면 가장 최근 스레드.
     @State private var shownThreadID: ThoughtThread.ID?
+    /// 처음 연 사람에게 한 번 보여 주는 안내 (→ OnboardingView). 데이터가 있으면 본 것으로 친다.
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State private var showOnboarding = false
+    /// 안내 끝에서 "첫 생각 꺼내기" 를 눌렀다 — 안내가 닫히면 새 생각 화면을 연다.
+    @State private var startAfterOnboarding = false
     @Environment(\.foldLayout) private var fold
     @Environment(\.horizontalSizeClass) private var sizeClass
     #if DEBUG
@@ -173,6 +178,25 @@ struct HomeView: View {
             handleDeepLink(url)
         }
         .focusedSceneValue(\.newThought) { showBrainDump = true }
+        .onboardingCover(isPresented: $showOnboarding, onDismiss: {
+            if startAfterOnboarding {
+                startAfterOnboarding = false
+                showBrainDump = true
+            }
+        }) {
+            OnboardingView { startFirst in
+                hasSeenOnboarding = true
+                startAfterOnboarding = startFirst
+                showOnboarding = false
+            }
+        }
+        .onAppear { decideOnboarding() }
+        // 안내가 떠 있는 동안 생각이 들어오면(Siri · 복원) 이미 쓰는 사람이다 — 닫는다.
+        .onChange(of: hasData) { _, has in
+            guard has, showOnboarding, !Self.forcesOnboarding else { return }
+            hasSeenOnboarding = true
+            showOnboarding = false
+        }
         // Siri · Spotlight 에서 고른 생각을 연다 (→ OpenThoughtIntent).
         .onChange(of: store.openRequestID, initial: true) { _, id in
             guard let id else { return }
@@ -193,8 +217,31 @@ struct HomeView: View {
         #endif
     }
 
+    private var hasData: Bool { !store.threads.isEmpty || !store.dumpItems.isEmpty }
+
+    /// 새 설치에만 안내를 띄운다. 이미 생각이 있으면 본 것으로 표시하고, 스크린샷 · 시험 실행에서는 띄우지 않는다.
+    private func decideOnboarding() {
+        if Self.forcesOnboarding {
+            showOnboarding = true
+            return
+        }
+        guard !hasSeenOnboarding else { return }
+        if hasData { hasSeenOnboarding = true; return }
+        guard !OnboardingView.isAutomatedLaunch else { return }
+        showOnboarding = true
+    }
+
+    /// `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+    private static var forcesOnboarding: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-ForceOnboarding")
+        #else
+        false
+        #endif
+    }
+
     private var isPresentingSheet: Bool {
-        showBrainDump || showDumpList || handoffSeed != nil || continueThread != nil || exportFile != nil || showSupport || paywallReason != nil
+        showOnboarding || showBrainDump || showDumpList || handoffSeed != nil || continueThread != nil || exportFile != nil || showSupport || paywallReason != nil
     }
 
     #if DEBUG
@@ -797,6 +844,16 @@ private struct FoldThreadPane: View {
 }
 
 private extension View {
+    /// 첫 실행 안내 — 아이폰은 화면을 덮고, 맥은 창 위에 시트로.
+    func onboardingCover<Content: View>(isPresented: Binding<Bool>, onDismiss: @escaping () -> Void,
+                                        @ViewBuilder content: @escaping () -> Content) -> some View {
+        #if os(macOS)
+        sheet(isPresented: isPresented, onDismiss: onDismiss) { content().frame(width: 520, height: 640) }
+        #else
+        fullScreenCover(isPresented: isPresented, onDismiss: onDismiss, content: content)
+        #endif
+    }
+
     /// 펼친 화면에서 결과 쪽에 열린 글의 바탕을 살짝 눌러 둔다.
     func foldShown(_ isShown: Bool) -> some View {
         background(isShown ? Color.ink.opacity(0.06) : Color.clear, in: RoundedRectangle(cornerRadius: 12))

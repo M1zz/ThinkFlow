@@ -41,7 +41,7 @@ extension ThinkFlowSpec {
         .init(id: "lang.more", status: .planned,
               title: NSLocalizedString("더 많은 언어", comment: "Roadmap item: more languages"),
               detail: NSLocalizedString("더 많은 나라 말로 앱을 쓸 수 있게 해요.", comment: "Roadmap item detail: more languages")),
-        .init(id: "onboarding", status: .planned,
+        .init(id: "onboarding", status: .building,
               title: NSLocalizedString("처음 쓰는 분을 위한 안내", comment: "Roadmap item: first-run guide"),
               detail: NSLocalizedString("처음 열었을 때 무엇을 할 수 있는지 짧게 보여 줘요.", comment: "Roadmap item detail: first-run guide")),
         .init(id: "whatsnew", status: .planned,
