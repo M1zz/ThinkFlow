@@ -6,10 +6,16 @@
 //  - "이어생각 어디까지 했지": 가장 최근 생각과 끊어 둔 다음 질문을 읽어 준다. 다시 시작하는 문장이다.
 //  - 생각(스레드)마다 Spotlight 에 색인한다. Siri 가 앱 이름 없이도 찾고, 누르면 그 생각이 열린다.
 //    색인(IndexedEntity)은 iOS 18 부터라 그 부분만 나눠 둔다.
+//  - "이어생각에서 ○○ 이어서": 생각 이름으로 그 생각을 연다.
+//  - 단축어로 넘기면 생각은 공유할 때와 같은 글(ThoughtExporter.shareText)이 된다.
+//    던져 둔 글은 다른 앱이 넘긴 글도 받는다. 어디까지 했지는 그 생각을 돌려줘 다음 동작이 쓴다.
+//  - 생각은 기기 안에만 두는 사적인 글이라, 읽어 주는 동작은 기기 잠금을 풀어야 돈다.
+//  - journal 스키마는 날짜가 붙은 일기 한 편 모델이라, 며칠에 걸쳐 잇는 생각(스레드)과 맞지 않아 쓰지 않는다.
 //
 
 import AppIntents
 import CoreSpotlight
+import CoreTransferable
 import Foundation
 
 struct DumpThoughtIntent: AppIntent {
@@ -24,9 +30,11 @@ struct DumpThoughtIntent: AppIntent {
     var thought: String
 
     @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        ThoughtStore.shared.addDumpItems([thought])
-        return .result(dialog: IntentDialog(LocalizedStringResource("던져 뒀어요. 나중에 이어서 생각해요.", comment: "Siri: thought saved")))
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        let text = thought.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { throw $thought.needsValueError() }
+        ThoughtStore.shared.addDumpItems([text])
+        return .result(value: text, dialog: IntentDialog(LocalizedStringResource("던져 뒀어요. 나중에 이어서 생각해요.", comment: "Siri: thought saved")))
     }
 }
 
@@ -35,17 +43,18 @@ struct ResumeThoughtIntent: AppIntent {
     static let description = IntentDescription(
         LocalizedStringResource("가장 최근 생각과 끊어 둔 다음 질문을 읽어 줍니다.", comment: "Siri: resume thought description")
     )
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult & ReturnsValue<ThoughtEntity?> & ProvidesDialog {
         guard let thread = ThoughtStore.shared.threads.max(by: { $0.lastVisitedAt < $1.lastVisitedAt }) else {
-            return .result(dialog: IntentDialog(LocalizedStringResource("아직 이어 갈 생각이 없어요.", comment: "Siri: no threads yet")))
+            return .result(value: nil, dialog: IntentDialog(LocalizedStringResource("아직 이어 갈 생각이 없어요.", comment: "Siri: no threads yet")))
         }
         let next = thread.bridge.nextQuestion.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !next.isEmpty else {
-            return .result(dialog: IntentDialog(LocalizedStringResource("‘\(thread.title)’에서 멈췄어요.", comment: "Siri: last thread without a next question. Argument is the title")))
+            return .result(value: ThoughtEntity(thread), dialog: IntentDialog(LocalizedStringResource("‘\(thread.title)’에서 멈췄어요.", comment: "Siri: last thread without a next question. Argument is the title")))
         }
-        return .result(dialog: IntentDialog(LocalizedStringResource("‘\(thread.title)’에서 멈췄어요. 다음 질문은 ‘\(next)’예요.", comment: "Siri: last thread and its next question. Arguments: title, question")))
+        return .result(value: ThoughtEntity(thread), dialog: IntentDialog(LocalizedStringResource("‘\(thread.title)’에서 멈췄어요. 다음 질문은 ‘\(next)’예요.", comment: "Siri: last thread and its next question. Arguments: title, question")))
     }
 }
 
@@ -58,19 +67,24 @@ struct ThoughtEntity: AppEntity {
     static let defaultQuery = ThoughtQuery()
 
     let id: UUID
-    let title: String
     let emoji: String
-    /// 끊어 둔 다음 질문. 비어 있을 수 있다.
-    let nextQuestion: String
     /// 적어 둔 생각과 붙여 둔 자료. 검색 · 색인에 쓴다.
     let text: String
+    /// 공유할 때와 같은 글. 단축어에서 글로 넘길 때 쓴다.
+    let shareText: String
+    @Property(title: LocalizedStringResource("제목", comment: "Shortcuts: title of a thought thread"))
+    var title: String
+    /// 끊어 둔 다음 질문. 비어 있을 수 있다.
+    @Property(title: LocalizedStringResource("다음 질문", comment: "Shortcuts: the question left for next time"))
+    var nextQuestion: String
 
     init(_ thread: ThoughtThread) {
         id = thread.id
-        title = thread.title
         emoji = thread.emoji
-        nextQuestion = thread.bridge.nextQuestion.trimmingCharacters(in: .whitespacesAndNewlines)
         text = thread.entries.map(\.content).joined(separator: "\n")
+        shareText = ThoughtExporter.shareText(for: thread)
+        title = thread.title
+        nextQuestion = thread.bridge.nextQuestion.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     var displayRepresentation: DisplayRepresentation {
@@ -96,6 +110,12 @@ struct ThoughtEntity: AppEntity {
         let index = CSSearchableIndex.default()
         try? await index.deleteAppEntities(ofType: ThoughtEntity.self)
         try? await index.indexAppEntities(entities)
+    }
+}
+
+extension ThoughtEntity: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation(exporting: \.shareText)
     }
 }
 
@@ -165,6 +185,12 @@ struct ThinkFlowShortcuts: AppShortcutsProvider {
             phrases: ["Where did I leave off in \(.applicationName)", "Resume thinking in \(.applicationName)"],
             shortTitle: "Where I Left Off",
             systemImageName: "arrow.uturn.forward"
+        )
+        AppShortcut(
+            intent: OpenThoughtIntent(),
+            phrases: ["Continue \(\.$target) in \(.applicationName)", "Open \(\.$target) in \(.applicationName)"],
+            shortTitle: "Open a Thought",
+            systemImageName: "text.bubble"
         )
     }
 }
