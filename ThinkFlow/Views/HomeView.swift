@@ -110,7 +110,8 @@ struct HomeView: View {
                     composerBar
                 }
             }
-            .modifier(HomeTitle(newDesign: newDesign))
+            // 홈에는 앱 이름을 적지 않는다 — 제목 없이 작은 제목 줄만 둔다
+            .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .barTrailing) {
                     exportMenu
@@ -522,7 +523,7 @@ struct HomeView: View {
 
     // MARK: - 지금 홈 (새 디자인을 켜지 않았을 때)
     //
-    // 새 디자인을 모두에게 내는 배포에서 여기부터 struct 끝까지와 HomeTitle 을 지운다.
+    // 새 디자인을 모두에게 내는 배포에서 여기부터 struct 끝까지를 지운다.
 
     private var legacyFeed: some View {
         VStack(spacing: 0) {
@@ -772,19 +773,6 @@ private struct DumpListSheet: View {
             } label: {
                 Label("삭제", systemImage: "trash")
             }
-        }
-    }
-}
-
-/// 새 홈은 앱 이름을 큰 제목으로 세우고, 지금 홈은 제목 없이 작은 제목 줄만 둔다.
-private struct HomeTitle: ViewModifier {
-    let newDesign: Bool
-
-    func body(content: Content) -> some View {
-        if newDesign {
-            content.navigationTitle(Text(verbatim: ThinkFlowSpec.displayName))
-        } else {
-            content.inlineNavigationTitle()
         }
     }
 }
