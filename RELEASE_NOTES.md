@@ -3,6 +3,176 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.50.1
+
+### 앱스토어 (한국어, ko)
+
+처음 열면 끊어 두고 이어 쓰는 법을 해 봐요
+Siri와 단축어로 생각을 이름으로 열어요
+사진을 읽을 때 멈추던 것을 고쳤어요
+설정에서 새 디자인을 미리 써 볼 수 있어요
+
+### App Store (English, en)
+
+A hands-on guide to pausing a thought
+Open a thought by name with Siri
+No more freezing while reading photos
+Try the new design early in Settings
+
+### App Store (en-GB)
+
+A hands-on guide to pausing a thought
+Open a thought by name with Siri
+No more freezing while reading photos
+Try the new design early in Settings
+
+### App Store (Japanese, ja)
+
+初回起動時に中断と再開を体験できます
+Siriとショートカットで名前から考えを開けます
+写真の読み込み中に止まる問題を修正しました
+設定で新しいデザインを先に試せます
+
+### App Store (zh-Hans)
+
+首次打开时可亲手体验暂停与续写
+用 Siri 和快捷指令按名称打开想法
+修复了读取照片时卡住的问题
+可在设置中抢先体验新设计
+
+### App Store (zh-Hant)
+
+首次開啟時可親手體驗暫停與續寫
+用 Siri 和捷徑依名稱打開想法
+修正了讀取照片時卡住的問題
+可在設定中搶先體驗新設計
+
+### App Store (Spanish, es)
+
+Guía inicial: pausa y retoma una idea
+Abre una idea por su nombre con Siri
+Ya no se bloquea al leer fotos
+Prueba el nuevo diseño desde Ajustes
+
+### App Store (German, de)
+
+Neu beim Start: parken und fortsetzen
+Gedanken per Name mit Siri öffnen
+Kein Hängen mehr beim Lesen von Fotos
+Neues Design in Einstellungen testen
+
+### App Store (French, fr)
+
+Premier lancement : pause puis reprise
+Ouvrez une idée par son nom avec Siri
+Plus de blocage à la lecture des photos
+Testez le nouveau design dans Réglages
+
+### App Store (Italian, it)
+
+Primo avvio: metti in pausa e riprendi
+Apri un pensiero per nome con Siri
+Niente più blocchi leggendo le foto
+Prova il nuovo design dalle Impostazioni
+
+### App Store (pt-BR)
+
+Guia inicial: pause e retome uma ideia
+Abra uma ideia pelo nome com a Siri
+Não trava mais ao ler fotos
+Teste o novo visual nos Ajustes
+
+### App Store (Russian, ru)
+
+Новое знакомство: пауза и продолжение
+Открывайте мысль по названию через Siri
+Больше не зависает при чтении фото
+Новый дизайн можно включить в Настройках
+
+### App Store (Thai, th)
+
+เปิดครั้งแรกได้ลองพักความคิดแล้วเขียนต่อ
+เปิดความคิดตามชื่อด้วย Siri และคำสั่งลัด
+แก้ปัญหาค้างขณะอ่านรูปภาพ
+ลองดีไซน์ใหม่ก่อนใครได้ในการตั้งค่า
+
+### App Store (Vietnamese, vi)
+
+Lần đầu mở: thử tạm dừng rồi viết tiếp
+Mở ý nghĩ theo tên bằng Siri
+Không còn bị đứng khi đọc ảnh
+Dùng thử thiết kế mới trong Cài đặt
+
+### App Store (Czech, cs)
+
+Při prvním spuštění: přerušit a navázat
+Otevřete myšlenku podle názvu přes Siri
+Čtení fotek už aplikaci nezasekne
+Nový vzhled si vyzkoušejte v Nastavení
+
+### App Store (Danish, da)
+
+Første gang: prøv at pause og fortsætte
+Åbn en tanke ved navn med Siri
+Hænger ikke længere, når fotos læses
+Prøv det nye design i Indstillinger
+
+### App Store (Greek, el)
+
+Πρώτο άνοιγμα: παύση και συνέχεια
+Ανοίξτε μια σκέψη με το όνομά της
+Τέλος στα κολλήματα με τις φωτογραφίες
+Δοκιμάστε τη νέα σχεδίαση στις Ρυθμίσεις
+
+### App Store (Finnish, fi)
+
+Uusi aloitus: kokeile taukoa ja jatkoa
+Avaa ajatus nimellä Sirillä
+Kuvien luku ei enää jumita
+Kokeile uutta ulkoasua Asetuksissa
+
+### App Store (Indonesian, id)
+
+Panduan awal: coba jeda lalu lanjutkan
+Buka pikiran dengan namanya lewat Siri
+Tidak macet lagi saat membaca foto
+Coba desain baru lewat Pengaturan
+
+### App Store (Norwegian, nb)
+
+Første gang: prøv å pause og fortsette
+Åpne en tanke etter navn med Siri
+Henger ikke lenger når bilder leses
+Prøv det nye designet i Innstillinger
+
+### App Store (Dutch, nl)
+
+Eerste keer: pauzeer en ga later verder
+Open een gedachte op naam met Siri
+Geen haperingen meer bij foto’s lezen
+Test het nieuwe ontwerp in Instellingen
+
+### App Store (Polish, pl)
+
+Pierwsze uruchomienie: przerwij i wróć
+Otwórz myśl po nazwie przez Siri
+Koniec zacięć przy odczycie zdjęć
+Wypróbuj nowy wygląd w Ustawieniach
+
+### App Store (Swedish, sv)
+
+Ny start: prova att pausa och fortsätta
+Öppna en tanke med namn via Siri
+Hänger sig inte längre när bilder läses
+Testa den nya designen i Inställningar
+
+### App Store (Turkish, tr)
+
+İlk açılışta ara verip devam edin
+Bir düşünceyi adıyla Siri’den açın
+Fotoğraf okurken takılma giderildi
+Yeni tasarımı Ayarlar’dan deneyin
+
 ## 2026.49.3
 
 ### 앱스토어 (한국어, ko)
