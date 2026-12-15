@@ -20,6 +20,16 @@ enum ThinkFlowSpec: LeeoAppSpec {
         entitlementIDs: ThinkFlowPro.entitlementIDs,
         gate: LeeoGatePolicy(freeLimits: [ThinkFlowPro.threadKey: ThinkFlowPro.freeThreadLimit],
                              proOnly: [ThinkFlowPro.widgetKey, ThinkFlowPro.liveActivityKey]),
+        // 선물하기 — Pro 1개월 · 1년 구독 선물. 보내는 사람이 소모성 선물 상품을 사면 허브 공개 DB 의
+        // 오퍼 코드 묶음에서 한 장을 App Store 사용 링크로 보낸다. 여는 것은 App Store 다(지침 3.1.1).
+        moreGifts: [
+            (ThinkFlowPro.giftMonthlyID, ThinkFlowPro.monthlyID, LeeoGiftTerm.month),
+            (ThinkFlowPro.giftYearlyID, ThinkFlowPro.yearlyID, .year),
+        ].map { gift, grants, term in
+            LeeoGiftConfig(productID: gift, grantsProductID: grants,
+                           containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                           sellsGifts: true, term: term)
+        },
         tipJar: LeeoTipJarConfig(productIDs: ThinkFlowPro.tipIDs)
     ))
     /// 금고가 위젯과 함께 쓰는 공유 컨테이너도 백업한다.
