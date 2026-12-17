@@ -1,0 +1,25 @@
+{
+  "features": [
+    {
+      "id": "keep-thoughts",
+      "test": "ThinkFlowTests/ThoughtStoreTests",
+      "title": "쓴 생각과 이어 쓴 생각이 그대로 남음",
+      "steps": ["새 생각을 쓰고 그 밑에 답글과 사진을 단다", "쏟아내기에 적은 한 줄을 생각으로 옮긴다", "앱을 끄고 다시 연다"],
+      "expect": "쓴 글 · 답글 · 사진이 같은 자리에 남고, 옮긴 한 줄은 쏟아내기에서 빠져 새 생각이 된다"
+    },
+    {
+      "id": "title-and-export",
+      "test": "ThinkFlowTests/ThoughtModelTests",
+      "title": "제목이 첫 생각을 따라가고 글로 내보내짐",
+      "steps": ["첫 생각의 첫 문장을 고친다", "그 생각을 글이나 파일로 내보낸다"],
+      "expect": "홈 화면 제목이 고친 문장으로 바뀌고, 내보낸 글에 생각이 빠짐없이 담긴다"
+    },
+    {
+      "id": "purchase-rules",
+      "test": "ThinkFlowTests/ProStoreTests",
+      "title": "결제가 맞게 열림",
+      "steps": ["무료로 생각을 다섯 개까지 만든다", "응원을 산다", "Pro 연 구독을 산다"],
+      "expect": "무료는 다섯 개까지, 응원은 Pro 를 열지 않고, 연 구독은 첫 해 할인 값으로 보이며 사면 Pro 가 열린다"
+    }
+  ]
+}
