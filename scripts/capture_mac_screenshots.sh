@@ -19,7 +19,8 @@ xcodebuild build -project ThinkFlow.xcodeproj -scheme ThinkFlow -destination 'pl
 
 quit_app() { pkill -f "dd-mac/Build/Products/Debug/ThinkFlow.app/Contents/MacOS" 2>/dev/null; sleep 1.5; }
 for lang in $LANGS; do
-  mkdir -p $OUT/$lang
+  dir=$lang; [ $lang = en ] && dir=en-US   # 스토어에 "en" 은 없다 — 영어(미국) 자리
+  mkdir -p $OUT/$dir
   for pair in $SCENES; do
     scene=${pair%%:*}; name=${pair##*:}
     quit_app
@@ -32,7 +33,7 @@ for lang in $LANGS; do
               -e "set frontmost to true" -e "set position of window 1 to {$X, $Y}" -e "set size of window 1 to {$W, $H}" -e "end tell" >/dev/null
     sleep 2.5
     # 창 자리를 통째로 찍으면 뒤에 있는 다른 창이 비친다 — 이 앱의 창만 찍는다.
-    python3 scripts/mac_window_shot.py $P $OUT/$lang/$name.png | sed "s|^|$lang/|"
+    python3 scripts/mac_window_shot.py $P $OUT/$dir/$name.png | sed "s|^|$lang/|"
   done
 done
 quit_app

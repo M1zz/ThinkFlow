@@ -53,7 +53,8 @@ sleep "$WAIT"
 t 30 xcrun simctl terminate "$DEV" $BID >/dev/null 2>&1 || true
 for lang in $LANGS; do
   echo "▸ $lang"
-  OUT="$ROOT/docs/screenshots/marketing/$lang"
+  dir=$lang; [ "$lang" = en ] && dir=en-US   # 스토어에 "en" 은 없다 — 영어(미국) 자리
+  OUT="$ROOT/docs/screenshots/marketing/$dir"
   shot "$lang" "$OUT/vision-01-home.jpg"   home
   shot "$lang" "$OUT/vision-02-thread.jpg" thread
   shot "$lang" "$OUT/vision-03-bridge.jpg" bridge
