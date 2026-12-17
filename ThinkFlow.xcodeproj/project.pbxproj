@@ -29,6 +29,7 @@
 		A10004 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20004 /* HomeView.swift */; };
 		A10005 /* ThreadDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20005 /* ThreadDetailView.swift */; };
 		A10007 /* ContinueThinkingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20007 /* ContinueThinkingSheet.swift */; };
+		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
 		A10008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20008 /* Assets.xcassets */; };
 		A10009 /* ThreadCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20009 /* ThreadCardView.swift */; };
 		A10010 /* EntryRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20010 /* EntryRowView.swift */; };
@@ -112,6 +113,7 @@
 		A20005 /* ThreadDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadDetailView.swift; sourceTree = "<group>"; };
 		A20007 /* ContinueThinkingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContinueThinkingSheet.swift; sourceTree = "<group>"; };
 		A20008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		A20009 /* ThreadCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadCardView.swift; sourceTree = "<group>"; };
 		A20010 /* EntryRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryRowView.swift; sourceTree = "<group>"; };
 		A20011 /* BridgeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeEditorView.swift; sourceTree = "<group>"; };
@@ -251,6 +253,7 @@
 				A50003 /* Models */,
 				A50004 /* Views */,
 				A20008 /* Assets.xcassets */,
+				A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */,
 				A20014 /* PrivacyInfo.xcprivacy */,
 				A20019 /* ThinkFlow.entitlements */,
 				A20020 /* Info.plist */,
@@ -489,6 +492,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10008 /* Assets.xcassets in Resources */,
+				A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */,
 				A10014 /* PrivacyInfo.xcprivacy in Resources */,
 				BAFA9B998A92184C355F16A8 /* Localizable.xcstrings in Resources */,
 				BAFA9B998A92184C355F1701 /* InfoPlist.xcstrings in Resources */,
