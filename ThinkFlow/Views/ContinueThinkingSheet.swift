@@ -99,7 +99,11 @@ struct ContinueThinkingSheet: View {
             }
             .background(Color.appBackground)
             .safeAreaInset(edge: .bottom) {
-                if phase == .bridging, newDesign {
+                // 생각 시간은 스크롤 끝이 아니라 아래에 붙인다 — 키보드가 올라와도 바로 위에 보이고 눌린다.
+                if phase == .thinking {
+                    sessionTimer
+                        .background(Color.appBackground)
+                } else if phase == .bridging, newDesign {
                     BridgeSaveBar {
                         saveBridge()
                         dismiss()
@@ -233,8 +237,6 @@ struct ContinueThinkingSheet: View {
             }
 
             referenceSection
-
-            sessionTimer
         }
     }
 
