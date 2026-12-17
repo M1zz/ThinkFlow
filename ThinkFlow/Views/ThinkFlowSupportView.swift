@@ -8,8 +8,14 @@ struct ThinkFlowSupportView: View {
     var body: some View {
         NavigationStack {
             List {
-                ProSettingsSection(sheet: $proSheet)
-                    .listRowBackground(Color.card)
+                // 요금제와 응원: Pro, 개발자 응원하기, 선물하기, 구매 복원
+                ProSettingsSection(sheet: $proSheet) {
+                    LeeoTipJarLink<ThinkFlowSpec>(tipJar: ThinkFlowTip.tipJar)
+                    if let first = ProStore.shared.store.gifts.first, let last = ProStore.shared.store.gifts.last {
+                        GiftLink(first: first, last: last, gifts: ProStore.shared.store.gifts)
+                    }
+                }
+                .listRowBackground(Color.card)
                 Section {
                     Picker("글자 크기", selection: $textSize) {
                         ForEach(PostTextSize.allCases) { size in
@@ -22,10 +28,6 @@ struct ThinkFlowSupportView: View {
                     // 앞으로 만들 기능 — 원본은 ThinkFlowRoadmap.swift
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                     LeeoShareAppLink<ThinkFlowSpec>()
-                    LeeoTipJarLink<ThinkFlowSpec>(tipJar: ThinkFlowTip.tipJar)
-                    if let first = ProStore.shared.store.gifts.first, let last = ProStore.shared.store.gifts.last {
-                        GiftLink(first: first, last: last, gifts: ProStore.shared.store.gifts)
-                    }
                     LeeoSupportSection<ThinkFlowSpec>()
                 } header: {
                     Text("지원")

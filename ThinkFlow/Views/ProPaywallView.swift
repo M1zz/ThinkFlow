@@ -444,14 +444,21 @@ struct ProComparisonTable: View {
 
 // MARK: - 설정의 Pro 칸
 
-/// 설정 맨 위. 무료면 Pro 와 구매 복원, 구독 중이면 구독 관리와 '평생으로 바꾸기'.
+/// 설정 맨 위 ▸ 요금제와 응원. 무료면 Pro, 구독 중이면 구독 관리와 '평생으로 바꾸기'.
+/// 그 아래 응원 · 선물(`supportRows`, 설정이 넣는다), 무료면 맨 끝에 구매 복원.
 ///
 /// ⚠️ 시트는 여기(Section)에 걸지 않는다. List 안의 Section 에 건 수식어는 **줄마다 따로** 붙어서,
 ///    같은 시트를 두 줄이 한꺼번에 띄우려다 설정 창까지 내려간다(1.0.4 심사 거절, 2.1(a)).
 ///    단추는 `sheet` 만 바꾸고, 띄우는 일은 List 에 한 번 거는 `proSettingsSheets(_:)` 가 맡는다.
-struct ProSettingsSection: View {
+struct ProSettingsSection<SupportRows: View>: View {
     @Binding var sheet: ProSettingsSheet?
+    private let supportRows: SupportRows
     private var pro: ProStore { .shared }
+
+    init(sheet: Binding<ProSettingsSheet?>, @ViewBuilder supportRows: () -> SupportRows) {
+        _sheet = sheet
+        self.supportRows = supportRows()
+    }
 
     var body: some View {
         Section {
@@ -485,9 +492,14 @@ struct ProSettingsSection: View {
                             .foregroundStyle(Color.subInk)
                     }
                 }
+            }
+            supportRows
+            if !pro.hasPro {
                 Button("구매 복원") { Task { await pro.restore() } }
                     .disabled(pro.isWorking)
             }
+        } header: {
+            Text(LeeoTipText.planSection)
         } footer: {
             if let message = pro.failureMessage, !pro.hasPro {
                 Text(message)
