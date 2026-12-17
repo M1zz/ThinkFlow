@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-15",
+  "commit": "7d0fa44",
+  "verdict": "needs-human",
+  "passed": 19,
+  "failed": 1,
+  "bugs": [
+    {"id": "bug1", "title": "이어 쓰기 화면에서 '잠금 화면에도 생각 시간 띄우기' 버튼이 키보드에 가려진다", "severity": "medium", "locale": "ko,en", "test": "ThinkFlowUITests/QAExtraTests/test04_LockScreenTimerButtonNotUnderKeyboard"}
+  ],
+  "notChecked": [
+    "홈 화면 위젯",
+    "잠금 화면 · 다이내믹 아일랜드 생각 시간",
+    "실제 구매 · 구매 복원 · 한국 지역 가격 표시",
+    "사흘 뒤 되살릴 생각 · 생각 시간 누적",
+    "Siri와 단축어 실제 실행",
+    "사진 추가 · 공유 시트로 실제 보내기 · 백업 파일로 복원",
+    "바깥 링크(개인정보 처리방침 · 지원 페이지 · 리뷰)",
+    "나머지 22개 언어",
+    "iPad · visionOS · macOS 판"
+  ],
+  "suspects": [
+    {"id": "suspect1", "title": "Pro 안내를 내리면 닫기(X) 버튼이 표 글자 위에 겹친다", "severity": "low", "locale": "ko", "test": "ThinkFlowUITests/QAExtraTests/test02_ProPlanOptions"}
+  ],
+  "device": "iPhone 16 Plus (실기기)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "잠금 화면 생각 시간 켜기", "what": "이어 쓰기 화면을 열면 '잠금 화면에도 생각 시간 띄우기' 버튼이 키보드 위 추천 단어 줄에 덮여 보이지도 눌리지도 않는다", "test": "ThinkFlowUITests/QAExtraTests/test04_LockScreenTimerButtonNotUnderKeyboard", "locale": "ko"}
+  ]
+}
