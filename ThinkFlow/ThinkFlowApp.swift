@@ -16,6 +16,8 @@ struct ThinkFlowApp: App {
         _store = State(initialValue: ThoughtStore.shared)
     }
 
+    private static let isUnitTestHost = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
     var body: some Scene {
         WindowGroup {
             HomeView()
@@ -35,7 +37,9 @@ struct ThinkFlowApp: App {
                     guard phase != .inactive else { return }
                     Task { await ThoughtEntity.reindex() }
                     // Pro 영수증은 열 때마다 다시 읽는다 — 다른 기기에서 샀거나 환불 · 만료됐을 수 있다.
-                    if phase == .active { Task { await ProStore.shared.refresh() } }
+                    // 단위 시험이 앱을 띄울 때는 부르지 않는다 — 여기서 실제 샌드박스 상품을 먼저 받으면
+                    // 시험의 스토어킷 세션보다 앞서 잡혀, 첫 해 할인이 없는 상품으로 시험이 가끔 실패했다.
+                    if phase == .active, !Self.isUnitTestHost { Task { await ProStore.shared.refresh() } }
                 }
                 #if os(macOS)
                 .frame(minWidth: 760, minHeight: 520)
