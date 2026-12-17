@@ -52,9 +52,9 @@ struct ResumeThoughtIntent: AppIntent {
         }
         let next = thread.bridge.nextQuestion.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !next.isEmpty else {
-            return .result(value: ThoughtEntity(thread), dialog: IntentDialog(LocalizedStringResource("‘\(thread.title)’에서 멈췄어요.", comment: "Siri: last thread without a next question. Argument is the title")))
+            return .result(value: ThoughtEntity(thread), dialog: IntentDialog(LocalizedStringResource("‘\(thread.displayTitle)’에서 멈췄어요.", comment: "Siri: last thread without a next question. Argument is the title")))
         }
-        return .result(value: ThoughtEntity(thread), dialog: IntentDialog(LocalizedStringResource("‘\(thread.title)’에서 멈췄어요. 다음 질문은 ‘\(next)’예요.", comment: "Siri: last thread and its next question. Arguments: title, question")))
+        return .result(value: ThoughtEntity(thread), dialog: IntentDialog(LocalizedStringResource("‘\(thread.displayTitle)’에서 멈췄어요. 다음 질문은 ‘\(next)’예요.", comment: "Siri: last thread and its next question. Arguments: title, question")))
     }
 }
 
@@ -83,7 +83,7 @@ struct ThoughtEntity: AppEntity {
         emoji = thread.emoji
         text = thread.entries.map(\.content).joined(separator: "\n")
         shareText = ThoughtExporter.shareText(for: thread)
-        title = thread.title
+        title = thread.displayTitle
         nextQuestion = thread.bridge.nextQuestion.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 

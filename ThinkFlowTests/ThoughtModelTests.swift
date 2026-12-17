@@ -83,11 +83,16 @@ final class ThoughtModelTests: XCTestCase {
         XCTAssertEqual(thread.displayTitle, fullSentence)
     }
 
+    func testDisplayTitleFallsBackWhenFirstThoughtHasOnlyPhotos() {
+        let thread = ThoughtThread(title: "사진 제목", entries: [ThoughtEntry(content: "", photos: ["a.jpg"])])
+        XCTAssertEqual(thread.displayTitle, "사진 제목")
+    }
+
     // MARK: - 내보내기
 
     func testMarkdownExportContainsCoreContent() {
         let thread = ThoughtThread(
-            title: "수출 테스트",
+            title: "옛 제목",
             bridge: HemingwayBridge(nextQuestion: "여기서 이어가기"),
             entries: [
                 ThoughtEntry(content: "본문 생각", layer: 2),
@@ -97,7 +102,8 @@ final class ThoughtModelTests: XCTestCase {
         let dump = [DumpItem(content: "정리 안 된 생각")]
         let markdown = ThoughtExporter.markdown(threads: [thread], dumpItems: dump)
 
-        XCTAssertTrue(markdown.contains("수출 테스트"))
+        XCTAssertTrue(markdown.contains("## 💭 본문 생각"))
+        XCTAssertFalse(markdown.contains("옛 제목"))
         XCTAssertTrue(markdown.contains("여기서 이어가기"))
         XCTAssertTrue(markdown.contains("본문 생각"))
         XCTAssertTrue(markdown.contains("자료 · Claude"))

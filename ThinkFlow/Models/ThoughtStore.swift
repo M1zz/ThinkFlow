@@ -254,10 +254,7 @@ final class ThoughtStore {
     }
 
     static func extractTitle(from content: String) -> String {
-        let sentence = content
-            .components(separatedBy: CharacterSet(charactersIn: ".!?\n"))
-            .first?
-            .trimmingCharacters(in: .whitespaces) ?? ""
+        let sentence = ThoughtThread.firstSentence(of: content)
         return sentence.count > 24 ? String(sentence.prefix(24)) : sentence
     }
 

@@ -120,7 +120,7 @@ struct SmallWidgetView: View {
                 HStack(spacing: 5) {
                     Text(thread.emoji)
                         .font(.callout)
-                    Text(thread.title)
+                    Text(thread.displayTitle)
                         .font(.caption)
                         .fontWeight(.bold)
                         .lineLimit(1)
@@ -166,7 +166,7 @@ struct MediumWidgetView: View {
                     HStack(spacing: 5) {
                         Text(thread.emoji)
                             .font(.callout)
-                        Text(thread.title)
+                        Text(thread.displayTitle)
                             .font(.caption)
                             .fontWeight(.bold)
                             .lineLimit(1)
@@ -225,7 +225,7 @@ struct MediumWidgetView: View {
                             HStack(spacing: 3) {
                                 Text(dormant.emoji)
                                     .font(.system(size: 10))
-                                Text(dormant.title)
+                                Text(dormant.displayTitle)
                                     .font(.system(size: 10))
                                     .lineLimit(1)
                             }

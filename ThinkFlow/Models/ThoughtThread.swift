@@ -188,19 +188,20 @@ struct ThoughtThread: Identifiable, Codable {
         thoughtEntries.sorted { $0.createdAt < $1.createdAt }.first
     }
 
-    // 화면에 보여줄 제목 — 저장된 제목이 첫 생각의 앞부분이 잘린 형태면
-    // 첫 생각의 첫 문장 전체를 복원해서 보여준다 (저장 데이터는 그대로 둠).
+    /// 화면에 보여줄 제목 — 언제나 첫 생각의 첫 문장이다. 첫 생각을 고치면 제목도 따라 바뀐다.
+    /// 저장된 `title` 은 만들 때의 복사본이라, 첫 생각에 글이 없을 때(사진만)만 쓴다.
     var displayTitle: String {
-        guard let content = firstEntry?.content else { return title }
-        let firstSentence = content
+        guard let content = firstEntry?.content.trimmingCharacters(in: .whitespacesAndNewlines),
+              !content.isEmpty else { return title }
+        let sentence = Self.firstSentence(of: content)
+        return sentence.isEmpty ? content : sentence
+    }
+
+    static func firstSentence(of content: String) -> String {
+        content
             .components(separatedBy: CharacterSet(charactersIn: ".!?\n"))
             .first?
             .trimmingCharacters(in: .whitespaces) ?? ""
-        let candidate = firstSentence.isEmpty ? content : firstSentence
-        if candidate.count > title.count && candidate.hasPrefix(title) {
-            return candidate
-        }
-        return title
     }
 
     // 정제된 핵심 생각 (핵심/요약 레이어). 가장 최근 것이 마지막.

@@ -144,6 +144,16 @@ final class ThoughtStoreTests: XCTestCase {
         XCTAssertEqual(thread?.entries.first?.photos, ["a.jpg"])
     }
 
+    /// 첫 생각의 맨 앞 글자를 지워도 제목에 옛 글이 남지 않는다 (2026.50.2 사용자 신고).
+    func testEditingFirstThoughtUpdatesTitle() {
+        let store = makeStore()
+        let first = ThoughtEntry(content: "把提问记在这里")
+        let thread = ThoughtThread(title: "把提问记在这里", entries: [first])
+        store.addThread(thread)
+        store.updateEntryContent(threadID: thread.id, entryID: first.id, content: "提问记在这里")
+        XCTAssertEqual(store.threads.first { $0.id == thread.id }?.displayTitle, "提问记在这里")
+    }
+
     func testShareTextKeepsRepliesUnderTheirParent() {
         let root = ThoughtEntry(content: "처음", createdAt: Date(timeIntervalSince1970: 1))
         let later = ThoughtEntry(content: "다음", createdAt: Date(timeIntervalSince1970: 2))
@@ -151,7 +161,7 @@ final class ThoughtStoreTests: XCTestCase {
         let thread = ThoughtThread(title: "제목", emoji: "🧠",
                                    bridge: HemingwayBridge(nextQuestion: ""),
                                    entries: [later, reply, root])
-        XCTAssertEqual(ThoughtExporter.shareText(for: thread), "🧠 제목\n\n처음\n\n    ↳ 답글\n\n다음")
+        XCTAssertEqual(ThoughtExporter.shareText(for: thread), "🧠 처음\n\n처음\n\n    ↳ 답글\n\n다음")
     }
 
     func testEntryWithoutParentFieldStillDecodes() throws {

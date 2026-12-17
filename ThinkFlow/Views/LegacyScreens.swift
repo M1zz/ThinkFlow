@@ -518,7 +518,7 @@ struct LegacyThreadDetailView: View {
             .padding(.bottom, 32)
         }
         .background(Color.appBackground)
-        .navigationTitle("\(currentThread.emoji) \(currentThread.title)")
+        .navigationTitle("\(currentThread.emoji) \(currentThread.displayTitle)")
         .inlineNavigationTitle()
         .toolbar {
             ToolbarItem(placement: .barTrailing) {
@@ -597,7 +597,7 @@ struct LegacyThreadDetailView: View {
             }
             Button("취소", role: .cancel) {}
         } message: {
-            Text("'\(currentThread.title)' 스레드의 모든 메모와 브릿지가 삭제됩니다.")
+            Text("'\(currentThread.displayTitle)' 스레드의 모든 메모와 브릿지가 삭제됩니다.")
         }
         .onAppear {
             store.startSession(threadID: thread.id)
