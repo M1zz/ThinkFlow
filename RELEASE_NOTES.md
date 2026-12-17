@@ -9,144 +9,168 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 첫 생각을 고치면 제목도 바로 따라 바뀌어요
 의견을 보낼 때 사진도 붙일 수 있어요
+Pro 구독을 선물할 수 있어요
 앱 아이콘을 새로 그렸어요
 
 ### App Store (en, en)
 
 Edit your first thought, the title follows
 Attach photos when you send feedback
+Give a Pro subscription as a gift
 A freshly drawn app icon
 
 ### App Store (en-GB)
 
 Edit your first thought, the title follows
 Attach photos when you send feedback
+Give a Pro subscription as a gift
 A freshly drawn app icon
 
 ### App Store (ja, ja)
 
 最初の考えを直すとタイトルも変わります
 ご意見に写真を添えられるようになりました
+Proのサブスクリプションを贈れます
 アプリアイコンを新しく描き直しました
 
 ### App Store (zh-Hans, zh-Hans)
 
 修改第一条想法后，标题会同步更新
 发送反馈时可以附上照片
+可以将 Pro 订阅送给朋友
 重新绘制了应用图标
 
 ### App Store (zh-Hant, zh-Hant)
 
 修改第一則想法後，標題會同步更新
 傳送意見時可以附上照片
+可以將 Pro 訂閱送給朋友
 重新繪製了 App 圖示
 
 ### App Store (Spanish, es)
 
 Edita la primera idea y cambia el título
 Añade fotos al enviar tus comentarios
+Regala una suscripción Pro
 Nuevo icono de la app
 
 ### App Store (German, de)
 
 Titel folgt jetzt dem ersten Gedanken
 Fotos lassen sich ans Feedback anhängen
+Pro-Abo lässt sich verschenken
 Neu gezeichnetes App-Symbol
 
 ### App Store (French, fr)
 
 Le titre suit votre première pensée
 Joignez des photos à vos commentaires
+Offrez un abonnement Pro
 Une icône entièrement redessinée
 
 ### App Store (Italian, it)
 
 Il titolo segue il tuo primo pensiero
 Puoi allegare foto ai tuoi commenti
+Puoi regalare un abbonamento Pro
 Icona dell'app ridisegnata
 
 ### App Store (pt-BR, pt-BR)
 
 O título acompanha o primeiro pensamento
 Anexe fotos ao enviar seus comentários
+Dê uma assinatura Pro de presente
 Ícone do app redesenhado
 
 ### App Store (Russian, ru)
 
 Заголовок меняется вслед за первой мыслью
 К отзыву можно приложить фото
+Подписку Pro можно подарить
 Новая иконка приложения
 
 ### App Store (Thai, th)
 
 แก้ความคิดแรกแล้วชื่อเรื่องเปลี่ยนตาม
 แนบรูปภาพตอนส่งความคิดเห็นได้แล้ว
+ส่งการสมัคร Pro เป็นของขวัญได้
 ไอคอนแอปวาดใหม่
 
 ### App Store (Vietnamese, vi)
 
 Sửa ý đầu tiên, tiêu đề đổi theo ngay
 Đính kèm ảnh khi gửi góp ý
+Tặng gói đăng ký Pro cho người khác
 Biểu tượng ứng dụng được vẽ lại
 
 ### App Store (Czech, cs)
 
 Název se mění podle první myšlenky
 Ke zpětné vazbě můžete přiložit fotky
+Předplatné Pro můžete darovat
 Nově nakreslená ikona aplikace
 
 ### App Store (Danish, da)
 
 Titlen følger nu din første tanke
 Vedhæft billeder, når du sender feedback
+Giv et Pro-abonnement i gave
 Nytegnet appsymbol
 
 ### App Store (Greek, el)
 
 Ο τίτλος ακολουθεί την πρώτη σκέψη
 Επισυνάψτε φωτογραφίες στα σχόλιά σας
+Χαρίστε μια συνδρομή Pro
 Νέο εικονίδιο εφαρμογής
 
 ### App Store (Finnish, fi)
 
 Otsikko seuraa nyt ensimmäistä ajatusta
 Voit liittää palautteeseen kuvia
+Voit antaa Pro-tilauksen lahjaksi
 Sovelluksen kuvake on piirretty uudelleen
 
 ### App Store (Indonesian, id)
 
 Judul kini mengikuti pikiran pertama
 Lampirkan foto saat mengirim masukan
+Hadiahkan langganan Pro
 Ikon aplikasi digambar ulang
 
 ### App Store (Norwegian, nb)
 
 Tittelen følger nå den første tanken
 Legg ved bilder når du sender innspill
+Gi bort et Pro-abonnement
 Nytegnet appikon
 
 ### App Store (Dutch, nl)
 
 De titel volgt nu je eerste gedachte
 Voeg foto's toe aan je feedback
+Geef een Pro-abonnement cadeau
 Opnieuw getekend appsymbool
 
 ### App Store (Polish, pl)
 
 Tytuł zmienia się z pierwszą myślą
 Do opinii możesz dołączyć zdjęcia
+Subskrypcję Pro możesz podarować
 Nowo narysowana ikona aplikacji
 
 ### App Store (Swedish, sv)
 
 Titeln följer nu din första tanke
 Bifoga bilder när du skickar feedback
+Ge bort en Pro-prenumeration
 Nyritad appsymbol
 
 ### App Store (Turkish, tr)
 
 Başlık artık ilk düşüncenizi izliyor
 Geri bildiriminize fotoğraf ekleyin
+Pro aboneliği hediye edin
 Uygulama simgesi yeniden çizildi
 
 ## 2026.50.2
