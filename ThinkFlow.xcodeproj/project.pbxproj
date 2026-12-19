@@ -23,6 +23,7 @@
 		7B5000000000000000000021 /* ThoughtSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5000000000000000000001 /* ThoughtSymbol.swift */; };
 		7EC5B9E03BEE39E970C04AD2 /* ThoughtIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54937BC1C6AD62B3D2079031 /* ThoughtIntents.swift */; };
 		8476A81D165EA4ED052F090A /* ThinkFlowSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7710FDDCE1EE27579F312781 /* ThinkFlowSpec.swift */; };
+		0325359F77388A051A783C16 /* ComebackReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCEC1CBD6398B4F5DC8F1DE6 /* ComebackReminder.swift */; };
 		A10001 /* ThinkFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* ThinkFlowApp.swift */; };
 		A10002 /* ThoughtThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* ThoughtThread.swift */; };
 		A10003 /* ThoughtStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003 /* ThoughtStore.swift */; };
@@ -100,6 +101,7 @@
 		581D87112F48C84000F2F032 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		581D87132F48C84000F2F032 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		7710FDDCE1EE27579F312781 /* ThinkFlowSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ThinkFlowSpec.swift; sourceTree = "<group>"; };
+		BCEC1CBD6398B4F5DC8F1DE6 /* ComebackReminder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComebackReminder.swift; sourceTree = "<group>"; };
 		7A1F00000000000000000001 /* ProAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProAccess.swift; sourceTree = "<group>"; };
 		7A1F00000000000000000002 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		7A1F00000000000000000003 /* ProPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPaywallView.swift; sourceTree = "<group>"; };
@@ -258,6 +260,7 @@
 				A20019 /* ThinkFlow.entitlements */,
 				A20020 /* Info.plist */,
 				7710FDDCE1EE27579F312781 /* ThinkFlowSpec.swift */,
+				BCEC1CBD6398B4F5DC8F1DE6 /* ComebackReminder.swift */,
 				388612F118CACCCC774FB2F2 /* ThinkFlowRoadmap.swift */,
 				F1271205073D3D1E22A94487 /* Localizable.xcstrings */,
 				F1271205073D3D1E22A94488 /* InfoPlist.xcstrings */,
@@ -554,6 +557,7 @@
 				D2594C732D489A8B8BC15F66 /* MacCommands.swift in Sources */,
 				D26506560B3F86C6CFF2E3B4 /* Platform.swift in Sources */,
 				8476A81D165EA4ED052F090A /* ThinkFlowSpec.swift in Sources */,
+				0325359F77388A051A783C16 /* ComebackReminder.swift in Sources */,
 				729246542D45D7D88C2F9F63 /* ThinkFlowSupportView.swift in Sources */,
 				51550A233E4E1740B92A8011 /* ThinkFlowRoadmap.swift in Sources */,
 				7EC5B9E03BEE39E970C04AD2 /* ThoughtIntents.swift in Sources */,
@@ -991,7 +995,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.89.0;
+				minimumVersion = 3.91.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

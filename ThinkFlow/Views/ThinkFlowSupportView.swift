@@ -24,6 +24,11 @@ struct ThinkFlowSupportView: View {
                     }
                 }
                 .listRowBackground(Color.card)
+                // 정한 시간에 어제 끊어 둔 문장 — 무료 (→ ComebackReminder.swift)
+                Section {
+                    ComebackReminderRows(title: "끊어 둔 문장 알림")
+                }
+                .listRowBackground(Color.card)
                 Section {
                     // 앞으로 만들 기능 — 원본은 ThinkFlowRoadmap.swift
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }

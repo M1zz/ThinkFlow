@@ -1,5 +1,6 @@
 import SwiftUI
 import LeeoKit
+import UserNotifications
 
 @main
 struct ThinkFlowApp: App {
@@ -14,6 +15,8 @@ struct ThinkFlowApp: App {
         // 아래 수집기는 기기 안 보관용으로 그대로 둔다.
         CrashDiagnosticsCollector.shared.start()
         _store = State(initialValue: ThoughtStore.shared)
+        // 끊어 둔 문장 알림을 누르면 그 생각을 연다 (→ ComebackReminder.swift).
+        UNUserNotificationCenter.current().delegate = ComebackReminderDelegate.shared
     }
 
     private static let isUnitTestHost = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
@@ -40,6 +43,8 @@ struct ThinkFlowApp: App {
                     // 단위 시험이 앱을 띄울 때는 부르지 않는다 — 여기서 실제 샌드박스 상품을 먼저 받으면
                     // 시험의 스토어킷 세션보다 앞서 잡혀, 첫 해 할인이 없는 상품으로 시험이 가끔 실패했다.
                     if phase == .active, !Self.isUnitTestHost { Task { await ProStore.shared.refresh() } }
+                    // 끊어 둔 문장 알림을 지금 글로 다시 쓴다.
+                    if phase == .background { ComebackReminder.refresh() }
                 }
                 #if os(macOS)
                 .frame(minWidth: 760, minHeight: 520)
