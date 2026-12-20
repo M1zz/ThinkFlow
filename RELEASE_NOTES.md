@@ -3,6 +3,152 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.51.2
+
+### 앱스토어 (한국어)
+
+정한 시간에 어제 멈춘 문장을 알려 드려요
+이어 쓸 때 생각 시간이 키보드에 가리지 않아요
+새 기기에서도 백업이 안전하게 지켜져요
+
+### App Store (en, en)
+
+A daily reminder of where you left off
+The thinking timer clears the keyboard
+Backups stay safe on a new device
+
+### App Store (en-GB)
+
+A daily reminder of where you left off
+The thinking timer clears the keyboard
+Backups stay safe on a new device
+
+### App Store (ja, ja)
+
+決めた時刻に、昨日止めた文をお知らせします
+続きを書くとき、思考時間がキーボードに隠れません
+新しい端末でもバックアップが安全に守られます
+
+### App Store (zh-Hans, zh-Hans)
+
+在设定的时间提醒你昨天停下的那句话
+续写时，思考时间不再被键盘挡住
+换新设备时，备份也会安全保留
+
+### App Store (zh-Hant, zh-Hant)
+
+在設定的時間提醒你昨天停下的那句話
+續寫時，思考時間不再被鍵盤擋住
+換新裝置時，備份也會安全保留
+
+### App Store (Spanish, es)
+
+Aviso diario de tu frase pendiente
+El teclado ya no tapa el temporizador
+Copias a salvo en un dispositivo nuevo
+
+### App Store (German, de)
+
+Tägliche Erinnerung an den letzten Satz
+Die Tastatur verdeckt die Denkzeit nicht
+Backups bleiben auf neuen Geräten sicher
+
+### App Store (French, fr)
+
+Rappel quotidien de la phrase en cours
+Le clavier ne masque plus le minuteur
+Sauvegardes sûres sur un nouvel appareil
+
+### App Store (Italian, it)
+
+Promemoria della frase lasciata a metà
+La tastiera non copre più il timer
+Backup al sicuro su un nuovo dispositivo
+
+### App Store (pt-BR, pt-BR)
+
+Lembrete diário da frase onde você parou
+O teclado não cobre mais o timer
+Backups seguros em um aparelho novo
+
+### App Store (Russian, ru)
+
+Напоминание о незаконченной фразе
+Клавиатура больше не скрывает таймер
+Копии в сохранности на новом устройстве
+
+### App Store (Thai, th)
+
+เตือนประโยคที่ค้างไว้ตามเวลาที่ตั้ง
+เวลาคิดไม่ถูกแป้นพิมพ์บังขณะเขียนต่อ
+ข้อมูลสำรองปลอดภัยบนอุปกรณ์เครื่องใหม่
+
+### App Store (Vietnamese, vi)
+
+Nhắc bạn câu còn dang dở vào giờ đã hẹn
+Bàn phím không còn che đồng hồ suy nghĩ
+Bản sao lưu an toàn trên thiết bị mới
+
+### App Store (Czech, cs)
+
+Denní připomínka rozepsané věty
+Čas přemýšlení už nezakrývá klávesnice
+Zálohy v bezpečí i na novém zařízení
+
+### App Store (Danish, da)
+
+Daglig påmindelse om sætningen, du slap
+Tænketiden skjules ikke af tastaturet
+Dine backups er sikre på en ny enhed
+
+### App Store (Greek, el)
+
+Καθημερινή υπενθύμιση της φράσης σας
+Το χρονόμετρο δεν κρύβεται πια
+Ασφαλή αντίγραφα σε νέα συσκευή
+
+### App Store (Finnish, fi)
+
+Muistutus kesken jääneestä lauseesta
+Näppäimistö ei enää peitä ajatteluaikaa
+Varmuuskopio turvassa uudella laitteella
+
+### App Store (Indonesian, id)
+
+Pengingat harian kalimat terakhir Anda
+Waktu berpikir tidak tertutup keyboard
+Cadangan tetap aman di perangkat baru
+
+### App Store (Norwegian, nb)
+
+Daglig påminnelse om setningen du slapp
+Tenketiden skjules ikke av tastaturet
+Sikkerhetskopier er trygge på ny enhet
+
+### App Store (Dutch, nl)
+
+Dagelijks een herinnering aan je zin
+Denktijd blijft boven het toetsenbord
+Back-ups veilig op een nieuw apparaat
+
+### App Store (Polish, pl)
+
+Codzienne przypomnienie o Twoim zdaniu
+Klawiatura nie zasłania czasu namysłu
+Bezpieczne kopie na nowym urządzeniu
+
+### App Store (Swedish, sv)
+
+Daglig påminnelse om din senaste mening
+Tanketiden döljs inte av tangentbordet
+Säkerhetskopior är trygga på en ny enhet
+
+### App Store (Turkish, tr)
+
+Kaldığınız cümleyi her gün hatırlatır
+Klavye artık düşünme süresini kapatmıyor
+Yedekleriniz yeni cihazda da güvende
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어)
