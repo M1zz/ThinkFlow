@@ -3,6 +3,152 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+먼저 생각할 것을 맨 위에 둘 수 있어요
+끊어둔 문장을 고치지 않아도 이어 가요
+앞으로 만들 기능에 새 계획을 더했어요
+
+### App Store (en, en)
+
+Keep the thought you want first on top
+Move on without editing your last line
+New plans added to the upcoming features
+
+### App Store (en-GB)
+
+Keep the thought you want first on top
+Move on without editing your last line
+New plans added to the upcoming features
+
+### App Store (ja, ja)
+
+先に考えたいことを一番上に置けます
+止めた文を直さなくても先へ進めます
+今後の機能に新しい計画を加えました
+
+### App Store (zh-Hans, zh-Hans)
+
+可以把最想先想的想法放到最上面
+不用改动衔接句也能继续往下写
+“即将推出的功能”里加入了新计划
+
+### App Store (zh-Hant, zh-Hant)
+
+可以把最想先想的想法放到最上面
+不必修改銜接句也能繼續往下寫
+「即將推出的功能」加入了新計畫
+
+### App Store (Spanish, es)
+
+Pon arriba el pensamiento que quieras
+Sigue sin editar tu última frase
+Nuevos planes en las próximas funciones
+
+### App Store (German, de)
+
+Setze den wichtigsten Gedanken nach oben
+Weiter, ohne den letzten Satz zu ändern
+Neue Pläne bei den kommenden Funktionen
+
+### App Store (French, fr)
+
+Placez en haut la pensée à reprendre
+Continuez sans retoucher la phrase
+Nouveautés dans les fonctions à venir
+
+### App Store (Italian, it)
+
+Metti in alto il pensiero da riprendere
+Prosegui senza modificare l’ultima frase
+Nuovi piani tra le funzioni in arrivo
+
+### App Store (pt-BR, pt-BR)
+
+Coloque no topo o pensamento que quiser
+Siga sem precisar editar a última frase
+Novos planos nos próximos recursos
+
+### App Store (Russian, ru)
+
+Поднимайте наверх нужную мысль
+Продолжайте, не меняя последнюю фразу
+Новые планы в списке будущих функций
+
+### App Store (Thai, th)
+
+วางความคิดที่อยากคิดก่อนไว้บนสุดได้
+คิดต่อได้โดยไม่ต้องแก้ประโยคที่ค้างไว้
+เพิ่มแผนใหม่ในฟีเจอร์ที่กำลังจะมา
+
+### App Store (Vietnamese, vi)
+
+Đặt suy nghĩ muốn nghĩ trước lên đầu
+Viết tiếp mà không cần sửa câu dang dở
+Thêm kế hoạch mới cho tính năng sắp có
+
+### App Store (Czech, cs)
+
+Dejte nahoru myšlenku, kterou chcete
+Pokračujte bez úprav poslední věty
+Nové plány mezi chystanými funkcemi
+
+### App Store (Danish, da)
+
+Sæt den tanke øverst, du vil begynde med
+Fortsæt uden at rette sidste sætning
+Nye planer blandt kommende funktioner
+
+### App Store (Greek, el)
+
+Βάλτε στην κορυφή τη σκέψη που θέλετε
+Συνεχίστε χωρίς να αλλάξετε τη φράση
+Νέα σχέδια στις επερχόμενες λειτουργίες
+
+### App Store (Finnish, fi)
+
+Nosta haluamasi ajatus ylimmäksi
+Jatka muokkaamatta viimeistä lausetta
+Uusia suunnitelmia tuleviin toimintoihin
+
+### App Store (Indonesian, id)
+
+Taruh pemikiran pilihanmu di paling atas
+Lanjut tanpa mengubah kalimat terakhir
+Rencana baru di daftar fitur mendatang
+
+### App Store (Norwegian, nb)
+
+Sett tanken du vil starte med, øverst
+Fortsett uten å endre siste setning
+Nye planer blant kommende funksjoner
+
+### App Store (Dutch, nl)
+
+Zet de gedachte die je wilt bovenaan
+Ga door zonder je zin aan te passen
+Nieuwe plannen bij de komende functies
+
+### App Store (Polish, pl)
+
+Umieść wybraną myśl na samej górze
+Pisz dalej bez zmiany ostatniego zdania
+Nowe plany wśród nadchodzących funkcji
+
+### App Store (Swedish, sv)
+
+Lägg tanken du vill börja med överst
+Fortsätt utan att ändra sista meningen
+Nya planer bland kommande funktioner
+
+### App Store (Turkish, tr)
+
+İstediğin düşünceyi en üste koy
+Son cümleni değiştirmeden devam et
+Gelecek özelliklere yeni planlar eklendi
+
 ## 2026.51.2
 
 ### 앱스토어 (한국어)

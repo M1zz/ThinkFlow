@@ -32,7 +32,7 @@ extension ThinkFlowSpec {
         .init(id: "a11y.motion", status: .building,
               title: NSLocalizedString("움직임 줄이기", comment: "Roadmap item: reduce motion"),
               detail: NSLocalizedString("움직임 줄이기를 켜면 화면 효과가 차분해져요.", comment: "Roadmap item detail: reduce motion")),
-        .init(id: "top.pick", status: .building,
+        .init(id: "top.pick", status: .shipped("2026.52.1"),
               title: NSLocalizedString("먼저 생각할 것 맨 위에 두기", comment: "Roadmap item: pick which thought sits at the top of Home"),
               detail: NSLocalizedString("생각을 길게 눌러 맨 위에 두면 그 생각부터 이어 가요.", comment: "Roadmap item detail: pick which thought sits at the top of Home")),
         .init(id: "entry.reorder", status: .planned,
