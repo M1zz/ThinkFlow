@@ -15,6 +15,8 @@ final class ThoughtStore {
 
     var threads: [ThoughtThread] = []
     var dumpItems: [DumpItem] = []
+    /// 홈 맨 위에 두기로 고른 생각. 자리는 하나뿐이라 다른 생각을 고르면 그 생각으로 바뀐다.
+    private(set) var topThreadID: UUID?
     /// Siri · Spotlight 에서 고른 생각. HomeView 가 열고 비운다 (→ OpenThoughtIntent).
     var openRequestID: UUID?
 
@@ -25,6 +27,7 @@ final class ThoughtStore {
 
     private let saveKey = "thought_threads_v1"
     private let dumpSaveKey = "dump_items_v1"
+    private let topThreadKey = "top_thread_id_v1"
     // 디코딩에 실패한 원본을 보존하는 키 — 다음 save()가 사용자 데이터를 덮어쓰지 않도록
     private let recoveryKey = "thought_threads_v1_recovery"
     private let dumpRecoveryKey = "dump_items_v1_recovery"
@@ -44,6 +47,7 @@ final class ThoughtStore {
         self.sharedDefaults = sharedDefaults
         load()
         loadDumpItems()
+        topThreadID = defaults.string(forKey: topThreadKey).flatMap(UUID.init)
         sessionActivity.endOrphans()
         #if DEBUG
         if let seed = ScreenshotScene.seed {
@@ -60,6 +64,32 @@ final class ThoughtStore {
         threads.sorted { $0.lastVisitedAt > $1.lastVisitedAt }.first
     }
     
+    // MARK: - 홈에 놓는 순서
+
+    /// 고른 생각. 고른 뒤 지워졌으면 없는 것으로 본다.
+    var topThread: ThoughtThread? {
+        threads.first { $0.id == topThreadID }
+    }
+
+    /// 가장 최근에 글을 쓴 생각이 먼저 (열어 보기만 해서는 올라오지 않는다). 고른 생각이 있으면 그것이 맨 앞.
+    var homeFeed: [ThoughtThread] {
+        let recent = threads.sorted { $0.lastWrittenAt > $1.lastWrittenAt }
+        guard let top = topThread else { return recent }
+        return [top] + recent.filter { $0.id != top.id }
+    }
+
+    /// 홈 맨 위 카드에 올릴 생각: 고른 생각, 없으면 끊어둔 문장이 있는 가장 최근 생각, 그것도 없으면 가장 최근 생각.
+    var resumeThread: ThoughtThread? {
+        let feed = homeFeed
+        return topThread ?? feed.first { !$0.bridge.nextQuestion.isEmpty } ?? feed.first
+    }
+
+    /// 이 생각을 맨 위에 둔다. nil 이면 고른 것을 풀어 저절로 정해지게 한다.
+    func setTopThread(_ id: UUID?) {
+        topThreadID = id
+        defaults.set(id?.uuidString, forKey: topThreadKey)
+    }
+
     // MARK: - 오래 방치된 스레드 (되살릴 생각들)
     var dormantThreads: [ThoughtThread] {
         threads.filter { $0.daysSinceLastVisit >= 3 }
@@ -81,6 +111,7 @@ final class ThoughtStore {
     
     func deleteThread(id: UUID) {
         threads.removeAll { $0.id == id }
+        if topThreadID == id { setTopThread(nil) }
         save()
     }
     

@@ -555,6 +555,8 @@ struct LegacyThreadDetailView: View {
                         }
                     }
 
+                    TopThreadButton(thread: currentThread)
+
                     Divider()
 
                     Button(role: .destructive) {

@@ -227,4 +227,58 @@ final class ThoughtStoreTests: XCTestCase {
         store.endSession()
         XCTAssertNil(store.activeThreadID)
     }
+
+    // MARK: - 맨 위에 두기
+
+    /// 쓴 지 `ago` 초 된 생각. 끊어둔 문장은 `bridge` 가 있을 때만.
+    private func thread(_ title: String, ago: TimeInterval, bridge: String = "") -> ThoughtThread {
+        let at = Date().addingTimeInterval(-ago)
+        return ThoughtThread(title: title,
+                             bridge: HemingwayBridge(nextQuestion: bridge, updatedAt: at),
+                             createdAt: at)
+    }
+
+    func testResumeIsRecentBridgeUntilAnotherThoughtIsPutOnTop() {
+        let store = makeStore()
+        let old = thread("오래된 생각", ago: 3000)
+        let bridged = thread("끊어둔 생각", ago: 2000, bridge: "그렇다면—")
+        let recent = thread("방금 쓴 생각", ago: 10)
+        [old, bridged, recent].forEach(store.addThread)
+
+        // 고르지 않았으면: 끊어둔 문장이 있는 생각이 맨 위, 나머지는 최근에 쓴 순서
+        XCTAssertEqual(store.resumeThread?.id, bridged.id)
+        XCTAssertEqual(store.homeFeed.map(\.id), [recent.id, bridged.id, old.id])
+
+        // 끊어둔 문장이 없는 오래된 생각도 골라서 맨 위에 둘 수 있다
+        store.setTopThread(old.id)
+        XCTAssertEqual(store.resumeThread?.id, old.id)
+        XCTAssertEqual(store.homeFeed.map(\.id), [old.id, recent.id, bridged.id])
+
+        // 자리는 하나: 다른 생각을 고르면 바뀐다
+        store.setTopThread(recent.id)
+        XCTAssertEqual(store.resumeThread?.id, recent.id)
+        XCTAssertEqual(store.homeFeed.map(\.id), [recent.id, bridged.id, old.id])
+
+        // 내리면 저절로 정해지던 대로 돌아간다
+        store.setTopThread(nil)
+        XCTAssertEqual(store.resumeThread?.id, bridged.id)
+    }
+
+    func testTopThreadSurvivesRelaunchAndClearsWhenDeleted() {
+        let store = makeStore()
+        let old = thread("오래된 생각", ago: 3000)
+        let recent = thread("방금 쓴 생각", ago: 10)
+        [old, recent].forEach(store.addThread)
+        store.setTopThread(old.id)
+
+        // 껐다 켜도 고른 생각이 맨 위에 있다
+        let reloaded = makeStore()
+        XCTAssertEqual(reloaded.resumeThread?.id, old.id)
+
+        // 고른 생각을 지우면 남은 생각이 올라오고, 고른 자리는 비워진다
+        reloaded.deleteThread(id: old.id)
+        XCTAssertNil(reloaded.topThreadID)
+        XCTAssertEqual(reloaded.resumeThread?.id, recent.id)
+        XCTAssertNil(makeStore().topThreadID)
+    }
 }

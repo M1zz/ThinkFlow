@@ -56,17 +56,24 @@ struct ContinueThinkingSheet: View {
     /// 이번에 생각을 하나라도 올렸는가 — 올렸으면 끊어둔 문장은 글이 되어 스레드에 들어갔다.
     @State private var wroteThought = false
 
-    private var draftIsEmpty: Bool {
-        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        // 사진을 붙였으면 글이 없어도 올릴 수 있다
-        return draftPhotos.isEmpty && (text.isEmpty || (newThoughts.isEmpty && text == prefill))
+    private var draftText: String {
+        draft.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    /// 칸에 올릴 것이 없다. 사진을 붙였으면 글이 없어도 올릴 수 있다.
+    private var draftIsBlank: Bool {
+        draftPhotos.isEmpty && draftText.isEmpty
+    }
+    /// 끊어둔 문장이 채워진 그대로다 — 닫아도 잃을 것이 없고, '다음' 은 이 문장을 글로 올리지 않고 넘어간다.
+    /// 그대로 올리고 싶으면 '생각 추가' 를 누른다. 손대야만 넘어갈 수 있게 하지 않는다.
+    private var draftIsUntouched: Bool {
+        draftPhotos.isEmpty && newThoughts.isEmpty && draftText == prefill
     }
     private var refDraftIsEmpty: Bool {
         refDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
     // 추가된 생각이 하나라도 있거나, 입력 중인 글이 있으면 진행 가능
     private var hasThought: Bool {
-        !newThoughts.isEmpty || !draftIsEmpty
+        !newThoughts.isEmpty || !(draftIsBlank || draftIsUntouched)
     }
     // 붙여둔 자료가 있거나, 입력 중인 자료가 있는지
     private var hasReference: Bool {
@@ -129,7 +136,7 @@ struct ContinueThinkingSheet: View {
                             goToBridging()
                         }
                         .fontWeight(.semibold)
-                        .disabled(!hasAnyInput)
+                        .disabled(!hasAnyInput && draftIsBlank)
                     } else if !newDesign {
                         // 지금 짜임: 끊어두는 단계는 제목 줄의 완료로 마친다
                         Button("완료", systemImage: "checkmark") {
@@ -230,8 +237,8 @@ struct ContinueThinkingSheet: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(draftIsEmpty ? Color.subInk : Color.ink)
-                    .disabled(draftIsEmpty)
+                    .foregroundStyle(draftIsBlank ? Color.subInk : Color.ink)
+                    .disabled(draftIsBlank)
                     .accessibilityHint("입력한 생각을 한 덩어리로 추가하고 다음 생각을 적습니다")
                 }
             }
@@ -501,9 +508,8 @@ struct ContinueThinkingSheet: View {
 
     // 입력 중인 글을 한 덩어리 생각으로 추가하고 다음 입력을 받는다.
     private func addDraft() {
-        let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        // 손대지 않은 끊어둔 문장은 올리지 않는다
-        guard !draftIsEmpty else { return }
+        let trimmed = draftText
+        guard !draftIsBlank else { return }
         withAnimation(.easeInOut(duration: 0.2)) {
             newThoughts.append(PendingThought(text: trimmed, photos: draftPhotos))
             draft = ""
@@ -543,7 +549,8 @@ struct ContinueThinkingSheet: View {
 
     // '다음'을 누르면 입력 중인 글·자료까지 모두 각각의 엔트리로 저장한다.
     private func saveEntries() {
-        addDraft()
+        // 손대지 않은 끊어둔 문장은 글로 올리지 않는다 — 끊어두는 단계에서 그대로 두거나 고친다
+        if !draftIsUntouched { addDraft() }
         // 큰 줄기에 생각을 올렸을 때만 끊어둔 문장이 글이 된 것으로 본다
         wroteThought = replyTo == nil && !newThoughts.isEmpty
         if !newThoughts.isEmpty {

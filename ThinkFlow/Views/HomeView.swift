@@ -342,11 +342,8 @@ struct HomeView: View {
 
     private var newFeed: some View {
         VStack(alignment: .leading, spacing: 0) {
-            // 가장 최근에 글을 쓴 줄기가 먼저 (열어 보기만 해서는 올라오지 않는다)
-            let feed = store.threads.sorted { $0.lastWrittenAt > $1.lastWrittenAt }
-
-            // 맨 위에는 하나만: 끊어둔 문장이 있는 가장 최근 줄기. 없으면 가장 최근 줄기의 직전 생각.
-            if let resume = feed.first(where: { !$0.bridge.nextQuestion.isEmpty }) ?? feed.first {
+            // 맨 위에는 하나만: 고른 생각, 없으면 끊어둔 문장이 있는 가장 최근 줄기 (→ ThoughtStore.resumeThread)
+            if let resume = store.resumeThread {
                 resumeCard(resume)
 
                 // 응원 부탁 (생각을 꽤 쌓아 온 Pro 에게만, 드물게)
@@ -355,7 +352,7 @@ struct HomeView: View {
                                                   reached: ThinkFlowTipMoments.reachedNow(in: store.threads))
                 }
 
-                let others = feed.filter { $0.id != resume.id }
+                let others = store.homeFeed.filter { $0.id != resume.id }
                 if !others.isEmpty {
                     otherThreads(others)
                 }
@@ -498,6 +495,7 @@ struct HomeView: View {
         } label: {
             Label("이어서 생각하기", systemImage: "arrow.turn.down.right")
         }
+        TopThreadButton(thread: thread)
         Button {
             sharePayload = ThreadSharePayload(thread)
         } label: {
@@ -588,8 +586,8 @@ struct HomeView: View {
                 legacyDumpQueueSection
             }
 
-            // 피드: 한 줄 타임라인. 가장 최근에 글을 쓴 스레드가 맨 위 (열어 보기만 해서는 올라오지 않는다)
-            let feed = store.threads.sorted { $0.lastWrittenAt > $1.lastWrittenAt }
+            // 피드: 한 줄 타임라인. 고른 생각, 그다음 가장 최근에 글을 쓴 스레드 순서 (→ ThoughtStore.homeFeed)
+            let feed = store.homeFeed
             ForEach(feed) { thread in
                 legacyPost(thread)
 
@@ -707,6 +705,7 @@ struct HomeView: View {
         .foldShown(split && thread.id == shownThread?.id)
         // 글 안의 답글 단추 · 끊어둔 문장이 글 링크에 묻혀도 동작으로 닿게
         .accessibilityAction(named: Text("이어서 생각하기")) { continueThread = thread }
+        .contextMenu { threadMenu(thread) }
         Divider()
     }
 
@@ -864,4 +863,28 @@ private extension View {
 #Preview {
     HomeView()
         .environment(ThoughtStore())
+}
+
+// MARK: - 맨 위에 두기
+
+/// 메뉴 한 줄: 이 생각을 홈 맨 위에 두거나, 이미 올려 둔 생각이면 내린다.
+struct TopThreadButton: View {
+    @Environment(ThoughtStore.self) private var store
+    let thread: ThoughtThread
+
+    var body: some View {
+        if store.topThreadID == thread.id {
+            Button {
+                store.setTopThread(nil)
+            } label: {
+                Label("맨 위에서 내리기", systemImage: "pin.slash")
+            }
+        } else {
+            Button {
+                store.setTopThread(thread.id)
+            } label: {
+                Label("맨 위에 두기", systemImage: "pin")
+            }
+        }
+    }
 }
