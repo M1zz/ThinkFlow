@@ -67,7 +67,13 @@ final class ProStoreTests: XCTestCase {
         let session = try makeSession()
         defer { session.clearTransactions() }
         let ids = Set(ThinkFlowPro.soldIDs + ThinkFlowPro.tipIDs)
-        let products = try await Product.products(for: ids)
+        // 시험 결제 세션은 막 만든 직후(특히 같은 시뮬레이터에서 다른 테스트가 돌 때) 상품을 덜 내주기도 한다.
+        // 다 나올 때까지 잠깐 기다린다 — 끝내 빠진 상품이 있으면 아래에서 그대로 실패한다.
+        var products = try await Product.products(for: ids)
+        for _ in 0..<5 where Set(products.map(\.id)) != ids {
+            try await Task.sleep(for: .seconds(1))
+            products = try await Product.products(for: ids)
+        }
         XCTAssertEqual(Set(products.map(\.id)), ids)
 
         let yearly = try XCTUnwrap(products.first { $0.id == ThinkFlowPro.yearlyID })
