@@ -8,8 +8,10 @@ struct ThinkFlowSupportView: View {
     var body: some View {
         NavigationStack {
             List {
-                // 요금제와 응원: Pro, 개발자 응원하기, 선물하기, 구매 복원
+                // 요금제와 응원: Pro, 내 회원 카드, 개발자 응원하기, 선물하기, 구매 복원
                 ProSettingsSection(sheet: $proSheet) {
+                    // 내 회원 카드 - 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
+                    LeeoMemberCardRow<ThinkFlowSpec>()
                     LeeoTipJarLink<ThinkFlowSpec>(tipJar: ThinkFlowTip.tipJar)
                     if let first = ProStore.shared.store.gifts.first, let last = ProStore.shared.store.gifts.last {
                         GiftLink(first: first, last: last, gifts: ProStore.shared.store.gifts)
