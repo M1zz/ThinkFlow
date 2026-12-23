@@ -463,8 +463,11 @@ struct ProSettingsSection<SupportRows: View>: View {
     var body: some View {
         Section {
             if pro.hasPro {
-                Label("이어생각 Pro를 쓰고 있어요", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(Color.bridgeText)
+                // 산 사람은 눌러서 내 회원 카드로 들어간다
+                LeeoPlanLink<ThinkFlowSpec> {
+                    Label("이어생각 Pro를 쓰고 있어요", systemImage: "checkmark.seal.fill")
+                        .foregroundStyle(Color.bridgeText)
+                }
                 if pro.isLegacy {
                     Text("유료 기능이 생기기 전부터 써 주셔서, Pro를 평생 그대로 드려요.")
                         .foregroundStyle(Color.subInk)
