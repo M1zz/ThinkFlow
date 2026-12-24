@@ -10,3 +10,5 @@ build/
 # Swift Package Manager
 .build/
 Packages/
+__pycache__/
+*.xcresult
