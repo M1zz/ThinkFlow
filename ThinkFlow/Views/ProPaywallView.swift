@@ -464,9 +464,11 @@ struct ProSettingsSection<SupportRows: View>: View {
         Section {
             if pro.hasPro {
                 // 산 사람은 눌러서 내 회원 카드로 들어간다
-                LeeoPlanLink<ThinkFlowSpec> {
+                LeeoPlanLink<ThinkFlowSpec>(.thinkFlowPro) {
                     Label("이어생각 Pro를 쓰고 있어요", systemImage: "checkmark.seal.fill")
                         .foregroundStyle(Color.bridgeText)
+                } plans: {
+                    ProPaywallView(reason: .settings)
                 }
                 if pro.isLegacy {
                     Text("유료 기능이 생기기 전부터 써 주셔서, Pro를 평생 그대로 드려요.")
@@ -566,5 +568,27 @@ struct ProGraduationSheet: View {
             await pro.didPurchaseElsewhere()
         }
         .tint(Color.bridgeText)
+    }
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+private extension LeeoPlan {
+    /// 비교표에서 무료와 갈리는 줄. 맥에는 홈 화면 위젯도 잠금 화면도 없다.
+    static var thinkFlowPro: LeeoPlan {
+        var features: [Feature] = [
+            .init(icon: "infinity",
+                  title: String(localized: "생각 수", comment: "Comparison table: number of thoughts"),
+                  detail: String(localized: "무제한", comment: "Comparison table: unlimited")),
+        ]
+        #if !os(macOS)
+        features += [
+            .init(icon: "apps.iphone",
+                  title: String(localized: "홈 화면 위젯", comment: "Comparison table: Home Screen widget")),
+            .init(icon: "lock.iphone",
+                  title: String(localized: "잠금 화면 · 다이내믹 아일랜드", comment: "Comparison table: Lock Screen and Dynamic Island")),
+        ]
+        #endif
+        return LeeoPlan(id: "pro", name: "Pro", features: features)
     }
 }
