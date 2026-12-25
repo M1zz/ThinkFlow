@@ -183,13 +183,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld nota"
+                  "value" : "%lld appunto"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld note"
+                  "value" : "%lld appunti"
                 }
               }
             }
@@ -378,7 +378,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld則備忘"
+            "value" : "%lld則筆記"
           }
         }
       }
@@ -434,13 +434,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Sover i %lld dag"
+                  "value" : "Har slumret i %lld dag"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Sover i %lld dage"
+                  "value" : "Har slumret i %lld dage"
                 }
               }
             }
@@ -452,13 +452,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Seit %lld Tag ruhend"
+                  "value" : "Ruht seit %lld Tag"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Seit %lld Tagen ruhend"
+                  "value" : "Ruht seit %lld Tagen"
                 }
               }
             }
@@ -470,13 +470,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Αδρανής εδώ και %lld ημέρα"
+                  "value" : "Κοιμάται εδώ και %lld ημέρα"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Αδρανής εδώ και %lld ημέρες"
+                  "value" : "Κοιμάται εδώ και %lld ημέρες"
                 }
               }
             }
@@ -488,13 +488,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dormant for %lld day"
+                  "value" : "Asleep for %lld day"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dormant for %lld days"
+                  "value" : "Asleep for %lld days"
                 }
               }
             }
@@ -506,13 +506,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dormant for %lld day"
+                  "value" : "Asleep for %lld day"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dormant for %lld days"
+                  "value" : "Asleep for %lld days"
                 }
               }
             }
@@ -524,13 +524,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dormida desde hace %lld día"
+                  "value" : "En pausa desde hace %lld día"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dormida desde hace %lld días"
+                  "value" : "En pausa desde hace %lld días"
                 }
               }
             }
@@ -584,13 +584,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Inattivo da %lld giorno"
+                  "value" : "Fermo da %lld giorno"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Inattivo da %lld giorni"
+                  "value" : "Fermo da %lld giorni"
                 }
               }
             }
@@ -816,13 +816,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows the bridge of your most recent thought thread."
+            "value" : "Shows the bridge sentence of your most recent thought thread."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows the bridge of your most recent thought thread."
+            "value" : "Shows the bridge sentence of your most recent thought thread."
           }
         },
         "es" : {
@@ -864,7 +864,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가장 최근 생각 스레드의 브릿지를 보여줍니다."
+            "value" : "가장 최근 생각 스레드의 끊어둔 문장을 보여줍니다."
           }
         },
         "nb" : {
@@ -900,7 +900,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visar brofrasen från din senaste tankråd."
+            "value" : "Visar brofrasen från din senaste tanketråd."
           }
         },
         "th" : {
@@ -924,7 +924,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示最近一条思考线程的衔接句。"
+            "value" : "显示最近一条思路的衔接句。"
           }
         },
         "zh-Hant" : {
@@ -964,13 +964,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bridge"
+            "value" : "Bridge Sentence"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bridge"
+            "value" : "Bridge Sentence"
           }
         },
         "es" : {
@@ -1109,7 +1109,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αγγίξτε για ξεκλείδωμα του widget με το ThinkFlow Pro"
+            "value" : "Πατήστε για ξεκλείδωμα του widget με το ThinkFlow Pro"
           }
         },
         "en" : {
@@ -1211,7 +1211,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widget’ı ThinkFlow Pro ile açmak için dokun"
+            "value" : "Araç takımını ThinkFlow Pro ile açmak için dokun"
           }
         },
         "vi" : {
@@ -1245,13 +1245,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skal tænkes over senere"
+            "value" : "Tænk over det næste gang"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als Nächstes denken"
+            "value" : "Als Nächstes weiterdenken"
           }
         },
         "el" : {
@@ -1263,13 +1263,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Think about next"
+            "value" : "Think about this next"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Think about next"
+            "value" : "Think about this next"
           }
         },
         "es" : {
@@ -1287,7 +1287,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À penser ensuite"
+            "value" : "À poursuivre ensuite"
           }
         },
         "id" : {
@@ -1299,7 +1299,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Da pensare dopo"
+            "value" : "A cosa pensare dopo"
           }
         },
         "ja" : {
@@ -1317,19 +1317,19 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Å tenke på senere"
+            "value" : "Tenk på dette neste gang"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hierover nadenken"
+            "value" : "Hier straks over nadenken"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do przemyślenia potem"
+            "value" : "Do przemyślenia później"
           }
         },
         "pt-BR" : {
@@ -1341,7 +1341,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подумать дальше"
+            "value" : "О чём подумать дальше"
           }
         },
         "sv" : {
@@ -1405,7 +1405,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σκέψεις για αναβίωση"
+            "value" : "Σκέψεις για να ξαναπιάσετε"
           }
         },
         "en" : {
@@ -1471,13 +1471,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gedachten om nieuw leven in te blazen"
+            "value" : "Gedachten om weer op te pakken"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Myśli do wskrzeszenia"
+            "value" : "Myśli do odświeżenia"
           }
         },
         "pt-BR" : {
@@ -1489,7 +1489,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мысли к возвращению"
+            "value" : "Пора вернуться к мыслям"
           }
         },
         "sv" : {
@@ -1507,7 +1507,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Canlandırılacak düşünceler"
+            "value" : "Geri dönülecek düşünceler"
           }
         },
         "vi" : {
@@ -1547,13 +1547,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mach bei angehaltenen Gedanken weiter. Sieh deinen Brückensatz auf dem Home-Bildschirm."
+            "value" : "Denk unterbrochene Gedanken weiter. Dein Brückensatz steht direkt auf dem Home-Bildschirm."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Συνεχίστε τις σκέψεις που σταματήσατε. Δείτε την πρόταση-γέφυρα στην Αρχική οθόνη."
+            "value" : "Συνεχίστε τις σκέψεις που σταματήσατε. Δείτε την πρόταση-γέφυρα στην οθόνη Αφετηρίας."
           }
         },
         "en" : {
@@ -1577,7 +1577,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jatka pysähtyneitä ajatuksiasi. Näet siltalauseesi kotinäytöllä."
+            "value" : "Jatka pysähtyneitä ajatuksiasi. Näet siltalauseesi Koti-valikossa."
           }
         },
         "fr" : {
@@ -1607,13 +1607,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "멈춘 생각을 이어가세요. 헤밍웨이 브릿지를 홈 화면에서 확인합니다."
+            "value" : "멈춘 생각을 이어가세요. 끊어둔 문장을 홈 화면에서 확인합니다."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta opp tråden der du slapp. Se brosetningen din på hjemskjermen."
+            "value" : "Ta opp tråden der du slapp. Se brosetningen din på Hjem-skjermen."
           }
         },
         "nl" : {
@@ -1631,7 +1631,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retome os pensamentos parados. Veja sua frase-ponte na Tela de Início."
+            "value" : "Retome as ideias paradas. Veja sua frase-ponte na Tela de Início."
           }
         },
         "ru" : {
@@ -2003,7 +2003,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Γραφικό στοιχείο ThinkFlow"
+            "value" : "Widget ThinkFlow"
           }
         },
         "en" : {
@@ -2105,7 +2105,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ThinkFlow Widget’ı"
+            "value" : "ThinkFlow Araç Takımı"
           }
         },
         "vi" : {
@@ -2175,7 +2175,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajattele eteenpäin"
+            "value" : "Jatka ajattelua"
           }
         },
         "fr" : {
@@ -2293,7 +2293,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Referenz"
+            "value" : "Material"
           }
         },
         "el" : {
@@ -2341,7 +2341,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riferimento"
+            "value" : "Materiale"
           }
         },
         "ja" : {
@@ -2441,13 +2441,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skal tænkes over nu"
+            "value" : "Tænk over det nu"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jetzt denken"
+            "value" : "Jetzt weiterdenken"
           }
         },
         "el" : {
@@ -2459,13 +2459,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Think about now"
+            "value" : "Think about this now"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Think about now"
+            "value" : "Think about this now"
           }
         },
         "es" : {
@@ -2483,7 +2483,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À penser maintenant"
+            "value" : "À poursuivre maintenant"
           }
         },
         "id" : {
@@ -2495,7 +2495,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Da pensare ora"
+            "value" : "A cosa pensare ora"
           }
         },
         "ja" : {
@@ -2513,13 +2513,13 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Å tenke på nå"
+            "value" : "Tenk på dette nå"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hierover nu nadenken"
+            "value" : "Hier nu over nadenken"
           }
         },
         "pl" : {
@@ -2537,7 +2537,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подумать сейчас"
+            "value" : "О чём подумать сейчас"
           }
         },
         "sv" : {
