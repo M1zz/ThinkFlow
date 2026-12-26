@@ -19265,150 +19265,150 @@
         }
       }
     },
-    "아직 정리 안 된 생각들" : {
+    "흩어진 메모" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zatím netříděné myšlenky"
+            "value" : "Volné poznámky"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanker, der endnu ikke er ordnet"
+            "value" : "Løse noter"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noch nicht sortierte Gedanken"
+            "value" : "Lose Notizen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ατακτοποίητες σκέψεις"
+            "value" : "Σκόρπιες σημειώσεις"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unsorted Thoughts"
+            "value" : "Loose notes"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unsorted Thoughts"
+            "value" : "Loose notes"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ideas aún sin ordenar"
+            "value" : "Notas sueltas"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vielä järjestämättömät ajatukset"
+            "value" : "Irtomuistiinpanot"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Idées pas encore triées"
+            "value" : "Notes éparses"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pikiran yang belum ditata"
+            "value" : "Catatan lepas"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pensieri non ancora ordinati"
+            "value" : "Appunti sparsi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "まだ整理していない考え"
+            "value" : "未整理のメモ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "아직 정리 안 된 생각들"
+            "value" : "흩어진 메모"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanker som ikke er ordnet ennå"
+            "value" : "Løse notater"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog niet geordende gedachten"
+            "value" : "Losse notities"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Myśli jeszcze nieuporządkowane"
+            "value" : "Luźne notatki"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ideias ainda não organizadas"
+            "value" : "Notas soltas"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ещё не разобранные мысли"
+            "value" : "Разрозненные заметки"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tankar som ännu inte ordnats"
+            "value" : "Lösa anteckningar"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความคิดที่ยังไม่ได้จัดระเบียบ"
+            "value" : "โน้ตที่ยังไม่จัด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Henüz düzenlenmemiş düşünceler"
+            "value" : "Dağınık notlar"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suy nghĩ chưa sắp xếp"
+            "value" : "Ghi chú rời"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "尚未整理的想法"
+            "value" : "零散备忘"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "尚未整理的想法"
+            "value" : "零散筆記"
           }
         }
       }
@@ -31986,139 +31986,139 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uloží letmou myšlenku do seznamu „Zatím netříděné myšlenky“."
+            "value" : "Uloží letmou myšlenku do seznamu „Volné poznámky“."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lægger en tanke på listen “Tøm hovedet”."
+            "value" : "Lægger en tanke i “Løse noter”."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legt einen flüchtigen Gedanken in der Liste „Kopf frei machen“ ab."
+            "value" : "Legt einen flüchtigen Gedanken unter „Lose Notizen“ ab."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Βάζει στη λίστα «Ατακτοποίητες σκέψεις» μια σκέψη που σας ήρθε."
+            "value" : "Βάζει στις «Σκόρπιες σημειώσεις» μια σκέψη που σας ήρθε."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puts a passing thought into your brain dump list."
+            "value" : "Puts a passing thought into Loose notes."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puts a passing thought into your brain dump list."
+            "value" : "Puts a passing thought into Loose notes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade una idea que se te acaba de ocurrir a «Ideas aún sin ordenar»."
+            "value" : "Añade una idea que se te acaba de ocurrir a «Notas sueltas»."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lisää mieleen tulleen ajatuksen luetteloon Vielä järjestämättömät ajatukset."
+            "value" : "Lisää mieleen tulleen ajatuksen luetteloon Irtomuistiinpanot."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Place l’idée qui vous vient dans « Idées pas encore triées »."
+            "value" : "Place l’idée qui vous vient dans « Notes éparses »."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memasukkan pikiran yang terlintas ke daftar “Pikiran yang belum ditata”."
+            "value" : "Memasukkan pikiran yang terlintas ke daftar “Catatan lepas”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiunge un pensiero al volo alla lista «Svuota la mente»."
+            "value" : "Aggiunge un pensiero al volo agli «Appunti sparsi»."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "浮かんだ考えを「まだ整理していない考え」に入れておきます。"
+            "value" : "浮かんだ考えを「未整理のメモ」に入れておきます。"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legger en tanke i listen «Tøm hodet»."
+            "value" : "Legger en tanke i «Løse notater»."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zet een opkomende gedachte in je lijst “Hoofd leegmaken”."
+            "value" : "Zet een opkomende gedachte bij “Losse notities”."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodaje myśl do listy „Myśli jeszcze nieuporządkowane”."
+            "value" : "Dodaje myśl do listy „Luźne notatki”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Coloca uma ideia que surgiu em “Ideias ainda não organizadas”."
+            "value" : "Coloca uma ideia que surgiu em “Notas soltas”."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавляет мелькнувшую мысль в список «Ещё не разобранные мысли»."
+            "value" : "Добавляет мелькнувшую мысль в список «Разрозненные заметки»."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lägger till en ny tanke i listan Töm huvudet."
+            "value" : "Lägger till en ny tanke i Lösa anteckningar."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เก็บความคิดที่แวบเข้ามาไว้ในรายการระบายความคิด"
+            "value" : "เก็บความคิดที่แวบเข้ามาไว้ใน “โน้ตที่ยังไม่จัด”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aklına geleni “Zihnini Boşalt” listesine ekler."
+            "value" : "Aklına geleni “Dağınık notlar” bölümüne ekler."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đưa suy nghĩ vừa nảy ra vào danh sách trút suy nghĩ."
+            "value" : "Đưa suy nghĩ vừa nảy ra vào “Ghi chú rời”."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "把闪过的想法放进“尚未整理的想法”列表。"
+            "value" : "把闪过的想法放进“零散备忘”列表。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "把閃過的想法放進清空大腦清單。"
+            "value" : "把閃過的想法放進「零散筆記」。"
           }
         }
       }
@@ -33569,139 +33569,139 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text myšlenky, která se uloží do seznamu „Zatím netříděné myšlenky“"
+            "value" : "Text myšlenky, která se uloží do seznamu „Volné poznámky“"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanken, der skal på listen “Tøm hovedet”"
+            "value" : "Tanken, der skal i “Løse noter”"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Gedanke, der in die Liste „Kopf frei machen“ soll"
+            "value" : "Der Gedanke, der unter „Lose Notizen“ abgelegt wird"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η σκέψη που θα μπει στη λίστα «Ατακτοποίητες σκέψεις»"
+            "value" : "Η σκέψη που θα μπει στις «Σκόρπιες σημειώσεις»"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The thought to put in your brain dump list"
+            "value" : "The thought to put in Loose notes"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The thought to put in your brain dump list"
+            "value" : "The thought to put in Loose notes"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La idea que se añadirá a «Ideas aún sin ordenar»"
+            "value" : "La idea que se añadirá a «Notas sueltas»"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajatus, joka lisätään luetteloon Vielä järjestämättömät ajatukset"
+            "value" : "Ajatus, joka lisätään luetteloon Irtomuistiinpanot"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’idée à placer dans « Idées pas encore triées »"
+            "value" : "L’idée à placer dans « Notes éparses »"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pikiran yang akan dimasukkan ke daftar “Pikiran yang belum ditata”"
+            "value" : "Pikiran yang akan dimasukkan ke daftar “Catatan lepas”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il pensiero da aggiungere alla lista «Svuota la mente»"
+            "value" : "Il pensiero da aggiungere agli «Appunti sparsi»"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「まだ整理していない考え」に入れる考えの内容"
+            "value" : "「未整理のメモ」に入れる考えの内容"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanken som skal i listen «Tøm hodet»"
+            "value" : "Tanken som skal i «Løse notater»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De gedachte die in je lijst “Hoofd leegmaken” komt"
+            "value" : "De gedachte die bij “Losse notities” komt"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Myśl, która trafi na listę „Myśli jeszcze nieuporządkowane”"
+            "value" : "Myśl, która trafi na listę „Luźne notatki”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A ideia que vai para “Ideias ainda não organizadas”"
+            "value" : "A ideia que vai para “Notas soltas”"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мысль, которую нужно добавить в список «Ещё не разобранные мысли»"
+            "value" : "Мысль, которую нужно добавить в список «Разрозненные заметки»"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanken som ska läggas i listan Töm huvudet"
+            "value" : "Tanken som ska läggas i Lösa anteckningar"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความคิดที่จะเก็บไว้ในรายการระบายความคิด"
+            "value" : "ความคิดที่จะเก็บไว้ใน “โน้ตที่ยังไม่จัด”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Zihnini Boşalt” listesine eklenecek düşünce"
+            "value" : "“Dağınık notlar” bölümüne eklenecek düşünce"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suy nghĩ sẽ đưa vào danh sách trút suy nghĩ"
+            "value" : "Suy nghĩ sẽ đưa vào “Ghi chú rời”"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要放进“尚未整理的想法”列表的想法内容"
+            "value" : "要放进“零散备忘”列表的想法内容"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要放進清空大腦清單的想法"
+            "value" : "要放進「零散筆記」的想法內容"
           }
         }
       }
@@ -34439,145 +34439,145 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V bezplatné verzi už máte maximum rozpracovaných myšlenek (%lld). Co jste právě zapsali, najdete v seznamu „Zatím netříděné myšlenky“."
+            "value" : "V bezplatné verzi už máte maximum rozpracovaných myšlenek (%lld). Co jste právě zapsali, najdete v seznamu „Volné poznámky“."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har nået grænsen på %lld gratis tanker. Det, du lige skrev, ligger trygt under “Tanker, der endnu ikke er ordnet”."
+            "value" : "Du har nået grænsen på %lld gratis tanker. Det, du lige skrev, ligger trygt under “Løse noter”."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle %lld Plätze für Gedanken in der kostenlosen Version sind belegt. Was du gerade notiert hast, liegt sicher unter „Noch nicht sortierte Gedanken“."
+            "value" : "Alle %lld Plätze für Gedanken in der kostenlosen Version sind belegt. Was du gerade notiert hast, liegt sicher unter „Lose Notizen“."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Φτάσατε το όριο των %lld σκέψεων της δωρεάν έκδοσης. Ό,τι μόλις γράψατε μένει στις «Ατακτοποίητες σκέψεις»."
+            "value" : "Φτάσατε το όριο των %lld σκέψεων της δωρεάν έκδοσης. Ό,τι μόλις γράψατε μένει στις «Σκόρπιες σημειώσεις»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You’ve reached the %lld thoughts you can keep going for free. What you just wrote is safe in Unsorted Thoughts."
+            "value" : "You’ve reached the %lld thoughts you can keep going for free. What you just wrote is safe in Loose notes."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You’ve reached the %lld thoughts you can keep going for free. What you just wrote is safe in Unsorted Thoughts."
+            "value" : "You’ve reached the %lld thoughts you can keep going for free. What you just wrote is safe in Loose notes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ya tienes en marcha las %lld ideas del plan gratuito. Lo que acabas de escribir sigue a salvo en Ideas aún sin ordenar."
+            "value" : "Ya tienes en marcha las %lld ideas del plan gratuito. Lo que acabas de escribir sigue a salvo en Notas sueltas."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ilmaisversion %lld ajatusta ovat jo käytössä. Juuri kirjoittamasi on tallessa kohdassa Vielä järjestämättömät ajatukset."
+            "value" : "Ilmaisversion %lld ajatusta ovat jo käytössä. Juuri kirjoittamasi on tallessa kohdassa Irtomuistiinpanot."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous avez atteint les %lld idées en cours de la version gratuite. Ce que vous venez d’écrire reste dans « Idées pas encore triées »."
+            "value" : "Vous avez atteint les %lld idées en cours de la version gratuite. Ce que vous venez d’écrire reste dans « Notes éparses »."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Semua %lld pikiran gratis sudah terpakai. Yang baru kamu tuangkan tetap tersimpan di “Pikiran yang belum ditata”."
+            "value" : "Semua %lld pikiran gratis sudah terpakai. Yang baru kamu tuangkan tetap tersimpan di “Catatan lepas”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hai già %lld pensieri in corso, il massimo della versione gratuita. Quello che hai appena scritto resta in Pensieri non ancora ordinati."
+            "value" : "Hai già %lld pensieri in corso, il massimo della versione gratuita. Quello che hai appena scritto resta in Appunti sparsi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無料で同時に進められる考えの上限（%lld件）に達しました。いま書き出した考えは「まだ整理していない考え」にそのまま残っています。"
+            "value" : "無料で同時に進められる考えの上限（%lld件）に達しました。いま書き出した考えは「未整理のメモ」にそのまま残っています。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "무료로 벌여 둘 수 있는 생각 %lld개가 다 찼어요. 방금 꺼낸 생각은 '아직 정리 안 된 생각들'에 그대로 남아 있어요."
+            "value" : "무료로 벌여 둘 수 있는 생각 %lld개가 다 찼어요. 방금 꺼낸 생각은 '흩어진 메모'에 그대로 남아 있어요."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har nådd grensen på %lld gratis tanker. Det du nettopp skrev, ligger trygt under «Tanker som ikke er ordnet ennå»."
+            "value" : "Du har nådd grensen på %lld gratis tanker. Det du nettopp skrev, ligger trygt under «Løse notater»."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je hebt het gratis maximum van %lld gedachten bereikt. Wat je net opschreef, staat veilig bij Nog niet geordende gedachten."
+            "value" : "Je hebt het gratis maximum van %lld gedachten bereikt. Wat je net opschreef, staat veilig bij Losse notities."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limit %lld myśli w darmowej wersji został wykorzystany. To, co właśnie zapisano, zostaje w sekcji „Myśli jeszcze nieuporządkowane”."
+            "value" : "Limit %lld myśli w darmowej wersji został wykorzystany. To, co właśnie zapisano, zostaje w sekcji „Luźne notatki”."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você atingiu o limite de %lld ideias em andamento da versão gratuita. O que você acabou de escrever continua em “Ideias ainda não organizadas”."
+            "value" : "Você atingiu o limite de %lld ideias em andamento da versão gratuita. O que você acabou de escrever continua em “Notas soltas”."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Лимит бесплатной версии исчерпан (мыслей в работе: %lld). Только что записанная мысль сохранена в разделе «Ещё не разобранные мысли»."
+            "value" : "Лимит бесплатной версии исчерпан (мыслей в работе: %lld). Только что записанная мысль сохранена в разделе «Разрозненные заметки»."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har redan de %lld tankarna som ingår gratis. Det du nyss skrev ligger kvar under Tankar som ännu inte ordnats."
+            "value" : "Du har redan de %lld tankarna som ingår gratis. Det du nyss skrev ligger kvar under Lösa anteckningar."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความคิดที่เปิดค้างไว้ได้ฟรีครบ %lld เรื่องแล้ว สิ่งที่เพิ่งเขียนยังอยู่ใน “ความคิดที่ยังไม่ได้จัดระเบียบ”"
+            "value" : "ความคิดที่เปิดค้างไว้ได้ฟรีครบ %lld เรื่องแล้ว สิ่งที่เพิ่งเขียนยังอยู่ใน “โน้ตที่ยังไม่จัด”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz sürümdeki %lld düşünce sınırına ulaştın. Az önce yazdıkların “Henüz düzenlenmemiş düşünceler” bölümünde duruyor."
+            "value" : "Ücretsiz sürümdeki %lld düşünce sınırına ulaştın. Az önce yazdıkların “Dağınık notlar” bölümünde duruyor."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn đã dùng hết %lld suy nghĩ của bản miễn phí. Những gì vừa trút ra vẫn nằm trong Suy nghĩ chưa sắp xếp."
+            "value" : "Bạn đã dùng hết %lld suy nghĩ của bản miễn phí. Những gì vừa trút ra vẫn nằm trong Ghi chú rời."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "免费可同时进行的 %lld 个想法已满。刚写下的想法仍保存在“尚未整理的想法”中。"
+            "value" : "免费可同时进行的 %lld 个想法已满。刚写下的想法仍保存在“零散备忘”中。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "免費可同時進行的 %lld 個想法已滿。剛寫下的想法仍保留在「尚未整理的想法」中。"
+            "value" : "免費可同時進行的 %lld 個想法已滿。剛寫下的想法仍保留在「零散筆記」中。"
           }
         }
       }

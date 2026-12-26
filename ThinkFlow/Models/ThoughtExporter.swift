@@ -14,31 +14,32 @@ enum ThoughtExporter {
 
     static func markdown(threads: [ThoughtThread], dumpItems: [DumpItem]) -> String {
         let dateFormatter = DateFormatter()
-        dateFormatter.locale = Locale(identifier: "ko_KR")
-        dateFormatter.dateFormat = "yyyy년 M월 d일 HH:mm"
+        dateFormatter.dateStyle = .long
+        dateFormatter.timeStyle = .short
+        let referenceLabel = String(localized: "자료")
 
         var lines: [String] = []
-        lines.append("# 이어생각 내보내기")
+        lines.append("# \(String(localized: "내보내기"))")
         lines.append("")
-        lines.append("> 내보낸 시각: \(dateFormatter.string(from: Date()))")
+        lines.append("> \(dateFormatter.string(from: Date()))")
         lines.append("")
 
         for thread in threads.sorted(by: { $0.lastVisitedAt > $1.lastVisitedAt }) {
             lines.append("## \(thread.emoji) \(thread.displayTitle)")
             lines.append("")
-            lines.append("- 시작: \(dateFormatter.string(from: thread.createdAt))")
-            lines.append("- 누적 사고 시간: \(thread.formattedThinkingTime)")
-            lines.append("- 메모 \(thread.entryCount)개 · 자료 \(thread.referenceCount)개")
+            lines.append("- \(String(localized: "시작일")): \(dateFormatter.string(from: thread.createdAt))")
+            lines.append("- \(String(localized: "사고 시간")): \(thread.formattedThinkingTime)")
+            lines.append("- \(String(localized: "메모")) \(thread.entryCount) · \(referenceLabel) \(thread.referenceCount)")
             if !thread.bridge.nextQuestion.isEmpty {
                 lines.append("")
-                lines.append("**끊어둔 문장:** \(thread.bridge.nextQuestion)")
+                lines.append("**\(String(localized: "끊어둔 문장")):** \(thread.bridge.nextQuestion)")
             }
             lines.append("")
             for entry in thread.chronologicalEntries {
                 let badge: String
                 if entry.isReference {
                     let source = entry.source.map { " · \($0)" } ?? ""
-                    badge = "자료\(source)"
+                    badge = "\(referenceLabel)\(source)"
                 } else {
                     badge = entry.layerLabel
                 }
@@ -53,7 +54,7 @@ enum ThoughtExporter {
         }
 
         if !dumpItems.isEmpty {
-            lines.append("## 💭 아직 정리 안 된 생각")
+            lines.append("## 💭 \(String(localized: "흩어진 메모"))")
             lines.append("")
             for item in dumpItems {
                 lines.append("- \(item.content) (\(dateFormatter.string(from: item.createdAt)))")

@@ -176,19 +176,19 @@ struct ThinkFlowShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: DumpThoughtIntent(),
-            phrases: ["Drop a thought in \(.applicationName)", "Brain dump in \(.applicationName)"],
+            phrases: ["Save a thought in \(.applicationName)", "Drop a thought in \(.applicationName)", "Brain dump in \(.applicationName)"],
             shortTitle: "Drop a Thought",
             systemImageName: "tray.and.arrow.down"
         )
         AppShortcut(
             intent: ResumeThoughtIntent(),
-            phrases: ["Where did I leave off in \(.applicationName)", "Resume thinking in \(.applicationName)"],
+            phrases: ["Take me back to my last thought in \(.applicationName)", "Where did I leave off in \(.applicationName)", "Resume thinking in \(.applicationName)"],
             shortTitle: "Where I Left Off",
             systemImageName: "arrow.uturn.forward"
         )
         AppShortcut(
             intent: OpenThoughtIntent(),
-            phrases: ["Continue \(\.$target) in \(.applicationName)", "Open \(\.$target) in \(.applicationName)"],
+            phrases: ["Go back to \(\.$target) in \(.applicationName)", "Continue \(\.$target) in \(.applicationName)", "Open \(\.$target) in \(.applicationName)"],
             shortTitle: "Open a Thought",
             systemImageName: "text.bubble"
         )

@@ -530,7 +530,7 @@ struct HomeView: View {
                          comment: "Home bottom bar: opens the list of unsorted notes. %lld = count")
                 }
                 .buttonStyle(QuietButtonStyle())
-                .accessibilityHint(Text("아직 정리 안 된 생각들"))
+                .accessibilityHint(Text("흩어진 메모"))
             }
         }
         .padding(.horizontal, PostMetrics.side)
@@ -635,7 +635,7 @@ struct HomeView: View {
 
     private var legacyDumpQueueSection: some View {
         VStack(spacing: 0) {
-            legacySectionHeader(title: "아직 정리 안 된 생각들", subtitle: "탭하면 생각 스레드가 됩니다")
+            legacySectionHeader(title: "흩어진 메모", subtitle: "탭하면 생각 스레드가 됩니다")
             ForEach(store.dumpItems) { item in
                 legacyDumpItemRow(item)
                 Divider()
@@ -761,7 +761,7 @@ private struct DumpListSheet: View {
                 .padding(.vertical, 12)
             }
             .background(Color.appBackground)
-            .navigationTitle("아직 정리 안 된 생각들")
+            .navigationTitle("흩어진 메모")
             .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .barLeading) {
