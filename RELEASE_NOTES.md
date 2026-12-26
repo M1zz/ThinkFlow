@@ -3,6 +3,176 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+흩어진 메모를 어디서나 같은 이름으로 불러요
+내보낸 파일이 쓰시는 언어로 나와요
+Siri에게 더 자연스러운 말로 부탁할 수 있어요
+Pro를 쓰면 설정에서 내 회원 카드를 볼 수 있어요
+
+### App Store (en, en)
+
+Loose notes now go by one name everywhere
+Exported files come out in your language
+Ask Siri with more natural phrases
+Pro members can see their member card in Settings
+
+### App Store (en-GB)
+
+Loose notes now go by one name everywhere
+Exported files come out in your language
+Ask Siri with more natural phrases
+Pro members can see their member card in Settings
+
+### App Store (ja, ja)
+
+「未整理のメモ」の呼び名をそろえました
+書き出したファイルがお使いの言語になります
+Siriにもっと自然な言い方で頼めます
+Proの方は設定でメンバーカードを見られます
+
+### App Store (zh-Hans, zh-Hans)
+
+零散备忘在各处都用同一个名称
+导出的文件会使用你的语言
+可以用更自然的说法吩咐 Siri
+Pro 用户可在设置里查看我的会员卡
+
+### App Store (zh-Hant, zh-Hant)
+
+零散筆記在各處都用同一個名稱
+匯出的檔案會使用你的語言
+可以用更自然的說法請 Siri 幫忙
+Pro 使用者可在設定裡查看我的會員卡
+
+### App Store (Spanish, es)
+
+Las notas sueltas se llaman igual en toda la app
+Los archivos exportados salen en tu idioma
+Pídeselo a Siri con frases más naturales
+Con Pro, ves tu tarjeta de miembro en Ajustes
+
+### App Store (German, de)
+
+Lose Notizen heißen jetzt überall gleich
+Exportierte Dateien sind in deiner Sprache
+Siri versteht jetzt natürlichere Sätze
+Mit Pro siehst du deine Mitgliedskarte in den Einstellungen
+
+### App Store (French, fr)
+
+Les notes éparses portent le même nom partout
+Les fichiers exportés sont dans votre langue
+Parlez à Siri avec des phrases plus naturelles
+Avec Pro, votre carte de membre est dans Réglages
+
+### App Store (Italian, it)
+
+Gli appunti sparsi hanno lo stesso nome ovunque
+I file esportati sono nella tua lingua
+Chiedi a Siri con frasi più naturali
+Con Pro trovi la tua tessera nelle impostazioni
+
+### App Store (pt-BR, pt-BR)
+
+As notas soltas têm o mesmo nome em todo o app
+Os arquivos exportados saem no seu idioma
+Peça à Siri com frases mais naturais
+No Pro, veja seu cartão de membro nos ajustes
+
+### App Store (Russian, ru)
+
+Разрозненные заметки везде называются одинаково
+Экспортированные файлы теперь на вашем языке
+Просите Siri более естественными фразами
+С Pro карта участника видна в настройках
+
+### App Store (Thai, th)
+
+โน้ตที่ยังไม่จัดใช้ชื่อเดียวกันทุกหน้า
+ไฟล์ที่ส่งออกจะเป็นภาษาที่คุณใช้
+สั่ง Siri ด้วยประโยคที่เป็นธรรมชาติขึ้น
+ผู้ใช้ Pro ดูบัตรสมาชิกได้ในการตั้งค่า
+
+### App Store (Vietnamese, vi)
+
+Ghi chú rời nay dùng một tên ở mọi nơi
+Tệp xuất ra bằng ngôn ngữ của bạn
+Nhờ Siri bằng những câu tự nhiên hơn
+Người dùng Pro xem thẻ thành viên trong Cài đặt
+
+### App Store (Czech, cs)
+
+Volné poznámky se všude jmenují stejně
+Exportované soubory jsou ve vašem jazyce
+Siri můžete žádat přirozenějšími větami
+S Pro najdete členskou kartu v nastavení
+
+### App Store (Danish, da)
+
+Løse noter hedder nu det samme overalt
+Eksporterede filer er på dit sprog
+Spørg Siri med mere naturlige sætninger
+Med Pro kan du se dit medlemskort i indstillinger
+
+### App Store (Greek, el)
+
+Οι σκόρπιες σημειώσεις έχουν παντού το ίδιο όνομα
+Τα αρχεία εξαγωγής είναι στη γλώσσα σας
+Ζητήστε το από το Siri με πιο φυσικές φράσεις
+Με το Pro βλέπετε την κάρτα μέλους στις ρυθμίσεις
+
+### App Store (Finnish, fi)
+
+Irtomuistiinpanoilla on nyt sama nimi kaikkialla
+Viedyt tiedostot ovat omalla kielelläsi
+Pyydä Siriltä luonnollisemmilla lauseilla
+Pro-käyttäjä näkee jäsenkorttinsa asetuksissa
+
+### App Store (Indonesian, id)
+
+Catatan lepas kini punya satu nama di mana saja
+File ekspor memakai bahasa Anda
+Minta Siri dengan kalimat yang lebih alami
+Pengguna Pro bisa melihat kartu anggota di pengaturan
+
+### App Store (Norwegian, nb)
+
+Løse notater heter nå det samme overalt
+Eksporterte filer er på språket ditt
+Spør Siri med mer naturlige setninger
+Med Pro ser du medlemskortet i innstillinger
+
+### App Store (Dutch, nl)
+
+Losse notities heten nu overal hetzelfde
+Geëxporteerde bestanden zijn in jouw taal
+Vraag het Siri met natuurlijkere zinnen
+Met Pro zie je je ledenkaart in de instellingen
+
+### App Store (Polish, pl)
+
+Luźne notatki wszędzie nazywają się tak samo
+Eksportowane pliki są w Twoim języku
+Poproś Siri bardziej naturalnymi zdaniami
+Z Pro zobaczysz kartę członkowską w ustawieniach
+
+### App Store (Swedish, sv)
+
+Lösa anteckningar heter nu samma sak överallt
+Exporterade filer är på ditt språk
+Be Siri med mer naturliga meningar
+Med Pro ser du ditt medlemskort i inställningarna
+
+### App Store (Turkish, tr)
+
+Dağınık notlar artık her yerde aynı adla geçiyor
+Dışa aktarılan dosyalar kendi dilinizde
+Siri’den daha doğal cümlelerle isteyin
+Pro kullananlar üyelik kartını ayarlarda görür
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)
