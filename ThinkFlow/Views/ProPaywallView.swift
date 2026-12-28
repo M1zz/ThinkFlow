@@ -12,6 +12,8 @@ enum PaywallReason: String, Identifiable {
     case widget
     /// 생각하는 동안 잠금 화면에 시간을 띄우려 할 때.
     case liveActivity
+    /// 한 생각을 여러 번 이어 쓴 직후. 평생 한 번만 권한다.
+    case afterContinue
     /// 설정에서 직접 열었을 때.
     case settings
 
@@ -22,12 +24,17 @@ enum PaywallReason: String, Identifiable {
         case .threadLimit:
             String(localized: "무료로 벌여 둘 수 있는 생각 \(ThinkFlowPro.freeThreadLimit)개가 다 찼어요. 방금 꺼낸 생각은 정리 안 된 생각들에 그대로 남아 있어요.",
                    comment: "Paywall reason: the free thought limit is reached. The new thought is kept in the unsorted list")
+                + " " + String(localized: "다 이어 간 생각을 지우면 새 생각을 시작할 수 있어요.",
+                               comment: "Paywall reason, thought limit: the free way out (delete a finished thought)")
         case .widget:
             String(localized: "홈 화면 위젯은 Pro에서 열려요.",
                    comment: "Paywall reason: a locked Home Screen widget was tapped")
         case .liveActivity:
             String(localized: "잠금 화면과 다이내믹 아일랜드의 생각 시간은 Pro에서 열려요.",
                    comment: "Paywall reason: showing the thinking timer on the Lock Screen needs Pro")
+        case .afterContinue:
+            String(localized: "이 생각을 여러 번 이어 왔어요. Pro는 끊어둔 문장을 홈 화면과 잠금 화면에 올려 둬요.",
+                   comment: "Paywall reason: shown once, right after the user continued the same thought several times")
         case .settings:
             nil
         }
@@ -80,6 +87,7 @@ struct ProPaywallView: View {
         .frame(minWidth: 520, idealWidth: 600, minHeight: 640, idealHeight: 820)
         #endif
         .task {
+            LeeoAnalyticsCenter.track(.paywallShown(reason: reason.rawValue))
             await pro.loadProducts()
             introEligible = await pro.product(ThinkFlowPro.yearlyID)?.subscription?.isEligibleForIntroOffer ?? false
         }

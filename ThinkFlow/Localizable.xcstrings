@@ -42550,6 +42550,304 @@
           }
         }
       }
+    },
+    "다 이어 간 생각을 지우면 새 생각을 시작할 수 있어요." : {
+      "comment" : "Paywall reason, thought limit: the free way out (delete a finished thought)",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebo smažte dokončenou myšlenku a začněte novou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slet en tanke, du er færdig med, for at starte en ny."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder lösche einen abgeschlossenen Gedanken, um einen neuen zu beginnen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ή διάγραψε μια σκέψη που ολοκλήρωσες για να ξεκινήσεις νέα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete a thought you've finished to start a new one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete a thought you've finished to start a new one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O elimina un pensamiento que ya terminaste para empezar otro."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai poista valmis ajatus, niin voit aloittaa uuden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou supprimez une réflexion terminée pour en commencer une nouvelle."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atau hapus pemikiran yang sudah selesai untuk memulai yang baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure elimina un pensiero concluso per iniziarne uno nuovo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "考え終えたものを削除すれば、新しく始められます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다 이어 간 생각을 지우면 새 생각을 시작할 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slett en tanke du er ferdig med, for å starte en ny."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of verwijder een afgeronde gedachte om een nieuwe te beginnen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albo usuń zakończoną myśl, aby zacząć nową."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou apague um pensamento que você já concluiu para começar outro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или удалите мысль, которую уже додумали, чтобы начать новую."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller ta bort en tanke du är klar med för att börja på en ny."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หรือลบความคิดที่คิดจบแล้วเพื่อเริ่มความคิดใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da yeni bir düşünceye başlamak için bitirdiğiniz birini silin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoặc xóa một suy nghĩ đã xong để bắt đầu suy nghĩ mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也可以删除一个已经想完的想法，再开始新的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也可以刪除一個已經想完的想法，再開始新的。"
+          }
+        }
+      }
+    },
+    "이 생각을 여러 번 이어 왔어요. Pro는 끊어둔 문장을 홈 화면과 잠금 화면에 올려 둬요." : {
+      "comment" : "Paywall reason: shown once, right after the user continued the same thought several times",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "K této myšlence se stále vracíte. Pro zobrazí vaši další větu na ploše i na zamčené obrazovce."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du vender hele tiden tilbage til denne tanke. Pro viser din næste sætning på hjemmeskærmen og låseskærmen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kommst immer wieder auf diesen Gedanken zurück. Pro zeigt deinen nächsten Satz auf Home- und Sperrbildschirm."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιστρέφεις συχνά σε αυτή τη σκέψη. Το Pro βάζει την επόμενη πρότασή σου στην οθόνη Αφετηρίας και στην οθόνη κλειδώματος."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You keep coming back to this thought. Pro puts your next sentence on the Home Screen and Lock Screen."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You keep coming back to this thought. Pro puts your next sentence on the Home Screen and Lock Screen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigues volviendo a este pensamiento. Pro pone tu próxima frase en la pantalla de inicio y en la de bloqueo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palaat tähän ajatukseen yhä uudelleen. Pro näyttää seuraavan lauseesi Koti-valikossa ja lukitulla näytöllä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous revenez souvent à cette réflexion. Pro affiche votre prochaine phrase sur l’écran d’accueil et l’écran verrouillé."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda terus kembali ke pemikiran ini. Pro menaruh kalimat berikutnya di Layar Utama dan Layar Terkunci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continui a tornare su questo pensiero. Pro mette la tua prossima frase nella schermata Home e in quella di blocco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この考えを何度も続けてきましたね。Proなら、残した一文がホーム画面とロック画面に表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 생각을 여러 번 이어 왔어요. Pro는 끊어둔 문장을 홈 화면과 잠금 화면에 올려 둬요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kommer stadig tilbake til denne tanken. Pro viser den neste setningen din på Hjem-skjermen og låst skjerm."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je komt steeds terug bij deze gedachte. Pro zet je volgende zin op het beginscherm en het toegangsscherm."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wciąż wracasz do tej myśli. Pro pokazuje Twoje następne zdanie na ekranie początkowym i ekranie blokady."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você continua voltando a este pensamento. O Pro coloca sua próxima frase na Tela de Início e na Tela Bloqueada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы возвращаетесь к этой мысли снова и снова. С Pro оставленная фраза будет на экране «Домой» и на экране блокировки."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du återkommer ofta till den här tanken. Pro visar din nästa mening på hemskärmen och låsskärmen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณกลับมาคิดเรื่องนี้ต่อหลายครั้งแล้ว Pro จะวางประโยคที่ค้างไว้บนหน้าจอโฮมและหน้าจอล็อก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu düşünceye tekrar tekrar dönüyorsunuz. Pro, sıradaki cümlenizi Ana Ekran'a ve Kilit Ekranı'na koyar."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã nhiều lần nghĩ tiếp về điều này. Pro đưa câu bạn để dở lên Màn hình chính và Màn hình khóa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个想法你已经接着想了好几次。Pro 会把留下的那句话放到主屏幕和锁定屏幕上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個想法你已經接著想了好幾次。Pro 會把留下的那句話放到主畫面和鎖定畫面上。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

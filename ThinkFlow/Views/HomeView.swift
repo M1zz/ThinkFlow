@@ -148,7 +148,7 @@ struct HomeView: View {
             .sheet(item: $handoffSeed) { seed in
                 BrainDumpSheet(seed: seed.text)
             }
-            .sheet(item: $continueThread) { thread in
+            .sheet(item: $continueThread, onDismiss: offerProAfterContinuing) { thread in
                 ContinueThinkingSheet(thread: thread)
             }
             .exportFile(item: $exportFile) { $0.url }
@@ -237,6 +237,18 @@ struct HomeView: View {
         ProcessInfo.processInfo.arguments.contains("-ForceOnboarding")
         #else
         false
+        #endif
+    }
+
+    /// 한 생각을 세 번 넘게 이어 온 사람에게, 이어 쓰기를 마친 그 자리에서 평생 한 번만 Pro 를 권한다.
+    /// 문턱(생각 개수)에는 닿지 않는, 앱을 가장 잘 쓰는 사람이 Pro 를 만나는 길이다.
+    private func offerProAfterContinuing() {
+        #if !os(macOS)
+        let key = "pro.offeredAfterContinuing"
+        guard pro.isLocked, !UserDefaults.standard.bool(forKey: key),
+              let thread = store.mostRecentThread, thread.entries.count >= 3 else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        paywallReason = .afterContinue
         #endif
     }
 
