@@ -3,6 +3,128 @@
 App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이다.
 평문만 쓴다. 한 줄에 한 문장, 3~5줄, 한 줄 40자 이내.
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+생각이 다 찼을 때 방법을 알려 드려요
+Pro 안내가 상황에 맞게 나와요
+
+### App Store (en, en)
+
+Clear options when thoughts are full
+Pro is suggested at better moments
+
+### App Store (en-GB)
+
+Clear options when thoughts are full
+Pro is suggested at better moments
+
+### App Store (ja, ja)
+
+いっぱいのときの方法をご案内します
+Proのご案内が状況に合うようになりました
+
+### App Store (zh-Hans, zh-Hans)
+
+想法已满时会告诉你怎么办
+Pro 介绍会在更合适的时机出现
+
+### App Store (zh-Hant, zh-Hant)
+
+想法已滿時會告訴你怎麼辦
+Pro 介紹會在更合適的時機出現
+
+### App Store (Spanish, es)
+
+Opciones claras si no caben más ideas
+Pro se sugiere en mejores momentos
+
+### App Store (German, de)
+
+Klare Optionen, wenn alles belegt ist
+Pro wird passender vorgeschlagen
+
+### App Store (French, fr)
+
+Des options claires quand tout est plein
+Pro est proposé à de meilleurs moments
+
+### App Store (Italian, it)
+
+Opzioni chiare quando non c’è più posto
+Pro viene proposto in momenti migliori
+
+### App Store (pt-BR, pt-BR)
+
+Opções claras quando o limite é atingido
+O Pro é sugerido em momentos melhores
+
+### App Store (Russian, ru)
+
+Подсказка, когда места для мыслей нет
+Pro предлагается в более удачный момент
+
+### App Store (Thai, th)
+
+มีทางเลือกชัดเจนเมื่อความคิดเต็ม
+แนะนำ Pro ในจังหวะที่เหมาะขึ้น
+
+### App Store (Vietnamese, vi)
+
+Gợi ý rõ ràng khi đã hết chỗ
+Pro được gợi ý vào lúc phù hợp hơn
+
+### App Store (Czech, cs)
+
+Jasné možnosti, když je plno
+Pro se nabízí ve vhodnější chvíli
+
+### App Store (Danish, da)
+
+Klare muligheder, når der er fyldt op
+Pro foreslås på bedre tidspunkter
+
+### App Store (Greek, el)
+
+Σαφείς επιλογές όταν γεμίσει ο χώρος
+Το Pro προτείνεται σε καλύτερες στιγμές
+
+### App Store (Finnish, fi)
+
+Selkeät vaihtoehdot, kun tila on täynnä
+Pro-ehdotus tulee sopivampaan aikaan
+
+### App Store (Indonesian, id)
+
+Pilihan jelas saat sudah penuh
+Pro ditawarkan di saat yang lebih tepat
+
+### App Store (Norwegian, nb)
+
+Tydelige valg når det er fullt
+Pro foreslås på bedre tidspunkter
+
+### App Store (Dutch, nl)
+
+Duidelijke opties als het vol is
+Pro wordt op betere momenten voorgesteld
+
+### App Store (Polish, pl)
+
+Jasne opcje, gdy brakuje miejsca
+Pro jest proponowane w lepszych chwilach
+
+### App Store (Swedish, sv)
+
+Tydliga val när det är fullt
+Pro föreslås vid bättre tillfällen
+
+### App Store (Turkish, tr)
+
+Yer dolduğunda net seçenekler
+Pro daha uygun anlarda önerilir
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)
