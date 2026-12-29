@@ -106,7 +106,8 @@ final class ThoughtModelTests: XCTestCase {
         XCTAssertFalse(markdown.contains("옛 제목"))
         XCTAssertTrue(markdown.contains("여기서 이어가기"))
         XCTAssertTrue(markdown.contains("본문 생각"))
-        XCTAssertTrue(markdown.contains("자료 · Claude"))
+        // 내보낸 파일은 화면 언어를 따른다 — 시뮬레이터가 한국어가 아니어도 같은 것을 본다
+        XCTAssertTrue(markdown.contains("\(String(localized: "자료")) · Claude"))
         XCTAssertTrue(markdown.contains("정리 안 된 생각"))
     }
 
