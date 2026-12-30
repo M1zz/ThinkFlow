@@ -158,7 +158,7 @@ struct ProPaywallView: View {
             // 스토어에 상품이 아직 없으면 단추를 세우지 않는다 — 누를 수 없는 단추는 고장으로 읽힌다.
             VStack(spacing: 12) {
                 if pro.isLoadingProducts {
-                    ProgressView()
+                    LeeoSkeletonRows(count: 2)
                 } else {
                     Text("지금은 상품을 불러오지 못했어요. 잠시 뒤에 다시 시도해 주세요.")
                         .font(.body)
@@ -277,9 +277,8 @@ struct ProPaywallView: View {
             Task { await pro.purchase(product, using: purchase) }
         } label: {
             ZStack {
-                if pro.isWorking {
-                    ProgressView().tint(Color.onBridge)
-                } else {
+                LeeoPhaseIcon(pro.isWorking ? .loading : .idle).tint(Color.onBridge)
+                if !pro.isWorking {
                     Text(title).font(.headline)
                 }
             }

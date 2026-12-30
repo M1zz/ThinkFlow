@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import PhotosUI
 
 // MARK: - 화면 공통 부품
@@ -323,13 +324,16 @@ struct PostPhotos: View {
                             .onTapGesture { shown = Shown(name: name) }
                             .accessibilityLabel("사진")
                             .accessibilityAddTraits(.isImage)
+                            .transition(.leeoBlur)
                     }
                 }
             }
         }
         .task(id: names) {
             for name in names where images[name] == nil {
-                if let image = await PhotoStore.image(named: name) { images[name] = image }
+                if let image = await PhotoStore.image(named: name) {
+                    withAnimation(.easeOut(duration: 0.3)) { images[name] = image }
+                }
             }
         }
         .coverOrSheet(item: $shown) { photo in

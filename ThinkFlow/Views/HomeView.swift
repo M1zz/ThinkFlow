@@ -443,6 +443,7 @@ struct HomeView: View {
     private func otherThreads(_ threads: [ThoughtThread]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("다른 생각 \(threads.count)", comment: "Home section header. %lld = number of other thought threads")
+                .leeoRolling(threads.count)
                 .font(.body.weight(.bold))
                 .foregroundStyle(Color.subInk)
                 .padding(.horizontal, 4)
@@ -540,6 +541,7 @@ struct HomeView: View {
                 } label: {
                     Text("흩어진 메모 \(store.dumpItems.count)",
                          comment: "Home bottom bar: opens the list of unsorted notes. %lld = count")
+                        .leeoRolling(store.dumpItems.count)
                 }
                 .buttonStyle(QuietButtonStyle())
                 .accessibilityHint(Text("흩어진 메모"))
