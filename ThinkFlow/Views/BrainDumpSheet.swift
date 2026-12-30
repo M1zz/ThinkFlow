@@ -92,7 +92,7 @@ struct BrainDumpSheet: View {
                         PostAuthor()
                         PostEditor(text: $rawText,
                                    placeholder: String(localized: "지금 머릿속에 있는 거 꺼내세요"),
-                                   minHeight: 280,
+                                   minHeight: 236,   // 아래 안내 두 줄이 자판 위에 다 보이는 높이
                                    focus: $isTextFocused)
                             .accessibilityLabel("생각 꺼내기 입력란")
                             .accessibilityHint("줄바꿈으로 생각을 여러 개로 구분합니다")
@@ -110,7 +110,7 @@ struct BrainDumpSheet: View {
                         Text("\(parsedLines.count)개의 생각")
                     }
                 }
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
             }
             .padding(.horizontal, PostMetrics.side)
@@ -124,7 +124,7 @@ struct BrainDumpSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Text("선택한 것은 바로 생각 스레드가 됩니다. 나머지는 보관됩니다.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .padding(.horizontal, 4)
 
@@ -148,7 +148,7 @@ struct BrainDumpSheet: View {
                         saveAllToDump()
                     } label: {
                         Text(selectedIndex == nil ? String(localized: "전부 보관하기") : String(localized: "선택 없이 전부 보관"))
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }

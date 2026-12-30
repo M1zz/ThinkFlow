@@ -27,7 +27,7 @@ struct LegacyBridgePost: View {
         } content: {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Color.bridgeText)
                 Text(text)
                     .font(prominent ? .title3 : .body)
@@ -125,13 +125,13 @@ struct LegacyThreadCardView: View {
                 if entry.layer > 0 { LayerBadge(entry: entry) }
                 if isLast {
                     Text("직전 생각")
-                        .font(.caption2.weight(.medium))
+                        .font(.body.weight(.medium))
                         .foregroundStyle(Color.subInk)
                 }
             }
             if !entry.content.isEmpty {
                 Text(entry.content)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(entry.layer >= 2 ? Color.ink : Color.subInk)
                     .lineSpacing(3)
                     .lineLimit(3)
@@ -186,7 +186,7 @@ struct LegacyThreadCardView: View {
                     .accessibilityLabel("누적 \(thread.formattedThinkingTime)")
             }
         }
-        .font(.subheadline)
+        .font(.body)
         .foregroundStyle(Color.subInk)
     }
 }
@@ -238,7 +238,7 @@ struct LegacyEntryRowView: View {
                         referenceBadge
                     }
                     Text(entry.createdAt.postAge)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Color.subInk)
                         .lineLimit(1)
                         .accessibilityLabel(entry.createdAt.formatted(date: .abbreviated, time: .shortened))
@@ -310,7 +310,7 @@ struct LegacyEntryRowView: View {
                     .accessibilityHint(entry.isReference ? String(localized: "이 자료를 클립보드에 복사합니다") : String(localized: "이 생각을 클립보드에 복사합니다"))
                 }
                 .buttonStyle(.plain)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
             }
         }
@@ -376,7 +376,7 @@ struct LegacyEntryRowView: View {
             ThoughtSymbol(kind: .reference, size: 18)
                 .accessibilityHidden(true)
             Text("자료")
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
         }
         .accessibilityElement(children: .ignore)
@@ -470,7 +470,7 @@ struct LegacyThreadDetailView: View {
             VStack(alignment: .leading, spacing: 0) {
 
                 Text(currentThread.metaLine)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .padding(.bottom, 16)
 
@@ -626,10 +626,10 @@ struct LegacyThreadDetailView: View {
                 } content: {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("끊어둔 문장")
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Color.bridgeText)
                         Text("기세가 있을 때 문장을 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
                             .lineSpacing(3)
                             .multilineTextAlignment(.leading)
@@ -652,7 +652,7 @@ struct LegacyThreadDetailView: View {
                 .foregroundStyle(Color.subInk)
                 .accessibilityHidden(true)
             Text("아직 기록이 없어요")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
         }
         .frame(maxWidth: .infinity)
@@ -714,8 +714,8 @@ struct LegacyBridgeEditorView: View {
                             .lineSpacing(4)
 
                         if nextStartingPoint.isEmpty {
-                            Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면—\"")
-                                .font(.caption)
+                            Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면…\"")
+                                .font(.body)
                                 .foregroundStyle(Color.subInk)
                         }
                     }

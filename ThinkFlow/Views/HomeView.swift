@@ -390,7 +390,7 @@ struct HomeView: View {
                         ThoughtSymbol(kind: hasBridge ? .bridge : (last?.symbolKind ?? .memo), size: 24)
                         Text("여기서 이어서 · \(thread.lastWrittenAt.postAge)",
                              comment: "Home resume card header. %@ = relative time, e.g. '1 hr. ago'")
-                            .font(.footnote.weight(.bold))
+                            .font(.body.weight(.bold))
                             .foregroundStyle(hasBridge ? Color.bridgeText : Color.subInk)
                     }
                     Text(hasBridge ? question : (last?.content ?? thread.displayTitle))
@@ -403,14 +403,14 @@ struct HomeView: View {
                         HStack(alignment: .top, spacing: 8) {
                             ThoughtSymbol(kind: .core, size: 20)
                             Text(core.content)
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(Color.subInk)
                                 .lineLimit(3)
                                 .multilineTextAlignment(.leading)
                         }
                     }
                     Text(verbatim: "\(thread.emoji) \(thread.displayTitle)")
-                        .font(.subheadline.weight(.medium))
+                        .font(.body.weight(.medium))
                         .foregroundStyle(Color.subInk)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
@@ -443,7 +443,7 @@ struct HomeView: View {
     private func otherThreads(_ threads: [ThoughtThread]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("다른 생각 \(threads.count)", comment: "Home section header. %lld = number of other thought threads")
-                .font(.footnote.weight(.bold))
+                .font(.body.weight(.bold))
                 .foregroundStyle(Color.subInk)
                 .padding(.horizontal, 4)
                 .accessibilityAddTraits(.isHeader)
@@ -477,7 +477,7 @@ struct HomeView: View {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         DayPill()
                         Text(question.isEmpty ? String(localized: "아직 끊어둔 문장 없음", comment: "Home row: this thread has no bridge sentence yet") : question)
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
                             .lineLimit(2)
                     }
@@ -485,7 +485,7 @@ struct HomeView: View {
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Text(thread.lastWrittenAt.postAge)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
             }
             .padding(.vertical, 12)
@@ -568,7 +568,7 @@ struct HomeView: View {
                     .foregroundStyle(Color.ink)
                     .accessibilityAddTraits(.isHeader)
                 Text("머릿속에 떠다니는 생각을 꺼내 두면\n다음에 이어서 더 깊이 생각할 수 있어요.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .multilineTextAlignment(.center)
                     .lineSpacing(3)
@@ -726,10 +726,10 @@ struct HomeView: View {
     private func legacySectionHeader(title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(title)
-                .font(.footnote.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.ink)
             Text(subtitle)
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
             Spacer(minLength: 0)
         }
@@ -755,7 +755,7 @@ private struct DumpListSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("탭하면 생각 스레드가 됩니다")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Color.subInk)
                         .padding(.horizontal, 4)
                     VStack(spacing: 0) {

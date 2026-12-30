@@ -9,7 +9,7 @@ struct LayerBadge: View {
             ThoughtSymbol(kind: entry.symbolKind, size: 18)
                 .accessibilityHidden(true)
             Text(entry.layerLabel)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.subInk)
         }
         .accessibilityElement(children: .ignore)

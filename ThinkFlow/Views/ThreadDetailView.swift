@@ -102,7 +102,7 @@ struct ThreadDetailView: View {
                 }
 
                 Text(currentThread.metaLine)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .padding(.bottom, 12)
 
@@ -259,7 +259,7 @@ struct ThreadDetailView: View {
                 .foregroundStyle(Color.subInk)
                 .accessibilityHidden(true)
             Text("아직 기록이 없어요")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
         }
         .frame(maxWidth: .infinity)

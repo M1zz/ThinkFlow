@@ -117,12 +117,12 @@ struct PostAuthor: View {
     var body: some View {
         HStack(spacing: 6) {
             Text(name)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color.ink)
                 .lineLimit(1)
             if let date {
                 Text(date.postAge)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
                     .lineLimit(1)
             }
@@ -149,7 +149,7 @@ struct BridgeCard: View {
             ThoughtSymbol(kind: .bridge)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.caption.weight(.bold))
+                    .font(.body.weight(.bold))
                     .foregroundStyle(Color.bridgeText)
                 Text(text)
                     .font(.body.weight(.semibold))
