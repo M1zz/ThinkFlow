@@ -191,6 +191,8 @@ struct BrainDumpSheet: View {
                     .strokeBorder(isSelected ? Color.ink : Color.clear, lineWidth: 1.5)
             )
         }
+        // 초점 이동: 고른 생각만 선명하게 남긴다
+        .leeoFocus(isSelected, active: selectedIndex != nil)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityHint("두 번 탭하면 선택합니다")
     }

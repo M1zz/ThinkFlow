@@ -109,6 +109,8 @@ struct HomeView: View {
                     legacyFeed
                 }
             }
+            // 피사계 심도: 창이 뜬 동안 목록이 뒤로 물러난다
+            .leeoDepth(isBehindSheet)
             .background(Color.appBackground)
             .safeAreaInset(edge: .bottom) {
                 if newDesign {
@@ -250,6 +252,11 @@ struct HomeView: View {
         UserDefaults.standard.set(true, forKey: key)
         paywallReason = .afterContinue
         #endif
+    }
+
+    /// 홈 위에 직접 띄운 창이 떠 있는가 (공유 · 파일 저장 같은 시스템 창은 빼고).
+    private var isBehindSheet: Bool {
+        showBrainDump || showDumpList || handoffSeed != nil || continueThread != nil || showSupport || paywallReason != nil || showGraduation
     }
 
     private var isPresentingSheet: Bool {
