@@ -103,6 +103,8 @@ struct RoadmapScreen: View {
 
     var body: some View {
         LeeoRoadmapView<ThinkFlowSpec>(onSuggest: { showFeedback = true })
+            // 피사계 심도: 제안 창이 뜬 동안 목록이 뒤로 물러난다
+            .leeoDepth(showFeedback)
             .sheet(isPresented: $showFeedback) {
                 // LeeoFeedbackView 는 자기 NavigationStack 과 닫기 단추를 갖고 있다 — 감싸지 않는다.
                 LeeoFeedbackView<ThinkFlowSpec>(initialType: .feature)

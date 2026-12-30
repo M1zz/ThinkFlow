@@ -509,6 +509,9 @@ struct LegacyThreadDetailView: View {
                                 store.deleteEntry(threadID: currentThread.id, entryID: entry.id)
                             }
                         )
+                        // 초점 이동: 고치거나 답글을 다는 글만 선명하게 남긴다
+                        .leeoFocus(entry.id == (editingEntry ?? replyTarget)?.id,
+                                   active: editingEntry != nil || replyTarget != nil)
                     }
                 }
 
