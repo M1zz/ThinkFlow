@@ -16,7 +16,7 @@ https://m1zz.github.io/ThinkFlow/
 
 ### 이름
 
-이어생각 - 글쓰기와 아이디어 정리
+이어생각: 글쓰기와 아이디어 정리
 
 ### 부제
 
@@ -511,7 +511,7 @@ Brain Dump,Notizen,Zweites Gehirn,Zettelkasten,Deep Work,Reflexion,Fokus,Memo,Jo
 
 ### 프로모션 텍스트
 
-Nie wieder den Faden verlieren. Beim Zurückkommen siehst du den Kernpunkt und deinen letzten Gedanken – und machst genau dort weiter.
+Nie wieder den Faden verlieren. Beim Zurückkommen siehst du den Kernpunkt und deinen letzten Gedanken und machst genau dort weiter.
 
 ### 설명
 
@@ -524,13 +524,13 @@ Brückensatz
 Hinterlasse am Ende einer Denkrunde eine einzige Zeile: die Frage, mit der es weitergeht. Beim nächsten Öffnen der App wartet dieser Satz ganz oben auf dich.
 
 Hier weitermachen
-Der Startbildschirm zeigt deinen letzten Gedankenfaden. Brückensatz, bisherige Kernpunkte und dein letzter Gedanke stehen auf einer Karte – und du schreibst sofort weiter.
+Der Startbildschirm zeigt deinen letzten Gedankenfaden. Brückensatz, bisherige Kernpunkte und dein letzter Gedanke stehen auf einer Karte, und du schreibst sofort weiter.
 
 Von der Notiz zum Kernpunkt
 Verfeinere Notiertes in vier Stufen: Notiz, geordnet, Kernpunkt und Zusammenfassung. So siehst du auf einen Blick, wie weit ein Gedanke gereift ist.
 
 Referenzen anhängen
-Was du gesucht oder erfragt und zusammengefasst hast, hängst du als Referenz an – klar getrennt von deinen eigenen Gedanken.
+Was du gesucht oder erfragt und zusammengefasst hast, hängst du als Referenz an, klar getrennt von deinen eigenen Gedanken.
 
 Gedanken ausschütten
 Schreib alles auf, was dir im Kopf herumschwirrt, Zeile für Zeile. Später wird daraus mit einem Tipp ein Gedanke zum Weiterdenken.
@@ -787,26 +787,26 @@ ThinkFlow: дневник идей
 
 ### 프로모션 텍스트
 
-Больше не теряйте нить размышлений. Когда вы вернётесь, приложение покажет главное и последнюю мысль — и вы продолжите ровно с того места, где остановились.
+Больше не теряйте нить размышлений. Когда вы вернётесь, приложение покажет главное и последнюю мысль, и вы продолжите ровно с того места, где остановились.
 
 ### 설명
 
 Мысль, оставленную вчера на полуслове, сегодня можно продолжить ровно с того же места.
-ThinkFlow — блокнот для размышлений, который помогает развивать глубокие мысли понемногу, на протяжении нескольких дней.
+ThinkFlow: блокнот для размышлений, который помогает развивать глубокие мысли понемногу, на протяжении нескольких дней.
 
 Говорят, Хемингуэй намеренно останавливался, когда писалось легко. Если знаешь, с чего начать завтра, легко вернуться в поток. ThinkFlow применяет этот приём к мышлению.
 
 Фраза-мостик
-Закончив думать, оставьте одну строку — вопрос, с которого продолжите. Когда вы откроете приложение снова, эта фраза будет ждать вас наверху.
+Закончив думать, оставьте одну строку: вопрос, с которого продолжите. Когда вы откроете приложение снова, эта фраза будет ждать вас наверху.
 
 Продолжить отсюда
-На главном экране — ваша последняя мысль. Фраза-мостик, главное на данный момент и последняя мысль собраны на одной карточке, и можно сразу писать дальше.
+На главном экране вас ждёт последняя мысль. Фраза-мостик, главное на данный момент и последняя мысль собраны на одной карточке, и можно сразу писать дальше.
 
 От заметки до главного
 Дорабатывайте записанное в четыре уровня: заметка, разобрано, главное и итог. С первого взгляда видно, насколько созрела мысль.
 
 Прикрепление материалов
-То, что вы искали или спрашивали и кратко изложили, прикрепляется как материал — отдельно от ваших собственных мыслей.
+То, что вы искали или спрашивали и кратко изложили, прикрепляется как материал, отдельно от ваших собственных мыслей.
 
 Выписать мысли
 Запишите всё, что роится в голове, строка за строкой. Позже одно касание превратит любую строку в мысль, которую можно развивать.
@@ -817,14 +817,14 @@ ThinkFlow — блокнот для размышлений, который по�
 Виджеты и экран блокировки
 Смотрите фразу-мостик и главное в виджете на экране «Домой». Пока вы думаете, время отображается на экране блокировки и в Dynamic Island.
 
-Ваши мысли — на вашем устройстве
+Ваши мысли остаются на вашем устройстве
 Все записи хранятся только на устройстве, учётная запись не нужна. В любой момент можно экспортировать их в файл Markdown или JSON.
 
 Бесплатно и Pro
 Пока мыслей не больше пяти, всё бесплатно: от фразы-мостика до экспорта. ThinkFlow Pro снимает ограничение на число мыслей и добавляет виджеты на экран «Домой» и время размышлений на экране блокировки. Выберите подписку на неделю, месяц или год либо разовую покупку навсегда.
 
 Подписки
-ThinkFlow Pro — подписка с автопродлением. Оплата списывается с вашего аккаунта Apple, и подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
+ThinkFlow Pro является подпиской с автопродлением. Оплата списывается с вашего аккаунта Apple, и подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Политика конфиденциальности: https://m1zz.github.io/ThinkFlow/ru/privacy.html
 
@@ -1013,7 +1013,7 @@ Od poznámky k podstatě
 Zapsané myšlenky zpracujte ve čtyřech úrovních: poznámka, utříděno, podstata a shrnutí. Na první pohled vidíte, jak daleko myšlenka dozrála.
 
 Připojení podkladů
-Co jste vyhledali nebo se zeptali a shrnuli, připojíte jako podklad – zřetelně odděleně od vlastních myšlenek.
+Co jste vyhledali nebo se zeptali a shrnuli, připojíte jako podklad, zřetelně odděleně od vlastních myšlenek.
 
 Vysypat myšlenky
 Napište všechno, co vám létá hlavou, řádek po řádku. Později se jedním klepnutím stane myšlenkou, na kterou navážete.
@@ -1496,7 +1496,7 @@ Od notatki do sedna
 Dopracowuj to, co zapisujesz, na czterech poziomach: notatka, uporządkowane, sedno i podsumowanie. Jednym rzutem oka widać, jak bardzo myśl dojrzała.
 
 Dołączanie materiałów
-To, czego szukałeś lub o co pytałeś i co podsumowałeś, dołączasz jako materiał – wyraźnie oddzielony od własnych myśli.
+To, czego szukałeś lub o co pytałeś i co podsumowałeś, dołączasz jako materiał, wyraźnie oddzielony od własnych myśli.
 
 Wyrzuć myśli
 Zapisz wszystko, co krąży Ci po głowie, wiersz po wierszu. Później jedno stuknięcie zamieni wiersz w myśl, którą możesz rozwijać.

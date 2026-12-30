@@ -3856,7 +3856,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gedanken sofort festhalten – per Siri oder Kurzbefehl."
+            "value" : "Gedanken sofort festhalten, per Siri oder Kurzbefehl."
           }
         },
         "el" : {
@@ -3946,7 +3946,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мгновенная запись мысли — голосом через Siri или быстрой командой."
+            "value" : "Мгновенная запись мысли: голосом через Siri или быстрой командой."
           }
         },
         "sv" : {
@@ -8293,25 +8293,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nedopisujte všechno. Přestaňte, dokud ještě máte co říct – příště budete pokračovat přesně tam."
+            "value" : "Nedopisujte všechno. Přestaňte, dokud ještě máte co říct. Příště budete pokračovat přesně tam."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skriv ikke alt færdigt. Stop, mens du stadig har mere at sige – næste gang fortsætter du lige der."
+            "value" : "Skriv ikke alt færdigt. Stop, mens du stadig har mere at sige. Næste gang fortsætter du lige der."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schreib nicht alles zu Ende. Hör auf, solange du noch etwas zu sagen hast – beim nächsten Mal geht es genau dort weiter."
+            "value" : "Schreib nicht alles zu Ende. Hör auf, solange du noch etwas zu sagen hast. Beim nächsten Mal geht es genau dort weiter."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μην τα ολοκληρώνετε όλα. Σταματήστε όσο έχετε ακόμα κάτι να πείτε — την επόμενη φορά θα συνεχίσετε ακριβώς από εκεί."
+            "value" : "Μην τα ολοκληρώνετε όλα. Σταματήστε όσο έχετε ακόμα κάτι να πείτε. Την επόμενη φορά θα συνεχίσετε ακριβώς από εκεί."
           }
         },
         "en" : {
@@ -8335,7 +8335,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Älä kirjoita kaikkea valmiiksi. Lopeta, kun sinulla on vielä sanottavaa – ensi kerralla jatkat suoraan siitä."
+            "value" : "Älä kirjoita kaikkea valmiiksi. Lopeta, kun sinulla on vielä sanottavaa. Ensi kerralla jatkat suoraan siitä."
           }
         },
         "fr" : {
@@ -8371,19 +8371,19 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ikke skriv alt ferdig. Stopp mens du fortsatt har mer å si – neste gang fortsetter du akkurat der."
+            "value" : "Ikke skriv alt ferdig. Stopp mens du fortsatt har mer å si. Neste gang fortsetter du akkurat der."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schrijf niet alles af. Stop terwijl je nog iets te zeggen hebt – de volgende keer ga je precies daar verder."
+            "value" : "Schrijf niet alles af. Stop terwijl je nog iets te zeggen hebt. De volgende keer ga je precies daar verder."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie dopisuj wszystkiego do końca. Przerwij, póki masz jeszcze coś do powiedzenia – następnym razem zaczniesz dokładnie w tym miejscu."
+            "value" : "Nie dopisuj wszystkiego do końca. Przerwij, póki masz jeszcze coś do powiedzenia. Następnym razem zaczniesz dokładnie w tym miejscu."
           }
         },
         "pt-BR" : {
@@ -8395,13 +8395,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не дописывайте всё до конца. Остановитесь, пока ещё есть что сказать, — в следующий раз продолжите прямо с этого места."
+            "value" : "Не дописывайте всё до конца. Остановитесь, пока ещё есть что сказать. В следующий раз продолжите прямо с этого места."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skriv inte klart allt. Sluta medan du fortfarande har mer att säga – nästa gång fortsätter du precis där."
+            "value" : "Skriv inte klart allt. Sluta medan du fortfarande har mer att säga. Nästa gång fortsätter du precis där."
           }
         },
         "th" : {
@@ -9492,7 +9492,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alles gut lesbar – auch mit höherem Kontrast oder bei Farbsehschwäche."
+            "value" : "Alles gut lesbar, auch mit höherem Kontrast oder bei Farbsehschwäche."
           }
         },
         "el" : {
@@ -9582,7 +9582,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Всё хорошо читается — даже при повышенной контрастности или трудностях с различением цветов."
+            "value" : "Всё хорошо читается, даже при повышенной контрастности или трудностях с различением цветов."
           }
         },
         "sv" : {
@@ -11111,7 +11111,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nečekejte, až se zaseknete – přestaňte tady, dokud ještě máte co psát.\nAž aplikaci příště otevřete, mysl na to sama naváže."
+            "value" : "Nečekejte, až se zaseknete. Přestaňte tady, dokud ještě máte co psát.\nAž aplikaci příště otevřete, mysl na to sama naváže."
           }
         },
         "da" : {
@@ -11135,13 +11135,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Don’t stop because you’re stuck — stop while you still have more to write.\nNext time you open the app, your brain picks it right up."
+            "value" : "Don’t stop because you’re stuck. Stop while you still have more to write.\nNext time you open the app, your brain picks it right up."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Don’t stop because you’re stuck — stop while you still have more to write.\nNext time you open the app, your brain picks it right up."
+            "value" : "Don’t stop because you’re stuck. Stop while you still have more to write.\nNext time you open the app, your brain picks it right up."
           }
         },
         "es" : {
@@ -13051,7 +13051,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fehler melden und Funktionen vorschlagen – per E-Mail oder Instagram-DM"
+            "value" : "Fehler melden und Funktionen vorschlagen, per E-Mail oder Instagram-DM"
           }
         },
         "el" : {
@@ -16906,7 +16906,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Was du gerade geschrieben hast, bleibt erhalten – auch wenn die App sich beendet."
+            "value" : "Was du gerade geschrieben hast, bleibt erhalten, auch wenn die App sich beendet."
           }
         },
         "el" : {
@@ -19728,7 +19728,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dezente Hinweise auf nützliche Funktionen – genau dann, wenn du sie brauchst."
+            "value" : "Dezente Hinweise auf nützliche Funktionen, genau dann, wenn du sie brauchst."
           }
         },
         "el" : {
@@ -19818,7 +19818,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ненавязчивые подсказки о полезных функциях — как раз вовремя."
+            "value" : "Ненавязчивые подсказки о полезных функциях, как раз вовремя."
           }
         },
         "sv" : {
@@ -21198,7 +21198,7 @@
         }
       }
     },
-    "예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면—\"" : {
+    "예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면…\"" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -21209,13 +21209,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "F.eks.: “Korte videoer ødelægger hjernen, fordi de hele tiden belønner den, og i så fald –”"
+            "value" : "F.eks.: “Korte videoer ødelægger hjernen, fordi de hele tiden belønner den, og i så fald …”"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "z. B. „Kurzvideos ruinieren das Gehirn, weil sie uns ständig belohnen, und wenn das so ist –“"
+            "value" : "z. B. „Kurzvideos ruinieren das Gehirn, weil sie uns ständig belohnen, und wenn das so ist …“"
           }
         },
         "el" : {
@@ -21227,13 +21227,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "e.g. “Short videos wear down focus because of how they reward you, so then—”"
+            "value" : "e.g. “Short videos wear down focus because of how they reward you, so then…”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "e.g. “Short videos wear down focus because of how they reward you, so then—”"
+            "value" : "e.g. “Short videos wear down focus because of how they reward you, so then…”"
           }
         },
         "es" : {
@@ -21275,7 +21275,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면—\""
+            "value" : "예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면…\""
           }
         },
         "nb" : {
@@ -21293,7 +21293,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Np.: „Krótkie filmiki niszczą mózg przez cykl nagród, a skoro tak, to—”"
+            "value" : "Np.: „Krótkie filmiki niszczą mózg przez cykl nagród, a skoro tak, to…”"
           }
         },
         "pt-BR" : {
@@ -21335,13 +21335,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "例如：“短视频伤害专注力，是因为它的奖励机制，那么——”"
+            "value" : "例如：“短视频伤害专注力，是因为它的奖励机制，那么……”"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "例如：「短影音傷害專注力，是因為它的獎勵機制，那麼——」"
+            "value" : "例如：「短影音傷害專注力，是因為它的獎勵機制，那麼……」"
           }
         }
       }
@@ -27229,7 +27229,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Каждая новая строка — отдельная мысль"
+            "value" : "Каждая новая строка считается отдельной мыслью"
           }
         },
         "sv" : {
@@ -29908,150 +29908,150 @@
         }
       }
     },
-    "출처 (예: Claude, 검색) — 선택" : {
+    "출처 (선택, 예: Claude, 검색)" : {
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zdroj (např. Claude, vyhledávání) – nepovinné"
+            "value" : "Zdroj (např. Claude, vyhledávání), nepovinné"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kilde (f.eks. Claude, søgning) – valgfri"
+            "value" : "Kilde (f.eks. Claude, søgning), valgfri"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelle (z. B. Claude, Suche) – optional"
+            "value" : "Quelle (z. B. Claude, Suche), optional"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πηγή (π.χ. Claude, αναζήτηση) — προαιρετικό"
+            "value" : "Πηγή (π.χ. Claude, αναζήτηση), προαιρετικό"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Source (e.g. Claude, search) — optional"
+            "value" : "Source (e.g. Claude, search), optional"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Source (e.g. Claude, search) — optional"
+            "value" : "Source (e.g. Claude, search), optional"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fuente (p. ej., Claude, búsqueda) — opcional"
+            "value" : "Fuente (p. ej., Claude, búsqueda), opcional"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lähde (esim. Claude, haku) – valinnainen"
+            "value" : "Lähde (esim. Claude, haku), valinnainen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Source (ex. : Claude, recherche) — facultatif"
+            "value" : "Source (ex. : Claude, recherche), facultatif"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sumber (mis. Claude, pencarian) — opsional"
+            "value" : "Sumber (mis. Claude, pencarian), opsional"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fonte (es. Claude, ricerca) — facoltativa"
+            "value" : "Fonte (es. Claude, ricerca), facoltativa"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "出典（例：Claude、検索）— 任意"
+            "value" : "出典（任意、例：Claude、検索）"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "출처 (예: Claude, 검색) — 선택"
+            "value" : "출처 (선택, 예: Claude, 검색)"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kilde (f.eks. Claude, søk) – valgfritt"
+            "value" : "Kilde (f.eks. Claude, søk), valgfritt"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bron (bijv. Claude, zoekmachine) – optioneel"
+            "value" : "Bron (bijv. Claude, zoekmachine), optioneel"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Źródło (np. Claude, wyszukiwanie) – opcjonalnie"
+            "value" : "Źródło (np. Claude, wyszukiwanie), opcjonalnie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fonte (ex.: Claude, busca) — opcional"
+            "value" : "Fonte (ex.: Claude, busca), opcional"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Источник (напр., Claude, поиск) — по желанию"
+            "value" : "Источник (напр., Claude, поиск), по желанию"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Källa (t.ex. Claude, sökning) – valfritt"
+            "value" : "Källa (t.ex. Claude, sökning), valfritt"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แหล่งที่มา (เช่น Claude, ค้นหา) — ไม่บังคับ"
+            "value" : "แหล่งที่มา (เช่น Claude, ค้นหา) ไม่บังคับ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaynak (örn. Claude, arama) — isteğe bağlı"
+            "value" : "Kaynak (örn. Claude, arama), isteğe bağlı"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nguồn (vd: Claude, tìm kiếm) — không bắt buộc"
+            "value" : "Nguồn (vd: Claude, tìm kiếm), không bắt buộc"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "来源（例如：Claude、搜索）— 选填"
+            "value" : "来源（选填，例如：Claude、搜索）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "來源（例如：Claude、搜尋）— 選填"
+            "value" : "來源（選填，例如：Claude、搜尋）"
           }
         }
       }
@@ -31101,19 +31101,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedna myšlenka, nebo deset – nevadí. Oddělujte je novými řádky."
+            "value" : "Jedna myšlenka, nebo deset, nevadí. Oddělujte je novými řádky."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Én tanke eller ti – det er lige meget. Adskil dem med linjeskift."
+            "value" : "Én tanke eller ti, det er lige meget. Adskil dem med linjeskift."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein Gedanke oder zehn – beides ist okay. Trenne sie mit Zeilenumbrüchen."
+            "value" : "Ein Gedanke oder zehn, beides ist okay. Trenne sie mit Zeilenumbrüchen."
           }
         },
         "el" : {
@@ -31179,7 +31179,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Én tanke eller ti – det spiller ingen rolle. Skill dem med linjeskift."
+            "value" : "Én tanke eller ti, det spiller ingen rolle. Skill dem med linjeskift."
           }
         },
         "nl" : {
@@ -31191,7 +31191,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedna myśl czy dziesięć – bez różnicy. Rozdzielaj je enterem."
+            "value" : "Jedna myśl czy dziesięć, bez różnicy. Rozdzielaj je enterem."
           }
         },
         "pt-BR" : {
@@ -31209,7 +31209,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En tanke eller tio – det spelar ingen roll. Avgränsa dem med radbrytningar."
+            "value" : "En tanke eller tio, det spelar ingen roll. Avgränsa dem med radbrytningar."
           }
         },
         "th" : {
@@ -36679,7 +36679,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du warst schon vor Pro dabei – deshalb gehört Pro dir für immer."
+            "value" : "Du warst schon vor Pro dabei, deshalb gehört Pro dir für immer."
           }
         },
         "el" : {
@@ -41556,19 +41556,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podržte myšlenku a dejte ji nahoru – příště začnete u ní."
+            "value" : "Podržte myšlenku a dejte ji nahoru, příště začnete u ní."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hold fingeren på en tanke, og sæt den øverst – så begynder du med den."
+            "value" : "Hold fingeren på en tanke, og sæt den øverst, så begynder du med den."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halte einen Gedanken gedrückt und setze ihn nach oben – dort machst du dann weiter."
+            "value" : "Halte einen Gedanken gedrückt und setze ihn nach oben, dort machst du dann weiter."
           }
         },
         "el" : {
@@ -41598,7 +41598,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pidä ajatusta painettuna ja nosta se ylimmäksi – jatka siitä."
+            "value" : "Pidä ajatusta painettuna ja nosta se ylimmäksi, niin jatkat siitä."
           }
         },
         "fr" : {
@@ -41628,7 +41628,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hold på en tanke og sett den øverst – så fortsetter du derfra."
+            "value" : "Hold på en tanke og sett den øverst, så fortsetter du derfra."
           }
         },
         "nl" : {

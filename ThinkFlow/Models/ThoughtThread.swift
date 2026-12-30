@@ -265,7 +265,7 @@ extension ThoughtThread {
                 ThoughtEntry(content: "숏폼은 30초 안에 보상을 주는 구조. 깊은 생각은 보상까지 시간이 오래 걸림. 이 격차가 문제의 본질인 것 같다.", layer: 0, createdAt: Date().addingTimeInterval(-86400 * 3)),
                 ThoughtEntry(content: "핵심: 보상 지연 시간의 격차가 깊은 사고를 방해한다", layer: 2, createdAt: Date().addingTimeInterval(-86400 * 2)),
                 ThoughtEntry(content: "도파민 보상의 즉시성이 클수록 지연 보상을 견디는 능력(만족 지연)이 약해진다. 숏폼은 가변 보상 스케줄로 이 회로를 강하게 자극한다.", createdAt: Date().addingTimeInterval(-86400 * 2 + 3600), kind: .reference, source: "Claude"),
-                ThoughtEntry(content: "Cal Newport의 Deep Work 연구 - 주의력은 근육처럼 훈련 가능. 하루 4시간이 깊은 사고의 상한선이라는 주장.", layer: 1, createdAt: Date().addingTimeInterval(-86400)),
+                ThoughtEntry(content: "Cal Newport의 Deep Work 연구: 주의력은 근육처럼 훈련 가능. 하루 4시간이 깊은 사고의 상한선이라는 주장.", layer: 1, createdAt: Date().addingTimeInterval(-86400)),
             ],
             createdAt: Date().addingTimeInterval(-86400 * 5),
             lastVisitedAt: Date().addingTimeInterval(-3600),

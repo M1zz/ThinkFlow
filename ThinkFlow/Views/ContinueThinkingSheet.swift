@@ -201,7 +201,7 @@ struct ContinueThinkingSheet: View {
                         // 끊어둔 문장이 칸에 채워져 있다 — 그 문장에서 바로 이어 쓴다
                         if !prefill.isEmpty && newThoughts.isEmpty {
                             Text("여기서 끊어뒀어요")
-                                .font(.caption.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(Color.bridgeText)
                                 .padding(.top, 2)
                         }
@@ -217,7 +217,7 @@ struct ContinueThinkingSheet: View {
                             PhotoPickerButton(photos: $draftPhotos)
                             Spacer()
                             Text("\(draft.count)자")
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundStyle(Color.subInk)
                         }
                     }
@@ -232,7 +232,7 @@ struct ContinueThinkingSheet: View {
                         addDraft()
                     } label: {
                         Text("생각 추가")
-                            .font(.subheadline)
+                            .font(.body)
                             .frame(minHeight: PostMetrics.smallAvatar)
                             .contentShape(Rectangle())
                     }
@@ -258,7 +258,7 @@ struct ContinueThinkingSheet: View {
                            date: entry.createdAt)
                 if !entry.content.isEmpty {
                     Text(entry.content)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(entry.layer >= 2 ? Color.ink : Color.subInk)
                         .lineSpacing(3)
                         .lineLimit(4)
@@ -287,8 +287,8 @@ struct ContinueThinkingSheet: View {
                     PostAvatar(kind: .reference)
                 } content: {
                     VStack(alignment: .leading, spacing: 4) {
-                        TextField("출처 (예: Claude, 검색) — 선택", text: $refSource)
-                            .font(.subheadline.weight(.semibold))
+                        TextField("출처 (선택, 예: Claude, 검색)", text: $refSource)
+                            .font(.body.weight(.semibold))
                             .accessibilityLabel("자료 출처")
 
                         PostEditor(text: $refDraft,
@@ -306,7 +306,7 @@ struct ContinueThinkingSheet: View {
                                     refSource = ""
                                 }
                             }
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
 
                             Spacer()
@@ -315,7 +315,7 @@ struct ContinueThinkingSheet: View {
                                 addReferenceDraft()
                             } label: {
                                 Text("자료 추가")
-                                    .font(.subheadline)
+                                    .font(.body)
                                     .fontWeight(.semibold)
                             }
                             .tint(Color.ink)
@@ -334,10 +334,10 @@ struct ContinueThinkingSheet: View {
                     } content: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("조사 결과·자료 붙이기")
-                                .font(.subheadline.weight(.medium))
+                                .font(.body.weight(.medium))
                                 .foregroundStyle(Color.ink)
                             Text("예: 클로드에게 물어본 결과 정리")
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundStyle(Color.subInk)
                         }
                     }
@@ -360,7 +360,7 @@ struct ContinueThinkingSheet: View {
                 VStack(alignment: .leading, spacing: 4) {
                     PostAuthor(name: source.isEmpty ? String(localized: "자료") : source)
                     Text(ref.content)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Color.subInk)
                         .lineSpacing(3)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -437,7 +437,7 @@ struct ContinueThinkingSheet: View {
 
             // 안내
             Text("막혀서 멈추는 게 아니라, 아직 쓸 게 있을 때 여기서 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
                 .lineSpacing(4)
 
@@ -453,8 +453,8 @@ struct ContinueThinkingSheet: View {
                     .accessibilityHint("다음에 이어서 생각할 미완성 문장을 적습니다")
 
                 if nextStartingPoint.isEmpty {
-                    Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면—\"")
-                        .font(.footnote)
+                    Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면…\"")
+                        .font(.body)
                         .foregroundStyle(Color.subInk)
                 }
             }
@@ -477,11 +477,11 @@ struct ContinueThinkingSheet: View {
                 Image(systemName: "clock")
                     .foregroundStyle(Color.subInk)
                 Text(sessionStart, style: .timer)
-                    .font(.caption)
+                    .font(.body)
                     .monospacedDigit()
                     .foregroundStyle(Color.subInk)
                 Text("생각 중...")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Color.subInk)
             }
             .accessibilityElement(children: .ignore)

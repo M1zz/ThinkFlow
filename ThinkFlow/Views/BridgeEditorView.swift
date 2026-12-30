@@ -17,10 +17,10 @@ struct BridgeComposer: View {
                     HStack(spacing: 6) {
                         DayPill()
                         Text("방금 쓴 생각", comment: "Bridge screen: label above the thought the user just wrote")
-                            .font(.footnote.weight(.semibold))
+                            .font(.body.weight(.semibold))
                     }
                     Text(lastThought)
-                        .font(.subheadline)
+                        .font(.body)
                         .lineSpacing(3)
                         .lineLimit(4)
                 }
@@ -33,7 +33,7 @@ struct BridgeComposer: View {
                     ThoughtSymbol(kind: .bridge, size: 24)
                         .accessibilityHidden(true)
                     Text("다음에 이 문장부터", comment: "Bridge screen: label of the field for the sentence to resume from next time")
-                        .font(.footnote.weight(.bold))
+                        .font(.body.weight(.bold))
                         .foregroundStyle(Color.bridgeText)
                 }
                 TextEditor(text: $text)
@@ -48,7 +48,7 @@ struct BridgeComposer: View {
                     .accessibilityHint("다음에 이어서 생각할 미완성 문장을 적습니다")
                     .overlay(alignment: .topLeading) {
                         if text.isEmpty {
-                            Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면—\"")
+                            Text("예: \"숏폼이 뇌를 망치는 이유는 보상 주기 때문인데, 그렇다면…\"")
                                 .font(.body)
                                 .foregroundStyle(Color.subInk)
                                 .padding(.top, 8)
@@ -62,7 +62,7 @@ struct BridgeComposer: View {
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.bridge, lineWidth: 1.5))
 
             Text("막혀서 멈추는 게 아니라, 아직 쓸 게 있을 때 여기서 끊어두세요.\n다음에 열면 뇌가 자동으로 이어받습니다.")
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(Color.subInk)
                 .lineSpacing(3)
         }
