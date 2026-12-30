@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import AppIntents
 
 struct BrainDumpSheet: View {
@@ -108,6 +109,7 @@ struct BrainDumpSheet: View {
                     Spacer(minLength: 8)
                     if !parsedLines.isEmpty {
                         Text("\(parsedLines.count)개의 생각")
+                            .leeoRolling(parsedLines.count)
                     }
                 }
                 .font(.body)

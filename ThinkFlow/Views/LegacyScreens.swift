@@ -10,6 +10,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 // MARK: - 끊어둔 문장 줄 · 검은 알약 단추 · 피드의 글 하나
 
@@ -154,6 +155,7 @@ struct LegacyThreadCardView: View {
             Image(systemName: "bubble.left")
             if replies > 0 {
                 Text("\(replies)")
+                    .leeoRolling(replies)
             }
         }
     }
@@ -266,6 +268,7 @@ struct LegacyEntryRowView: View {
                             Image(systemName: "bubble.left")
                             if replyCount > 0 {
                                 Text("\(replyCount)")
+                                    .leeoRolling(replyCount)
                             }
                         }
                         .frame(minWidth: 28, minHeight: 28, alignment: .leading)
