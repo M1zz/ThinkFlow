@@ -23,7 +23,7 @@ struct ThinkingSessionLiveActivity: Widget {
                         Text(context.attributes.threadEmoji)
                             .font(.title3)
                         Text(context.attributes.threadTitle)
-                            .font(.caption)
+                            .font(.body)
                             .fontWeight(.bold)
                             .lineLimit(1)
                     }
@@ -31,12 +31,11 @@ struct ThinkingSessionLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.trailing) {
                     Label {
                         Text(context.attributes.sessionStartDate, style: .timer)
-                            .font(.caption)
+                            .font(.body)
                             .fontWeight(.semibold)
                             .monospacedDigit()
                     } icon: {
                         Image(systemName: "arrow.turn.down.right")
-                            .font(.caption2)
                     }
                     .foregroundStyle(Self.orange)
                 }
@@ -44,10 +43,10 @@ struct ThinkingSessionLiveActivity: Widget {
                     if !context.state.nextQuestion.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
                             Label("지금 생각할 것", systemImage: "arrow.turn.down.right")
-                                .font(.system(size: 10, weight: .semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(Self.orange)
                             Text(context.state.nextQuestion)
-                                .font(.caption)
+                                .font(.body)
                                 .fontWeight(.medium)
                                 .lineLimit(2)
                         }
@@ -57,20 +56,16 @@ struct ThinkingSessionLiveActivity: Widget {
             } compactLeading: {
                 HStack(spacing: 3) {
                     Text(context.attributes.threadEmoji)
-                        .font(.caption2)
                     Image(systemName: "arrow.turn.down.right")
-                        .font(.caption2)
                         .foregroundStyle(Self.orange)
                 }
             } compactTrailing: {
                 Text(context.attributes.sessionStartDate, style: .timer)
-                    .font(.caption2)
                     .fontWeight(.semibold)
                     .monospacedDigit()
                     .foregroundStyle(Self.orange)
             } minimal: {
                 Image(systemName: "arrow.turn.down.right")
-                    .font(.caption2)
                     .foregroundStyle(Self.orange)
             }
             .widgetURL(URL(string: "thinkflow://continue?threadId=\(context.attributes.threadID.uuidString)"))
@@ -82,15 +77,17 @@ struct ThinkingSessionLiveActivity: Widget {
 
     @ViewBuilder
     private func lockScreenView(context: ActivityViewContext<ThinkingSessionAttributes>) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        // 잠금 화면 배너는 160pt 까지다. 본문 크기 네 줄이 그 안에 들어가게 간격을 잡는다
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 HStack(spacing: 6) {
                     Text(context.attributes.threadEmoji)
                         .font(.title3)
                     Text(context.attributes.threadTitle)
-                        .font(.subheadline)
+                        .font(.body)
                         .fontWeight(.bold)
                         .foregroundStyle(.white)
+                        .lineLimit(1)
                 }
 
                 Spacer()
@@ -98,10 +95,10 @@ struct ThinkingSessionLiveActivity: Widget {
                 // 타이머
                 HStack(spacing: 4) {
                     Image(systemName: "arrow.turn.down.right")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Self.orange)
                     Text(context.attributes.sessionStartDate, style: .timer)
-                        .font(.subheadline)
+                        .font(.body)
                         .fontWeight(.semibold)
                         .monospacedDigit()
                         .foregroundStyle(Self.orange)
@@ -111,22 +108,25 @@ struct ThinkingSessionLiveActivity: Widget {
             if !context.state.nextQuestion.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
                     Label("지금 생각할 것", systemImage: "arrow.turn.down.right")
-                        .font(.caption2)
+                        .font(.body)
                         .fontWeight(.semibold)
                         .foregroundStyle(Self.orange)
+                        .lineLimit(1)
                     Text(context.state.nextQuestion)
-                        .font(.caption)
+                        .font(.body)
                         .fontWeight(.medium)
                         .foregroundStyle(.white.opacity(0.9))
                         .lineLimit(2)
                 }
-                .padding(10)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Self.orange.opacity(0.18))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             }
         }
-        .padding(16)
+        .padding(14)
+        .dynamicTypeSize(.large)
     }
 }
 
