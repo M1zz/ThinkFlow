@@ -50,7 +50,7 @@ struct EntryRowView: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(byline)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(Color.subInk)
                         // 사진만 올린 글이면 글 줄은 없다
                         if !entry.content.isEmpty {

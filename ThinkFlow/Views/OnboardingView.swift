@@ -82,7 +82,7 @@ struct OnboardingView: View {
                 .font(.title2.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
             Text(message)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .lineSpacing(3)
         }
@@ -119,7 +119,7 @@ struct OnboardingView: View {
                 } content: {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("끊어둔 문장")
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Color.bridgeText)
                         PostEditor(text: $bridge,
                                    placeholder: String(localized: "다음에 이어 쓸 문장"),
@@ -132,7 +132,7 @@ struct OnboardingView: View {
             }
 
             Text("마음대로 고쳐도 돼요. 일부러 문장을 끝맺지 마세요.")
-                .font(.footnote)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
         }
@@ -146,7 +146,7 @@ struct OnboardingView: View {
                    "며칠 뒤에 열어도 처음부터 다시 떠올릴 필요가 없어요. 끊어 둔 문장 뒤에 이어서 써 보세요.")
 
             Label("사흘 뒤", systemImage: "clock.arrow.circlepath")
-                .font(.footnote.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(.secondary)
 
             VStack(alignment: .leading, spacing: 0) {
@@ -157,7 +157,7 @@ struct OnboardingView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         PostAuthor()
                         Text("여기서 끊어뒀어요")
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Color.bridgeText)
                             .padding(.top, 2)
                         PostEditor(text: $continued,
