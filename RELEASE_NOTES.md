@@ -7,8 +7,9 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### 앱스토어 (한국어)
 
-작던 글자를 키워 더 읽기 편해졌어요
-알림을 눌러도 앱이 꺼지지 않아요
+알림을 눌렀을 때 앱이 꺼지던 문제를 고쳤어요
+앱, 위젯, 잠금 화면의 글자가 더 커졌어요
+생각이 다 차면 무료로 이어 가는 길을 알려 드려요
 
 ### App Store (Arabic)
 
@@ -17,13 +18,15 @@ App Store 의 "이 버전의 새로운 기능" 에 그대로 올라가는 글이
 
 ### App Store (en)
 
-Small text is now larger, easier to read
-Tapping a notification no longer crashes
+Fixed a crash when tapping a notification
+Larger text in the app, widgets and Lock Screen
+Out of space? See how to continue for free
 
 ### App Store (en-GB)
 
-Small text is now larger, easier to read
-Tapping a notification no longer crashes
+Fixed a crash when tapping a notification
+Larger text in the app, widgets and Lock Screen
+Out of space? See how to continue for free
 
 ### App Store (zh-Hans)
 
